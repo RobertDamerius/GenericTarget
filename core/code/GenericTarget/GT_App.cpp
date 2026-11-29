@@ -5,6 +5,7 @@
 #include <cstring>
 #include <cerrno>
 #include <stdexcept>
+#include <system_error>
 #include <limits>
 #include <filesystem>
 #include <span>
@@ -116,9 +117,17 @@ std::uint64_t App::GetNumTaskOverloads(const std::int32_t taskID) const noexcept
 }
 
 std::string App::GetAbsoluteApplicationPath() {
-    std::filesystem::path absolutePath = std::filesystem::canonical("/proc/self/exe");
-    absolutePath.remove_filename();
-    return absolutePath.string();
+    try {
+        std::error_code ec;
+        std::filesystem::path absolutePath = std::filesystem::canonical("/proc/self/exe", ec);
+        if (ec || absolutePath.empty()) {
+            return "unavailable";
+        }
+        absolutePath.remove_filename();
+        return absolutePath.string();
+    } catch (...) {
+        return "unavailable";
+    }
 }
 
 void App::OpenSocket(const std::string_view& socketName) {
