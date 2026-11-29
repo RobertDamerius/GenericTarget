@@ -33,7 +33,7 @@ PeriodicTask::PeriodicTask(const std::int32_t taskID) : taskID(taskID) {
     }
 
     // start worker thread
-    m_ticks = SimulinkInterface::sampleTicks[taskID];
+    m_ticks = 1;
     m_offsetSamples = SimulinkInterface::offsetTicks[taskID];
     m_numTaskOverloads.store(0U, std::memory_order_relaxed);
     m_taskExecutionTime.store(std::numeric_limits<double>::quiet_NaN(), std::memory_order_relaxed);
@@ -93,12 +93,12 @@ double PeriodicTask::GetTaskExecutionTime() const noexcept {
 
 void PeriodicTask::Trigger() noexcept {
     // decrement sample offset counter
-    constexpr std::int32_t kThresholdOffsetSamples{0};
+    constexpr std::int64_t kThresholdOffsetSamples{0};
     if ((--m_offsetSamples) < kThresholdOffsetSamples) {
         m_offsetSamples = 0;
 
         // decrement tick counter
-        constexpr std::int32_t kThresholdTicks{1};
+        constexpr std::int64_t kThresholdTicks{1};
         if ((--m_ticks) < kThresholdTicks) {
             // reset tick counter to specified model sample ticks
             m_ticks = SimulinkInterface::sampleTicks[taskID];

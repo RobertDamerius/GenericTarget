@@ -386,7 +386,7 @@ classdef GenericTarget < handle
             if (fidMakefile == -1)
                 error('Failed to write to file "%s"', dstMakefile);
             end
-            fwrite(fidMakefile, uint8(strMakefile));
+            fwrite(fidMakefile, strMakefile);
             fclose(fidMakefile);
         end
         function GenerateReadme(this, releaseFolder)
@@ -405,7 +405,7 @@ classdef GenericTarget < handle
             if (fidReadme == -1)
                 error('Failed to write to file "%s"', dstReadme);
             end
-            fwrite(fidReadme, uint8(strReadme));
+            fwrite(fidReadme, strReadme);
             fclose(fidReadme);
         end
         function OverwriteVSLaunchFile(this, releaseFolder)
@@ -422,7 +422,7 @@ classdef GenericTarget < handle
             if (fidLaunch == -1)
                 error('Failed to write to file "%s"', dstLaunch);
             end
-            fwrite(fidLaunch, uint8(strLaunch));
+            fwrite(fidLaunch, strLaunch);
             fclose(fidLaunch);
         end
         function modelCodeFolder = BuildModelToReleaseFolder(~, modelName, codeGenFolder, releaseFolder)
@@ -493,8 +493,8 @@ classdef GenericTarget < handle
             if (fidSource == -1)
                 error('Failed to write to file "%s"', sourceFile);
             end
-            fwrite(fidHeader, uint8(strInterfaceHeader));
-            fwrite(fidSource, uint8(strInterfaceSource));
+            fwrite(fidHeader, strInterfaceHeader);
+            fwrite(fidSource, strInterfaceSource);
             fclose(fidHeader);
             fclose(fidSource);
         end
@@ -520,7 +520,7 @@ classdef GenericTarget < handle
 
             % number of output functions (different sample rates)
             numTasks = uint32(numel(codeInfo.OutputFunctions));
-            strNumTasks = sprintf('%d', numTasks);
+            strNumTasks = string(numTasks);
             assert(numTasks > 0, 'GT.GenericTarget.GenerateInterfaceCode(): There must be at least one model step function!');
 
             % get the lowest sampletime (this is the base sample time)
@@ -534,18 +534,30 @@ classdef GenericTarget < handle
                     baseSampleTime = codeInfo.OutputFunctions(n).Timing.SamplePeriod;
                 end
             end
-            strBaseSampleTime = sprintf('%.16f',baseSampleTime);
+            strBaseSampleTime = compose("%.16f", baseSampleTime);
 
             % get priority array, sampleTick array, prototype names and task names
-            priorities = uint32(zeros(numTasks, 1));
-            sampleTicks = uint32(zeros(numTasks, 1));
-            offsetTicks = int32(zeros(numTasks, 1));
+            priorities = zeros(numTasks, 1);
+            sampleTicks = zeros(numTasks, 1, 'int64');
+            offsetTicks = zeros(numTasks, 1, 'int64');
             stepPrototypes = string(zeros(numTasks, 1));
             taskNames = string(zeros(numTasks, 1));
             for n = uint32(1):numTasks
+                % exact double boundaries that safely fit in int64
+                MAX_SAFE_INT64 = 9223372036854774784;  % 2^63 - 1024
+                MIN_SAFE_INT64 = -9223372036854775808; % -2^63
+
+                % prevent underflow/overflow
+                roundedSampleTicks = round(codeInfo.OutputFunctions(n).Timing.SamplePeriod / baseSampleTime);
+                roundedOffsetTicks = round(codeInfo.OutputFunctions(n).Timing.SampleOffset / baseSampleTime);
+                assert(isfinite(roundedSampleTicks) && (roundedSampleTicks >= MIN_SAFE_INT64) && (roundedSampleTicks <= MAX_SAFE_INT64), 'SampleTicks exceeds safe int64 range!');
+                assert(isfinite(roundedOffsetTicks) && (roundedOffsetTicks >= MIN_SAFE_INT64) && (roundedOffsetTicks <= MAX_SAFE_INT64), 'OffsetTicks exceeds safe int64 range!');
+                assert(((codeInfo.OutputFunctions(n).Timing.SamplePeriod == 0) || (roundedSampleTicks ~= 0)), 'SampleTicks is too small relative to baseSampleTime and rounded to 0!');
+                assert(((codeInfo.OutputFunctions(n).Timing.SampleOffset == 0) || (roundedOffsetTicks ~= 0)), 'OffsetTicks is too small relative to baseSampleTime and rounded to 0!');
+
+                sampleTicks(n) = int64(roundedSampleTicks);
+                offsetTicks(n) = int64(roundedOffsetTicks);
                 priorities(n) = codeInfo.OutputFunctions(n).Timing.Priority;
-                sampleTicks(n) = uint32(round(codeInfo.OutputFunctions(n).Timing.SamplePeriod / baseSampleTime));
-                offsetTicks(n) = int32(round(codeInfo.OutputFunctions(n).Timing.SampleOffset / baseSampleTime));
                 stepPrototypes(n) = codeInfo.OutputFunctions(n).Prototype.Name;
                 taskNames(n) = codeInfo.OutputFunctions(n).Timing.NonFcnCallPartitionName;
             end
@@ -561,15 +573,15 @@ classdef GenericTarget < handle
             assert(numel(unique(taskNames)) == numel(taskNames), 'GT.GenericTarget.GenerateInterfaceCode(): Task and/or partition names are not unique!');
 
             % generate strings
-            strArraySampleTicks = sprintf('%d', sampleTicks(1));
-            strArrayOffsetTicks = sprintf('%d', offsetTicks(1));
-            strArrayTaskNames = sprintf('"%s"', taskNames(1));
-            strStepSwitch = sprintf('        case 0:\n            GetModelInstance().%s();\n            break;', stepPrototypes(1));
+            strArraySampleTicks = string(sampleTicks(1));
+            strArrayOffsetTicks = string(offsetTicks(1));
+            strArrayTaskNames = compose("""%s""", taskNames(1));
+            strStepSwitch = compose("        case 0:\n            GetModelInstance().%s();\n            break;", stepPrototypes(1));
             for n = uint32(2):numTasks
-                strArraySampleTicks = strcat(strArraySampleTicks, sprintf(',%d', sampleTicks(n)));
-                strArrayOffsetTicks = strcat(strArrayOffsetTicks, sprintf(',%d', offsetTicks(n)));
-                strStepSwitch = append(strStepSwitch, sprintf('\n        case %d:\n            GetModelInstance().%s();\n            break;', uint32(n-1), stepPrototypes(n)));
-                strArrayTaskNames = append(strArrayTaskNames, sprintf(', "%s"', taskNames(n)));
+                strArraySampleTicks = strcat(strArraySampleTicks, ",", string(sampleTicks(n)));
+                strArrayOffsetTicks = strcat(strArrayOffsetTicks, ",", string(offsetTicks(n)));
+                strStepSwitch = append(strStepSwitch, compose("\n        case %d:\n            GetModelInstance().%s();\n            break;", n - uint32(1), stepPrototypes(n)));
+                strArrayTaskNames = append(strArrayTaskNames, compose(", ""%s""", taskNames(n)));
             end
 
             % read template interface files and replace macros in both header and source template code

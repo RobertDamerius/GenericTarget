@@ -1,4 +1,4 @@
-/* Auto-generated code (Template Version 20261118) */
+/* Auto-generated code (Template Version 20261129) */
 #include <SimulinkCodeGeneration/SimulinkInterface.hpp>
 #include <$NAME_OF_CLASSHEADER$>
 
