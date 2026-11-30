@@ -241,6 +241,19 @@
   </p>
 </aside>
 
+<aside class="callout callout-important">
+  <p class="callout-title"><img class="callout-icon callout-icon-light" src="assets/icons/important-light.svg" alt="" width="18" height="18">
+      <img class="callout-icon callout-icon-dark" src="assets/icons/important-dark.svg" alt="" width="18" height="18">Important — Model code must be exception-free</p>
+  <p>
+    The <code>step()</code> code of the model — including any custom code or blocks generated with the Legacy Code
+    Tool — runs on the real-time threads and must be <strong>exception-free</strong>. The real-time call chain is
+    <code>noexcept</code>: if an exception is thrown during execution, the C++ runtime calls
+    <code>std::terminate</code> and the target stops immediately. This is intended behaviour, not a fault of the
+    runtime. Do not rely on exceptions for error handling in the step functions; signal errors through the model
+    outputs or the <a href="library_gt_interface_stopexecution.html">Stop Execution</a> block instead.
+  </p>
+</aside>
+
 <aside class="callout callout-note">
   <p class="callout-title"><img class="callout-icon callout-icon-light" src="assets/icons/note-light.svg" alt="" width="18" height="18">
       <img class="callout-icon callout-icon-dark" src="assets/icons/note-dark.svg" alt="" width="18" height="18">Note — Multiple applications</p>

@@ -140,6 +140,25 @@
   <img src="img/timingscheduling.svg" alt="Timing diagram of a hardware timer generating periodic events that are distributed by the master thread to three worker threads">
   <figcaption>Example with three worker threads. Timer events are symbolized by a red stopwatch.</figcaption>
 </figure>
+
+<aside class="callout callout-important">
+  <p class="callout-title"><img class="callout-icon callout-icon-light" src="assets/icons/important-light.svg" alt="" width="18" height="18">
+      <img class="callout-icon callout-icon-dark" src="assets/icons/important-dark.svg" alt="" width="18" height="18">Important — Tasks run concurrently: keep per-task state independent</p>
+  <p>
+    Because every task executes on its own thread at the same time, the model <strong>must be configured to run its
+    tasks concurrently</strong>: the option <strong>Allow tasks to execute concurrently on target</strong> must be
+    enabled in the Simulink configuration parameters and the system target file must be <strong>ert.tlc</strong>.
+    The Simulink <a href="packages_gt_gettemplate.html">template model</a> is already configured this way.
+  </p>
+  <p>
+    As a consequence, the <code>step()</code> function of each task runs independently of the others. Every variable,
+    signal, Stateflow instance, and driver work vector that is read or written inside a given task's
+    <code>step()</code> must therefore be <strong>exclusive to that task</strong> (i.e., rate-partitioned). If a value
+    must be shared between tasks of different sample rates, the transfer has to be protected — use a rate transition
+    block with <strong>Ensure data integrity during data transfer</strong> enabled. Shared, unsynchronized
+    state that is accessed from more than one task is a data race and leads to corrupted, non-deterministic results.
+  </p>
+</aside>
 <p>
   The master thread runs with the highest priority and receives the timer events. Because of the operating
   system, a small latency (typically in the microsecond range) elapses before the master thread regains control

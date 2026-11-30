@@ -170,6 +170,18 @@
   <li>Set the file mode creation mask globally via <code>umask(0000)</code>, such that all data recording files created have full user permissions.</li>
 </ul>
 
+<aside class="callout callout-note">
+  <p class="callout-title"><img class="callout-icon callout-icon-light" src="assets/icons/note-light.svg" alt="" width="18" height="18">
+      <img class="callout-icon callout-icon-dark" src="assets/icons/note-dark.svg" alt="" width="18" height="18">Note — Memory locking requires sufficient permissions</p>
+  <p>
+    <code>mlockall</code> requires the process to be allowed to lock a sufficient amount of memory
+    (<code>RLIMIT_MEMLOCK</code>). Running the application as <strong>root</strong> (the documented setup) provides an
+    unlimited limit. If the application runs as a regular user, raise the limit first — e.g. <code>ulimit -l unlimited</code> for a manual start, or add <code>LimitMEMLOCK=infinity</code> to the
+    <a href="autostart.html">systemd</a> service. Otherwise the application exits with code
+    <a href="#exitcodes">1 (MemoryLockFailed)</a>.
+  </p>
+</aside>
+
 <h3>2. Parse Arguments</h3>
 <p>The <a href="#arguments">arguments</a> passed to the application at start-up are parsed and evaluated.</p>
 

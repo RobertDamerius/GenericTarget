@@ -205,6 +205,18 @@ WantedBy=multi-user.target</pre>
       system has reached the state in which users can log in.</li>
 </ul>
 
+<aside class="callout callout-note">
+  <p class="callout-title"><img class="callout-icon callout-icon-light" src="assets/icons/note-light.svg" alt="" width="18" height="18">
+      <img class="callout-icon callout-icon-dark" src="assets/icons/note-dark.svg" alt="" width="18" height="18">Note — Running as root and memory locking</p>
+  <p>
+    Running the service as <code>User=root</code> also gives the process an unlimited <code>RLIMIT_MEMLOCK</code>,
+    which is required for the <code>mlockall</code> memory locking the application performs at start-up (see
+    <a href="application.html#initialize">Setup Runtime Environment</a>). If you change <code>User=</code> to a
+    regular user, add <code>LimitMEMLOCK=infinity</code> to the <code>[Service]</code> section; otherwise the
+    application exits with <code>MemoryLockFailed</code> (exit code 1).
+  </p>
+</aside>
+
 <aside class="callout callout-important">
   <p class="callout-title"><img class="callout-icon callout-icon-light" src="assets/icons/important-light.svg" alt="" width="18" height="18">
       <img class="callout-icon callout-icon-dark" src="assets/icons/important-dark.svg" alt="" width="18" height="18">Important — Crash behavior</p>

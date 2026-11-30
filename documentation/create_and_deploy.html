@@ -124,6 +124,20 @@
   time of the simulation is irrelevant, because the deployed application runs indefinitely.
 </p>
 
+<aside class="callout callout-important">
+  <p class="callout-title"><img class="callout-icon callout-icon-light" src="assets/icons/important-light.svg" alt="" width="18" height="18">
+      <img class="callout-icon callout-icon-dark" src="assets/icons/important-dark.svg" alt="" width="18" height="18">Important — Concurrent task execution and per-task state</p>
+  <p>
+    The deployed application runs every task of the model concurrently on its own real-time thread. Keep the Simulink
+    option <strong>Allow tasks to execute concurrently on target</strong> enabled (system target file
+    <strong>ert.tlc</strong>); the template model already has this set. In addition, the <code>step()</code> code of
+    each task must only read and write state that is exclusive to that task. Values shared between tasks of different
+    sample rates must be transferred through a rate transition block with <strong>Ensure data integrity during data
+    transfer</strong> enabled. Unsynchronized shared state accessed from more than one task
+    is a data race — see <a href="timingscheduling.html">Timing and Scheduling</a> for the full contract.
+  </p>
+</aside>
+
 <h2>Evaluating the Target Latency</h2>
 <p>
   The template model contains a simple test to evaluate the scheduling latency. It subtracts the expected
