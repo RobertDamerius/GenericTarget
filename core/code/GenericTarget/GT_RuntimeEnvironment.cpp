@@ -7,13 +7,36 @@
 #include <cstdlib>
 #include <cstring>
 #include <chrono>
+#include <format>
 #include <unistd.h>
 #include <sys/mman.h>
 #include <sys/stat.h>
 #include <execinfo.h>
+#include <sched.h>
+#include <SimulinkCodeGeneration/SimulinkInterface.hpp>
 
 
 using namespace gt;
+
+
+namespace {
+void PinToPool(const ::pthread_t thread, const std::span<const std::int32_t> pool, const std::uint32_t slot) {
+    if (pool.empty()){
+        return;
+    }
+    const std::int32_t cpu = pool[slot % pool.size()];
+    if ((cpu < 0) || (cpu >= CPU_SETSIZE)) {
+        throw std::invalid_argument(std::format("Invalid CPU number {}", cpu));
+    }
+    ::cpu_set_t set;
+    CPU_ZERO(&set);
+    CPU_SET(static_cast<std::size_t>(cpu), &set);
+    const int errorCode = ::pthread_setaffinity_np(thread, sizeof(set), &set);
+    if (errorCode != 0) {
+        throw std::runtime_error(std::format("Failed to set CPU affinity with error {}", errorCode));
+    }
+}
+}
 
 
 std::unique_ptr<App> RuntimeEnvironment::s_app{nullptr};
@@ -26,6 +49,16 @@ Semaphore& RuntimeEnvironment::GetTerminationSemaphore() {
 
 void RuntimeEnvironment::RequestStop() noexcept {
     GetTerminationSemaphore().Post();
+}
+
+void RuntimeEnvironment::PinToRealtimePool(const ::pthread_t thread) {
+    static std::atomic<std::uint32_t> slotCounter{0};
+    PinToPool(thread, SimulinkInterface::realtimeCpuPool, slotCounter.fetch_add(1, std::memory_order_relaxed));
+}
+
+void RuntimeEnvironment::PinToBackgroundPool(const ::pthread_t thread) {
+    static std::atomic<std::uint32_t> slotCounter{0};
+    PinToPool(thread, SimulinkInterface::backgroundCpuPool, slotCounter.fetch_add(1, std::memory_order_relaxed));
 }
 
 double RuntimeEnvironment::GetModelExecutionTime() noexcept {
@@ -87,6 +120,12 @@ int RuntimeEnvironment::Main(int argc, char** argv) {
     }
 
     // ensure that the main thread is a non-realtime background thread
+    try {
+        PinToBackgroundPool(::pthread_self());
+    } catch (const std::exception& e) {
+        GENERIC_TARGET_PRINT_ERROR("{}", e.what());
+        return exit_code::SchedParamFailed;
+    }
     const sched_param param{};
     const int errorCode = ::pthread_setschedparam(::pthread_self(), SCHED_OTHER, &param);
     if (errorCode != 0) {

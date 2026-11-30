@@ -62,6 +62,7 @@ class AsyncThermalZoneReader final {
             m_readThread = std::jthread{[this, interval](const std::stop_token stopToken) { ReadThread(stopToken, interval); }};
 
             #if defined(GENERIC_TARGET_IMPLEMENTATION)
+            gt::RuntimeEnvironment::PinToBackgroundPool(m_readThread.native_handle());
             const sched_param param{};
             const int errorCode = ::pthread_setschedparam(m_readThread.native_handle(), SCHED_OTHER, &param);
             if (errorCode != 0) {

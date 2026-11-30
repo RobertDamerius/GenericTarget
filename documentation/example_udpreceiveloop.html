@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Suggested Procedure for UDP Reception &middot; Generic Target Documentation</title>
+<title>UDP Receive Loop &middot; Generic Target Documentation</title>
 <link rel="icon" type="image/svg+xml" href="img/icon.svg">
 <link rel="stylesheet" href="assets/design.css">
 <script src="assets/theme.js"></script>
@@ -46,16 +46,18 @@
 <nav class="nav-group" aria-label="Core Concepts">
 <ul class="nav-list">
   <li><a class="nav-link" href="application.html">Application Overview</a></li>
+  <li><a class="nav-link" href="howitworks.html">How It Works</a></li>
   <li><a class="nav-link" href="timingscheduling.html">Timing and Scheduling</a></li>
   <li><a class="nav-link" href="datarecording.html">Data Recording</a></li>
   <li><a class="nav-link" href="consoleoutput.html">Console Output</a></li>
   <li><a class="nav-link" href="deployment.html">Deployment Process</a></li>
+  <li><a class="nav-link" href="development_notes.html">Development Notes</a></li>
 </ul>
 </nav>
 <span class="nav-group-label">Examples</span>
 <nav class="nav-group" aria-label="Examples">
 <ul class="nav-list">
-  <li><a class="nav-link active" href="example_udpreceiveloop.html" aria-current="page">UDP Reception Loop</a></li>
+  <li><a class="nav-link active" href="example_udpreceiveloop.html" aria-current="page">UDP Receive Loop</a></li>
   <li><a class="nav-link" href="example_deploymultiplemodels.html">Deploy Multiple Models</a></li>
   <li><a class="nav-link" href="autostart.html">Autostart Target Application</a></li>
   <li><a class="nav-link" href="example_debugging.html">Debugging with VSCode</a></li>
@@ -113,7 +115,7 @@
   <div class="content-main">
     <main id="main-content">
       <article>
-<h1>Suggested Procedure for UDP Reception</h1>
+<h1>UDP Receive Loop</h1>
 <p>
   By default, the <a href="library_gt_interface_udpreceive.html">UDP Receive</a> block fetches all messages from
   the operating system's receive buffer and outputs only the most recent one. Since it cannot be guaranteed that

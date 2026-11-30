@@ -1,6 +1,7 @@
 #include <GenericTarget/GT_PeriodicTask.hpp>
 #include <GenericTarget/GT_Common.hpp>
 #include <SimulinkCodeGeneration/SimulinkInterface.hpp>
+#include <GenericTarget/GT_RuntimeEnvironment.hpp>
 #include <sched.h>
 #include <stdexcept>
 #include <format>
@@ -40,6 +41,9 @@ PeriodicTask::PeriodicTask(const std::int32_t taskID) : taskID(taskID) {
     m_jobPendingOrRunning.store(false, std::memory_order_relaxed);
     m_terminate.store(false, std::memory_order_relaxed);
     m_workerThread = std::thread(&PeriodicTask::WorkerThread, this);
+
+    // set thread affinity
+    gt::RuntimeEnvironment::PinToRealtimePool(m_workerThread.native_handle());
 
     // set worker thread priority
     ::sched_param param;

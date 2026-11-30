@@ -46,16 +46,18 @@
 <nav class="nav-group" aria-label="Core Concepts">
 <ul class="nav-list">
   <li><a class="nav-link" href="application.html">Application Overview</a></li>
+  <li><a class="nav-link" href="howitworks.html">How It Works</a></li>
   <li><a class="nav-link active" href="timingscheduling.html" aria-current="page">Timing and Scheduling</a></li>
   <li><a class="nav-link" href="datarecording.html">Data Recording</a></li>
   <li><a class="nav-link" href="consoleoutput.html">Console Output</a></li>
   <li><a class="nav-link" href="deployment.html">Deployment Process</a></li>
+  <li><a class="nav-link" href="development_notes.html">Development Notes</a></li>
 </ul>
 </nav>
 <span class="nav-group-label">Examples</span>
 <nav class="nav-group" aria-label="Examples">
 <ul class="nav-list">
-  <li><a class="nav-link" href="example_udpreceiveloop.html">UDP Reception Loop</a></li>
+  <li><a class="nav-link" href="example_udpreceiveloop.html">UDP Receive Loop</a></li>
   <li><a class="nav-link" href="example_deploymultiplemodels.html">Deploy Multiple Models</a></li>
   <li><a class="nav-link" href="autostart.html">Autostart Target Application</a></li>
   <li><a class="nav-link" href="example_debugging.html">Debugging with VSCode</a></li>
@@ -115,24 +117,19 @@
       <article>
 <h1>Timing and Scheduling</h1>
 <p>
-  The Generic Target Toolbox provides several blocks for determining the current time. System clock times are
-  obtained from the operating system, whose clock can in turn be synchronized via an NTP or PTP server. In
-  addition to the system clock, target-related time values can be determined, such as the
-  <a href="library_gt_time_modelexecutiontime.html">Model Execution Time</a>. Furthermore, the timing status of
-  the target application can be monitored. This includes
-  <a href="library_gt_time_taskexecutiontime.html">Task Execution Time</a>,
-  <a href="library_gt_time_taskoverloads.html">Task Overloads</a>, and
-  <a href="library_gt_time_cpuoverloads.html">CPU Overloads</a>.
+  This page explains how the Generic Target application is scheduled on the target computer: the threading
+  model, the scheduling policy, the individual threads, and the detection of overload conditions. It concludes
+  with an overview of the library blocks that measure time on the target.
+</p>
+
+<h2 id="architecture">Architecture: Timer, Scheduler, Worker Threads</h2>
+<p>
+  The target application is multi-threaded. A hardware timer generates periodic events with a period equal to
+  the base sample time of the Simulink model. A <strong>Real-Time Scheduler</strong> (master) thread receives
+  these timer events and distributes them to the <strong>worker threads</strong> in a timely manner.
 </p>
 <p>
-  The target application is multi-threaded. Each sample rate, or periodic partition, in the Simulink model
-  corresponds to a separate worker thread. These threads are scheduled to run in parallel; at any given moment,
-  the number of threads that actually execute concurrently is bounded by the number of available CPU cores, and
-  the operating system decides which threads run when.
-</p>
-<p>
-  A hardware timer generates periodic events with a period equal to the base sample time of the Simulink model.
-  A master thread receives these timer events and distributes them to the worker threads in a timely manner.
+  Each sample rate, or periodic partition, in the Simulink model corresponds to a separate worker thread.
   Worker threads are triggered only at integer multiples of the base sample time. As soon as a worker thread
   receives the trigger from the master thread, it executes the corresponding function from the generated code.
 </p>
@@ -140,8 +137,15 @@
   <img src="img/timingscheduling.svg" alt="Timing diagram of a hardware timer generating periodic events that are distributed by the master thread to three worker threads">
   <figcaption>Example with three worker threads. Timer events are symbolized by a red stopwatch.</figcaption>
 </figure>
+<p>
+  The threads are scheduled to run in parallel; at any given moment, the number of threads that actually
+  execute concurrently is bounded by the number of available CPU cores, and the operating system decides which
+  threads run when. Because of the operating system, a small latency (typically in the microsecond range)
+  elapses before the Real-Time Scheduler regains control and can react to a timer event. This latency is not
+  constant.
+</p>
 
-<aside class="callout callout-important">
+<aside class="callout callout-important" id="concurrency">
   <p class="callout-title"><img class="callout-icon callout-icon-light" src="assets/icons/important-light.svg" alt="" width="18" height="18">
       <img class="callout-icon callout-icon-dark" src="assets/icons/important-dark.svg" alt="" width="18" height="18">Important — Tasks run concurrently: keep per-task state independent</p>
   <p>
@@ -159,71 +163,127 @@
     state that is accessed from more than one task is a data race and leads to corrupted, non-deterministic results.
   </p>
 </aside>
-<p>
-  The master thread runs with the highest priority and receives the timer events. Because of the operating
-  system, a small latency (typically in the microsecond range) elapses before the master thread regains control
-  and can react to a timer event. This latency is not constant.
-</p>
 
-<h2 id="cpuoverload">CPU Overload</h2>
-<p>
-  The high-priority scheduler thread waits for the periodic timer events that are generated with the base sample
-  time of the model. Because of operating-system-related latency, the thread cannot handle an event immediately
-  but only after a short delay. If the timer produces multiple events that the thread cannot handle in time, a
-  <strong>lost tick</strong> occurs. In this case, the CPU overload counter is incremented by one and the lost
-  tick counter by the number of missed events. Both counters can be read with the
-  <a href="library_gt_time_cpuoverloads.html">CPU Overloads</a> block.
-</p>
-<figure class="figure">
-  <img src="img/cpuoverload.svg" alt="Timing diagram illustrating a lost tick event when the real-time scheduler thread cannot process all timer events in time">
-  <figcaption>CPU overload: lost tick events of the periodic timer.</figcaption>
-</figure>
-
-<h2 id="taskoverload">Task Overload</h2>
-<p>
-  The master thread triggers each worker thread at its scheduled time. If a worker thread is still executing its
-  <code>step()</code> call when the next trigger arrives, it misses the event and a <strong>lost wakeup</strong>
-  occurs: the worker thread loses one time step and is triggered again only with the next event from the master
-  thread. If several wakeups are lost during a single step calculation, the corresponding number of step calls is
-  missing. The master thread detects all lost wakeups, which are counted as task overloads and can be read with
-  the <a href="library_gt_time_taskoverloads.html">Task Overloads</a> block.
-</p>
-<figure class="figure">
-  <img src="img/taskoverload.svg" alt="Timing diagram illustrating a lost wakeup when a worker thread is still executing when the master thread sends the next trigger event">
-  <figcaption>Task overload: lost wakeups of a worker thread.</figcaption>
-</figure>
-
-<h2>Scheduling Policy: FIFO</h2>
-<p>
-  The number of threads that can execute simultaneously is bounded by the number of CPU cores. This does not
-  mean that a 4-core system is limited to four different sample rates; it only means that at most four threads
-  run truly in parallel at any instant.
-</p>
+<h2 id="schedulingpolicy">Scheduling Policy: SCHED_FIFO</h2>
 <p>
   The Generic Target application runs all of its real-time threads with the
   <a href="https://man7.org/linux/man-pages/man7/sched.7.html" target="_blank" rel="noopener">SCHED_FIFO</a>
   scheduling policy. Ready threads of the same priority are processed strictly in first-in, first-out order
   without preemption, and a higher-priority thread always runs before a lower-priority one.
 </p>
-
-<h2>Thread Overview</h2>
 <p>
-  Two threads are always present: the <strong>Real-Time Scheduler</strong> and the <strong>main</strong> thread.
-  A UDP service worker thread runs in addition for each UDP socket if UDP blocks are used, and a TCP client
-  service thread runs for each TCP client socket if TCP blocks are used. Additional background threads run if
-  <a href="library_gt_interface_writebustofile.html">Write Bus To File</a> and <a href="library_gt_targetstats_readthermalzones.html">Read Thermal Zones</a>
-  blocks are used.
+  The number of threads that can execute simultaneously is bounded by the number of CPU cores. This does not
+  mean that a 4-core system is limited to four different sample rates; it only means that at most four threads
+  run truly in parallel at any instant.
 </p>
+
+<h2 id="threads">Threads</h2>
+<p>
+  The number of threads depends on the Simulink model: besides the threads that are always present
+  (Real-Time Scheduler and main), one worker thread is added per sample rate, and one service or background
+  thread per network socket or recording block. The table below lists all thread types and their
+  responsibilities.
+</p>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>Thread</th><th>Count</th><th>Priority</th><th>Responsibility</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Real-Time Scheduler</strong> (master)</td>
+        <td>1</td>
+        <td><code>basePriority</code> (default 49)</td>
+        <td>Waits for the periodic timer events and distributes them to all worker threads.</td>
+      </tr>
+      <tr>
+        <td><strong>Model Worker Thread</strong> (per model task)</td>
+        <td>1 per sample rate</td>
+        <td><code>basePriority − (n + 1)</code>, smaller sample time → higher priority</td>
+        <td>Executes the <code>step()</code> function of one task at its sample rate.</td>
+      </tr>
+      <tr>
+        <td><strong>UDP Service</strong></td>
+        <td>1 per UDP socket (same port)</td>
+        <td>non-real-time (<code>SCHED_OTHER</code>)</td>
+        <td>Socket setup, binding, multicast membership changes, interface retries.</td>
+      </tr>
+      <tr>
+        <td><strong>TCP Client Service</strong></td>
+        <td>1 per TCP client socket (same port)</td>
+        <td>non-real-time (<code>SCHED_OTHER</code>)</td>
+        <td>Connection lifecycle: initialization, connection to the server, automatic reconnection.</td>
+      </tr>
+      <tr>
+        <td><strong>Data Recorder</strong></td>
+        <td>1 per Write Bus To File block (same ID)</td>
+        <td>non-real-time (<code>SCHED_OTHER</code>)</td>
+        <td>Transfers buffered samples to the data files in their original order.</td>
+      </tr>
+      <tr>
+        <td><strong>Thermal Zone Reader</strong></td>
+        <td>1 per Read Thermal Zones block</td>
+        <td>non-real-time (<code>SCHED_OTHER</code>)</td>
+        <td>Polls the thermal zones of the target.</td>
+      </tr>
+      <tr>
+        <td><strong>Main</strong></td>
+        <td>1</td>
+        <td>non-real-time (<code>SCHED_OTHER</code>)</td>
+        <td>Runs the entry function: initialization and termination phases; in the main loop it waits for a stop request.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 <figure class="figure">
   <img src="img/Threads.svg" alt="Diagram of all threads in the Generic Target application: Real-Time Scheduler, main, worker threads, and background management threads">
   <figcaption>Threads of the Generic Target application.</figcaption>
 </figure>
 
+<h3>Real-Time Scheduler (Master) Thread</h3>
 <p>
-  The <strong>Real-Time Scheduler thread</strong> runs with a high priority, that is fixed to
+  The <strong>Real-Time Scheduler thread</strong> runs with the highest priority, fixed to
   <code>basePriority = 49</code>. It waits for the timer events that are generated periodically with the base
   sample rate and distributes each event to all worker threads of the model.
 </p>
+
+<h3>Model Worker Threads (per Model Task)</h3>
+<p>
+  For each sample rate or periodic partition of the model, one real-time <strong>worker thread</strong> is
+  added. The priority of a worker thread depends on its sample rate — the smaller the sample time, the higher
+  the priority. For a task ID <code>n = 0 ... N</code>, where <code>0</code> belongs to the task with the
+  smallest sample time, the priority is calculated as <code>basePriority - (n + 1)</code>.
+</p>
+
+<h3>UDP Service Worker Threads</h3>
+<p>
+  Each UDP socket has a dedicated non-realtime <strong>UDP service worker thread</strong>. This thread creates
+  the socket, sets its socket options, and binds the port and device name. It also applies multicast group
+  membership changes that are requested at run time. As long as the network interface is not available, it
+  retries the socket setup and failed membership changes with pauses of 1 second. The thread runs for the
+  entire lifetime of the socket and is terminated during the termination phase of the application.
+</p>
+
+<h3>TCP Client Service Worker Threads</h3>
+<p>
+  For each TCP client socket (unique TCP port), a dedicated non-realtime <strong>TCP client service
+  thread</strong> runs in the background. This thread is responsible for the entire connection lifecycle:
+  socket initialization, port binding, establishing the TCP connection to the remote server, and automatic
+  reconnection attempts. If no connection is established, a reconnection is attempted repeatedly after a pause
+  of 100 milliseconds.
+</p>
+
+<h3>Additional Background Threads</h3>
+<p>
+  One additional <strong>background thread</strong> is added for each
+  <a href="library_gt_interface_writebustofile.html">Write Bus To File</a> block and for each
+  <a href="library_gt_targetstats_readthermalzones.html">Read Thermal Zones</a> block. The data recorder
+  thread of each recorder is responsible for writing the buffered samples to the data files (see
+  <a href="datarecording.html">Data Recording</a>); the thermal zone reader polls the thermal zones of the
+  target. Both run without a real-time priority.
+</p>
+
+<h3>Main Thread</h3>
 <p>
   The <strong>main thread</strong> executes the
   <a href="application.html#flowchart">main entry function</a> of the application. The initialization and
@@ -231,31 +291,100 @@
   <a href="application.html#mainloop">main loop</a>, the thread simply waits for a termination signal such as
   <code>SIGINT</code> or <code>SIGTERM</code>, which interrupts the loop.
 </p>
+
+<h2 id="overload">Overload Detection</h2>
 <p>
-  Each UDP socket has a dedicated non-realtime <strong>UDP service worker thread</strong>. This thread creates the
-  socket, sets its socket options, and binds the port and device name. It also applies multicast group membership
-  changes that are requested at run time. As long as the network interface is not available, it retries the socket
-  setup and failed membership changes with pauses of 1 second. The thread runs for the entire lifetime of the
-  socket and is terminated during the termination phase of the application.
-</p>
-<p>
-  The number of additional threads depends on the Simulink model: for each sample rate or periodic partition, one
-  real-time worker thread is added. The priority of a worker thread depends on its sample rate — the smaller the sample
-  time, the higher the priority. For a task ID <code>n = 0 ... N</code>, where <code>0</code> belongs to the task
-  with the smallest sample time, the priority is calculated as
-  <code>basePriority - (n + 1)</code>.
-</p>
-<p>
-  One additional <strong>background thread</strong> is added for each <a href="library_gt_interface_writebustofile.html">Write Bus To File</a> block and for each
-  <a href="library_gt_targetstats_readthermalzones.html">Read Thermal Zones</a> block. They run without a real-time priority.
-</p>
-<p>
-  For each TCP client socket (unique TCP port), a dedicated non-realtime <strong>TCP client service thread</strong> runs in
-  the background. This thread is responsible for the entire connection lifecycle:
-  socket initialization, port binding, establishing the TCP connection to the remote server, and automatic
-  reconnection attempts. If no connection is established, a reconnection is attempted repeatedly after a pause of 100 milliseconds.
+  Two kinds of lost events can occur in the real-time system: a <strong>lost tick</strong>, when the Real-Time
+  Scheduler cannot process all timer events in time (CPU overload), and a <strong>lost wakeup</strong>, when a
+  worker thread misses a trigger because it is still executing (task overload). Both are counted and can be
+  read with the corresponding library blocks.
 </p>
 
+<h3 id="cpuoverload">CPU Overload</h3>
+<p>
+  The high-priority scheduler thread waits for the periodic timer events that are generated with the base
+  sample time of the model. Because of operating-system-related latency, the thread cannot handle an event
+  immediately but only after a short delay. If the timer produces multiple events that the thread cannot handle
+  in time, a <strong>lost tick</strong> occurs. In this case, the CPU overload counter is incremented by one
+  and the lost tick counter by the number of missed events. Both counters can be read with the
+  <a href="library_gt_time_cpuoverloads.html">CPU Overloads</a> block.
+</p>
+<figure class="figure">
+  <img src="img/cpuoverload.svg" alt="Timing diagram illustrating a lost tick event when the real-time scheduler thread cannot process all timer events in time">
+  <figcaption>CPU overload: lost tick events of the periodic timer.</figcaption>
+</figure>
+
+<h3 id="taskoverload">Task Overload</h3>
+<p>
+  The master thread triggers each worker thread at its scheduled time. If a worker thread is still executing
+  its <code>step()</code> call when the next trigger arrives, it misses the event and a <strong>lost
+  wakeup</strong> occurs: the worker thread loses one time step and is triggered again only with the next event
+  from the master thread. If several wakeups are lost during a single step calculation, the corresponding
+  number of step calls is missing. The master thread detects all lost wakeups, which are counted as task
+  overloads and can be read with the <a href="library_gt_time_taskoverloads.html">Task Overloads</a> block.
+</p>
+<figure class="figure">
+  <img src="img/taskoverload.svg" alt="Timing diagram illustrating a lost wakeup when a worker thread is still executing when the master thread sends the next trigger event">
+  <figcaption>Task overload: lost wakeups of a worker thread.</figcaption>
+</figure>
+
+<h2 id="timeblocks">Time Blocks</h2>
+<p>
+  The Generic Target Toolbox provides several blocks for determining the current time. System clock times are
+  obtained from the operating system, whose clock can in turn be synchronized via an NTP or PTP server. In
+  addition to the system clock, target-related time values can be determined, such as the
+  <a href="library_gt_time_modelexecutiontime.html">Model Execution Time</a>. The table below summarizes all
+  blocks of the <code>GenericTarget / Time</code> library.
+</p>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>Block</th><th>Returns</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a href="library_gt_time_modelexecutiontime.html">Model Execution Time</a></td>
+        <td>The elapsed time since the scheduler started, measured with a steady (monotonic) clock.</td>
+      </tr>
+      <tr>
+        <td><a href="library_gt_time_unixtime.html">UNIX Time</a></td>
+        <td>The current UNIX time from the system clock.</td>
+      </tr>
+      <tr>
+        <td><a href="library_gt_time_utctime.html">UTC Time</a></td>
+        <td>The current UTC time from the system clock.</td>
+      </tr>
+      <tr>
+        <td><a href="library_gt_time_localtime.html">Local Time</a></td>
+        <td>The current local time from the system clock.</td>
+      </tr>
+      <tr>
+        <td><a href="library_gt_time_utctimestamp.html">UTC Timestamp</a></td>
+        <td>The current UTC timestamp from the system clock.</td>
+      </tr>
+      <tr>
+        <td><a href="library_gt_time_timetolatestutctimestamp.html">Time To Latest UTC Timestamp</a></td>
+        <td>The time difference between a current and a latest UTC timestamp, including midnight wrap-around.</td>
+      </tr>
+      <tr>
+        <td><a href="library_gt_time_utctimestampmovedon.html">UTC Timestamp Moved On</a></td>
+        <td>Whether a UTC timestamp has advanced since the previous sample.</td>
+      </tr>
+      <tr>
+        <td><a href="library_gt_time_taskexecutiontime.html">Task Execution Time</a></td>
+        <td>The execution time of a task (target only; <code>NaN</code> during simulation).</td>
+      </tr>
+      <tr>
+        <td><a href="library_gt_time_taskoverloads.html">Task Overloads</a></td>
+        <td>The number of lost wakeups for a task (target only).</td>
+      </tr>
+      <tr>
+        <td><a href="library_gt_time_cpuoverloads.html">CPU Overloads</a></td>
+        <td>The number of CPU overloads and lost ticks (target only).</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
       </article>
       <footer class="site-footer">
         <span>Generic Target Toolbox &mdash; offline documentation</span>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How It Works &middot; Generic Target Documentation</title>
+<link rel="icon" type="image/svg+xml" href="img/icon.svg">
+<link rel="stylesheet" href="assets/design.css">
+<script src="assets/theme.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header">
+  <div class="brand">
+    <a href="index.html" aria-label="Generic Target documentation home">
+      <img src="img/icon.svg" alt="Generic Target logo" width="34" height="34">
+      <span class="brand-name">Generic Target</span>
+    </a>
+    <span class="version-badge" title="Documentation version">v2.2.0</span>
+  </div>
+  <div class="header-actions">
+    <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme">
+      <img class="icon-moon" src="assets/icons/moon-light.svg" alt="" width="16" height="16">
+      <img class="icon-sun" src="assets/icons/sun-dark.svg" alt="" width="16" height="16">
+      <span data-theme-label>Dark mode</span>
+    </button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="site-nav" aria-label="Documentation navigation">
+<span class="nav-group-label">Overview</span>
+<nav class="nav-group" aria-label="Overview">
+<ul class="nav-list">
+  <li><a class="nav-link" href="index.html">Overview</a></li>
+</ul>
+</nav>
+<span class="nav-group-label">Getting Started</span>
+<nav class="nav-group" aria-label="Getting Started">
+<ul class="nav-list">
+  <li><a class="nav-link" href="install_toolbox.html">Install the Toolbox</a></li>
+  <li><a class="nav-link" href="prepare_target.html">Prepare the Target Computer</a></li>
+  <li><a class="nav-link" href="create_and_deploy.html">Create and Deploy a Model</a></li>
+</ul>
+</nav>
+<span class="nav-group-label">Core Concepts</span>
+<nav class="nav-group" aria-label="Core Concepts">
+<ul class="nav-list">
+  <li><a class="nav-link" href="application.html">Application Overview</a></li>
+  <li><a class="nav-link active" href="howitworks.html" aria-current="page">How It Works</a></li>
+  <li><a class="nav-link" href="timingscheduling.html">Timing and Scheduling</a></li>
+  <li><a class="nav-link" href="datarecording.html">Data Recording</a></li>
+  <li><a class="nav-link" href="consoleoutput.html">Console Output</a></li>
+  <li><a class="nav-link" href="deployment.html">Deployment Process</a></li>
+  <li><a class="nav-link" href="development_notes.html">Development Notes</a></li>
+</ul>
+</nav>
+<span class="nav-group-label">Examples</span>
+<nav class="nav-group" aria-label="Examples">
+<ul class="nav-list">
+  <li><a class="nav-link" href="example_udpreceiveloop.html">UDP Receive Loop</a></li>
+  <li><a class="nav-link" href="example_deploymultiplemodels.html">Deploy Multiple Models</a></li>
+  <li><a class="nav-link" href="autostart.html">Autostart Target Application</a></li>
+  <li><a class="nav-link" href="example_debugging.html">Debugging with VSCode</a></li>
+  <li><a class="nav-link" href="example_crashreport.html">Analyzing Crash Reports</a></li>
+</ul>
+</nav>
+<span class="nav-group-label">API Reference: Classes</span>
+<nav class="nav-group" aria-label="API Reference: Classes">
+<ul class="nav-list">
+  <li><a class="nav-link" href="packages_gt_generictarget.html">GT.GenericTarget</a></li>
+  <li><a class="nav-link" href="packages_gt_compilerflags.html">GT.CompilerFlags</a></li>
+</ul>
+</nav>
+<span class="nav-group-label">API Reference: GT Functions</span>
+<nav class="nav-group" aria-label="API Reference: GT Functions">
+<ul class="nav-list">
+  <li><a class="nav-link" href="packages_gt_builddrivers.html">GT.BuildDrivers</a></li>
+  <li><a class="nav-link" href="packages_gt_gettemplate.html">GT.GetTemplate</a></li>
+  <li><a class="nav-link" href="packages_gt_getversion.html">GT.GetVersion</a></li>
+  <li><a class="nav-link" href="packages_gt_opendocumentation.html">GT.OpenDocumentation</a></li>
+  <li><a class="nav-link" href="packages_gt_loaddatadirectory.html">GT.LoadDataDirectory</a></li>
+  <li><a class="nav-link" href="packages_gt_loaddatafiles.html">GT.LoadDataFiles</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbecellstr.html">GT.mustBeCellStr</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbechar.html">GT.mustBeChar</a></li>
+  <li><a class="nav-link" href="packages_gt_mustcontainnowhitespace.html">GT.mustContainNoWhitespace</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbehexstring.html">GT.mustBeHexString</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbeunique.html">GT.mustBeUnique</a></li>
+  <li><a class="nav-link" href="packages_gt_mustendwith.html">GT.mustEndWith</a></li>
+</ul>
+</nav>
+<span class="nav-group-label">API Reference: Simulink Library</span>
+<nav class="nav-group" aria-label="API Reference: Simulink Library">
+<ul class="nav-list">
+  <li><a class="nav-link" href="library_gt_interface_tcpclientsend.html">Interface / TCP Client Send</a></li>
+  <li><a class="nav-link" href="library_gt_interface_tcpclientreceive.html">Interface / TCP Client Receive</a></li>
+  <li><a class="nav-link" href="library_gt_interface_udpsend.html">Interface / UDP Send</a></li>
+  <li><a class="nav-link" href="library_gt_interface_udpreceive.html">Interface / UDP Receive</a></li>
+  <li><a class="nav-link" href="library_gt_interface_writebustofile.html">Interface / Write Bus To File</a></li>
+  <li><a class="nav-link" href="library_gt_interface_stopexecution.html">Interface / Stop Execution</a></li>
+  <li><a class="nav-link" href="library_gt_targetstats_applicationarguments.html">Target Stats / Application Arguments</a></li>
+  <li><a class="nav-link" href="library_gt_targetstats_readthermalzones.html">Target Stats / Read Thermal Zones</a></li>
+  <li><a class="nav-link" href="library_gt_time_modelexecutiontime.html">Time / Model Execution Time</a></li>
+  <li><a class="nav-link" href="library_gt_time_unixtime.html">Time / UNIX Time</a></li>
+  <li><a class="nav-link" href="library_gt_time_utctime.html">Time / UTC Time</a></li>
+  <li><a class="nav-link" href="library_gt_time_localtime.html">Time / Local Time</a></li>
+  <li><a class="nav-link" href="library_gt_time_taskexecutiontime.html">Time / Task Execution Time</a></li>
+  <li><a class="nav-link" href="library_gt_time_taskoverloads.html">Time / Task Overloads</a></li>
+  <li><a class="nav-link" href="library_gt_time_cpuoverloads.html">Time / CPU Overloads</a></li>
+  <li><a class="nav-link" href="library_gt_time_utctimestamp.html">Time / UTC Timestamp</a></li>
+  <li><a class="nav-link" href="library_gt_time_timetolatestutctimestamp.html">Time / Time To Latest UTC Timestamp</a></li>
+  <li><a class="nav-link" href="library_gt_time_utctimestampmovedon.html">Time / UTC Timestamp Moved On</a></li>
+</ul>
+</nav>
+  </nav>
+  <div class="content-main">
+    <main id="main-content">
+      <article>
+<h1>How It Works</h1>
+<p>
+  This page explains how a Simulink model becomes a running real-time application on the target computer.
+  The workflow consists of four stages: model development, code generation and deployment, execution, and
+  monitoring and data collection. The table below gives an overview; each stage is described in detail
+  below.
+</p>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>#</th><th>Stage</th><th>What happens</th><th>Details</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1</strong></td>
+        <td>Model development</td>
+        <td>The application is developed in Simulink on the basis of the template model.</td>
+        <td><a href="create_and_deploy.html">Create and Deploy a Model</a></td>
+      </tr>
+      <tr>
+        <td><strong>2</strong></td>
+        <td>Code generation and deployment</td>
+        <td>Simulink generates C/C++ code; the sources are transferred to the target, where they are compiled.</td>
+        <td><a href="deployment.html">Deployment Process</a></td>
+      </tr>
+      <tr>
+        <td><strong>3</strong></td>
+        <td>Execution</td>
+        <td>The Generic Target Core executes the generated code in real time on dedicated threads.</td>
+        <td><a href="application.html">Application Overview</a>, <a href="timingscheduling.html">Timing and Scheduling</a></td>
+      </tr>
+      <tr>
+        <td><strong>4</strong></td>
+        <td>Monitoring and data collection</td>
+        <td>The application writes a time-stamped log and records data continuously to files.</td>
+        <td><a href="consoleoutput.html">Console Output</a>, <a href="datarecording.html">Data Recording</a></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>1. Develop the Model</h2>
+<p>
+  A Simulink model is created on the basis of the provided
+  <a href="packages_gt_gettemplate.html">template model</a>. In general, all standard blocks that generate
+  generic C/C++ code can be used. For real-time specific functionality, the Generic Target Toolbox provides a
+  dedicated Simulink library with driver blocks for network communication, data recording, and time measurement.
+</p>
+<p>
+  Several model settings are essential for a working deployment — for example, concurrent task execution and
+  protected rate transitions. These requirements are collected on the
+  <a href="development_notes.html">Development Notes</a> page.
+</p>
+
+<h2>2. Code Generation and Deployment</h2>
+<p>
+  Deployment is performed with the MATLAB class
+  <a href="packages_gt_generictarget.html">GT.GenericTarget</a>. During code generation, Simulink produces
+  generic C/C++ code that consists primarily of a class with the following methods:
+</p>
+<ul>
+  <li><code>initialize()</code> — executed once at startup</li>
+  <li><code>step()</code> — executed periodically at the defined sampling rate</li>
+  <li><code>terminate()</code> — executed when the application stops</li>
+</ul>
+<p>
+  In addition, the <code>codeInfo.mat</code> file is generated, containing metadata such as sample rates and
+  function names. From this information and the properties of the
+  <a href="packages_gt_generictarget.html">GT.GenericTarget</a> object, a Simulink interface class is generated
+  that implements a standardized programming interface and integrates the generated code with the Generic
+  Target Core. The programming interface between the core and this interface class is always the same.
+</p>
+<figure class="figure">
+  <img src="img/Overview.svg" alt="End-to-end overview: a Simulink model is deployed from the host MATLAB environment to the target computer, where the Generic Target Core executes the generated code">
+  <figcaption>Deployment and execution overview.</figcaption>
+</figure>
+<p>
+  During deployment, both the generated model code and the Generic Target Core source code are transferred to
+  the target computer via SCP, and the deployment commands are sent via SSH. The target computer then compiles
+  all sources. The <a href="deployment.html">Deployment Process</a> page describes every step in detail,
+  including the two-step alternative (generate code first, deploy later).
+</p>
+
+<h2>3. Execution on the Target</h2>
+<p>
+  At runtime, the Generic Target Core manages the execution of the <code>initialize()</code>,
+  <code>step()</code>, and <code>terminate()</code> functions. If the model contains multiple sample rates,
+  multiple <code>step()</code> methods are generated (for example, <code>step0()</code>, <code>step1()</code>,
+  <code>step2()</code>). These run concurrently in separate threads, prioritized by sample rate — the smaller
+  the sample time, the higher the thread priority.
+</p>
+<p>
+  The <a href="application.html">Application Overview</a> page describes the application lifecycle
+  (initialization, main loop, termination), and the <a href="timingscheduling.html">Timing and Scheduling</a>
+  page explains the threading model, priorities, and overload detection in detail.
+</p>
+
+<h2>4. Monitoring and Data Collection</h2>
+<p>
+  While the application is running, it writes a time-stamped log to the
+  <a href="consoleoutput.html">console output</a>. Data recorded with the
+  <a href="library_gt_interface_writebustofile.html">Write Bus To File</a> block is written continuously to
+  files by a dedicated recording thread, so that no recorded data is lost in case of a system failure
+  (see <a href="datarecording.html">Data Recording</a>). The timing-related blocks expose the runtime status
+  of the application, such as task execution times and
+  <a href="timingscheduling.html#overload">overload counters</a>.
+</p>
+<p>
+  After the application has been stopped, the recorded data can be downloaded from the target with
+  <a href="packages_gt_generictarget.html#DownloadDataDirectory">GT.GenericTarget.DownloadDataDirectory</a> and loaded into
+  MATLAB with <a href="packages_gt_loaddatadirectory.html">GT.LoadDataDirectory</a>.
+</p>
+      </article>
+      <footer class="site-footer">
+        <span>Generic Target Toolbox &mdash; offline documentation</span>
+        <span>Version 2.2.0</span>
+      </footer>
+    </main>
+  </div>
+</div>
+<button id="backToTop" type="button" aria-label="Back to top"><img class="icon-up" src="assets/icons/arrow-up.svg" alt="" width="20" height="20"></button>
+<script src="assets/script.js"></script>
+</body>
+</html>

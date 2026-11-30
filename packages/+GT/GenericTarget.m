@@ -11,6 +11,7 @@ classdef GenericTarget < handle
         applicationArguments {mustBeTextScalar, GT.mustBeChar} = '';
         customCode {GT.mustBeUnique, GT.mustBeCellStr} = cell.empty();
         additionalCompilerFlags (1,1) GT.CompilerFlags = GT.CompilerFlags();
+        threadAffinity (1,1) GT.ThreadAffinity = GT.ThreadAffinity();
     end
     methods
         function this = GenericTarget(targetUsername, targetAddress)
@@ -583,6 +584,16 @@ classdef GenericTarget < handle
                 strStepSwitch = append(strStepSwitch, compose("\n        case %d:\n            GetModelInstance().%s();\n            break;", n - uint32(1), stepPrototypes(n)));
                 strArrayTaskNames = append(strArrayTaskNames, compose(", ""%s""", taskNames(n)));
             end
+            strArrayRealtimeCpuPool = "";
+            if (~isempty(this.threadAffinity.realtimeCpuPool))
+                strArrayRealtimeCpuPool = join(string(this.threadAffinity.realtimeCpuPool), ",");
+            end
+            strNumRealtimeCpuPool = string(numel(this.threadAffinity.realtimeCpuPool));
+            strArrayBackgroundCpuPool = "";
+            if (~isempty(this.threadAffinity.backgroundCpuPool))
+                strArrayBackgroundCpuPool = join(string(this.threadAffinity.backgroundCpuPool), ",");
+            end
+            strNumBackgroundCpuPool = string(numel(this.threadAffinity.backgroundCpuPool));
 
             % read template interface files and replace macros in both header and source template code
             strHeader = fileread(fullfile(this.GetCoreDirectory(), 'gt_template_simulink_interface.hpp'));
@@ -611,6 +622,14 @@ classdef GenericTarget < handle
             strSource = strrep(strSource, '$STEP_SWITCH$', strStepSwitch);
             strHeader = strrep(strHeader, '$TARGET_SOCKET_NAME$', this.targetSocketName);
             strSource = strrep(strSource, '$TARGET_SOCKET_NAME$', this.targetSocketName);
+            strHeader = strrep(strHeader, '$ARRAY_REALTIME_CPU_POOL$', strArrayRealtimeCpuPool);
+            strSource = strrep(strSource, '$ARRAY_REALTIME_CPU_POOL$', strArrayRealtimeCpuPool);
+            strHeader = strrep(strHeader, '$NUM_REALTIME_CPU_POOL$', strNumRealtimeCpuPool);
+            strSource = strrep(strSource, '$NUM_REALTIME_CPU_POOL$', strNumRealtimeCpuPool);
+            strHeader = strrep(strHeader, '$ARRAY_BACKGROUND_CPU_POOL$', strArrayBackgroundCpuPool);
+            strSource = strrep(strSource, '$ARRAY_BACKGROUND_CPU_POOL$', strArrayBackgroundCpuPool);
+            strHeader = strrep(strHeader, '$NUM_BACKGROUND_CPU_POOL$', strNumBackgroundCpuPool);
+            strSource = strrep(strSource, '$NUM_BACKGROUND_CPU_POOL$', strNumBackgroundCpuPool);
         end
         function CompressReleaseFolder(~, releaseFolder, zipFileName)
             % get all listings from the release folder

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Development Notes &middot; Generic Target Documentation</title>
+<link rel="icon" type="image/svg+xml" href="img/icon.svg">
+<link rel="stylesheet" href="assets/design.css">
+<script src="assets/theme.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header">
+  <div class="brand">
+    <a href="index.html" aria-label="Generic Target documentation home">
+      <img src="img/icon.svg" alt="Generic Target logo" width="34" height="34">
+      <span class="brand-name">Generic Target</span>
+    </a>
+    <span class="version-badge" title="Documentation version">v2.2.0</span>
+  </div>
+  <div class="header-actions">
+    <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme">
+      <img class="icon-moon" src="assets/icons/moon-light.svg" alt="" width="16" height="16">
+      <img class="icon-sun" src="assets/icons/sun-dark.svg" alt="" width="16" height="16">
+      <span data-theme-label>Dark mode</span>
+    </button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="site-nav" aria-label="Documentation navigation">
+<span class="nav-group-label">Overview</span>
+<nav class="nav-group" aria-label="Overview">
+<ul class="nav-list">
+  <li><a class="nav-link" href="index.html">Overview</a></li>
+</ul>
+</nav>
+<span class="nav-group-label">Getting Started</span>
+<nav class="nav-group" aria-label="Getting Started">
+<ul class="nav-list">
+  <li><a class="nav-link" href="install_toolbox.html">Install the Toolbox</a></li>
+  <li><a class="nav-link" href="prepare_target.html">Prepare the Target Computer</a></li>
+  <li><a class="nav-link" href="create_and_deploy.html">Create and Deploy a Model</a></li>
+</ul>
+</nav>
+<span class="nav-group-label">Core Concepts</span>
+<nav class="nav-group" aria-label="Core Concepts">
+<ul class="nav-list">
+  <li><a class="nav-link" href="application.html">Application Overview</a></li>
+  <li><a class="nav-link" href="howitworks.html">How It Works</a></li>
+  <li><a class="nav-link" href="timingscheduling.html">Timing and Scheduling</a></li>
+  <li><a class="nav-link" href="datarecording.html">Data Recording</a></li>
+  <li><a class="nav-link" href="consoleoutput.html">Console Output</a></li>
+  <li><a class="nav-link" href="deployment.html">Deployment Process</a></li>
+  <li><a class="nav-link active" href="development_notes.html" aria-current="page">Development Notes</a></li>
+</ul>
+</nav>
+<span class="nav-group-label">Examples</span>
+<nav class="nav-group" aria-label="Examples">
+<ul class="nav-list">
+  <li><a class="nav-link" href="example_udpreceiveloop.html">UDP Receive Loop</a></li>
+  <li><a class="nav-link" href="example_deploymultiplemodels.html">Deploy Multiple Models</a></li>
+  <li><a class="nav-link" href="autostart.html">Autostart Target Application</a></li>
+  <li><a class="nav-link" href="example_debugging.html">Debugging with VSCode</a></li>
+  <li><a class="nav-link" href="example_crashreport.html">Analyzing Crash Reports</a></li>
+</ul>
+</nav>
+<span class="nav-group-label">API Reference: Classes</span>
+<nav class="nav-group" aria-label="API Reference: Classes">
+<ul class="nav-list">
+  <li><a class="nav-link" href="packages_gt_generictarget.html">GT.GenericTarget</a></li>
+  <li><a class="nav-link" href="packages_gt_compilerflags.html">GT.CompilerFlags</a></li>
+</ul>
+</nav>
+<span class="nav-group-label">API Reference: GT Functions</span>
+<nav class="nav-group" aria-label="API Reference: GT Functions">
+<ul class="nav-list">
+  <li><a class="nav-link" href="packages_gt_builddrivers.html">GT.BuildDrivers</a></li>
+  <li><a class="nav-link" href="packages_gt_gettemplate.html">GT.GetTemplate</a></li>
+  <li><a class="nav-link" href="packages_gt_getversion.html">GT.GetVersion</a></li>
+  <li><a class="nav-link" href="packages_gt_opendocumentation.html">GT.OpenDocumentation</a></li>
+  <li><a class="nav-link" href="packages_gt_loaddatadirectory.html">GT.LoadDataDirectory</a></li>
+  <li><a class="nav-link" href="packages_gt_loaddatafiles.html">GT.LoadDataFiles</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbecellstr.html">GT.mustBeCellStr</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbechar.html">GT.mustBeChar</a></li>
+  <li><a class="nav-link" href="packages_gt_mustcontainnowhitespace.html">GT.mustContainNoWhitespace</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbehexstring.html">GT.mustBeHexString</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbeunique.html">GT.mustBeUnique</a></li>
+  <li><a class="nav-link" href="packages_gt_mustendwith.html">GT.mustEndWith</a></li>
+</ul>
+</nav>
+<span class="nav-group-label">API Reference: Simulink Library</span>
+<nav class="nav-group" aria-label="API Reference: Simulink Library">
+<ul class="nav-list">
+  <li><a class="nav-link" href="library_gt_interface_tcpclientsend.html">Interface / TCP Client Send</a></li>
+  <li><a class="nav-link" href="library_gt_interface_tcpclientreceive.html">Interface / TCP Client Receive</a></li>
+  <li><a class="nav-link" href="library_gt_interface_udpsend.html">Interface / UDP Send</a></li>
+  <li><a class="nav-link" href="library_gt_interface_udpreceive.html">Interface / UDP Receive</a></li>
+  <li><a class="nav-link" href="library_gt_interface_writebustofile.html">Interface / Write Bus To File</a></li>
+  <li><a class="nav-link" href="library_gt_interface_stopexecution.html">Interface / Stop Execution</a></li>
+  <li><a class="nav-link" href="library_gt_targetstats_applicationarguments.html">Target Stats / Application Arguments</a></li>
+  <li><a class="nav-link" href="library_gt_targetstats_readthermalzones.html">Target Stats / Read Thermal Zones</a></li>
+  <li><a class="nav-link" href="library_gt_time_modelexecutiontime.html">Time / Model Execution Time</a></li>
+  <li><a class="nav-link" href="library_gt_time_unixtime.html">Time / UNIX Time</a></li>
+  <li><a class="nav-link" href="library_gt_time_utctime.html">Time / UTC Time</a></li>
+  <li><a class="nav-link" href="library_gt_time_localtime.html">Time / Local Time</a></li>
+  <li><a class="nav-link" href="library_gt_time_taskexecutiontime.html">Time / Task Execution Time</a></li>
+  <li><a class="nav-link" href="library_gt_time_taskoverloads.html">Time / Task Overloads</a></li>
+  <li><a class="nav-link" href="library_gt_time_cpuoverloads.html">Time / CPU Overloads</a></li>
+  <li><a class="nav-link" href="library_gt_time_utctimestamp.html">Time / UTC Timestamp</a></li>
+  <li><a class="nav-link" href="library_gt_time_timetolatestutctimestamp.html">Time / Time To Latest UTC Timestamp</a></li>
+  <li><a class="nav-link" href="library_gt_time_utctimestampmovedon.html">Time / UTC Timestamp Moved On</a></li>
+</ul>
+</nav>
+  </nav>
+  <div class="content-main">
+    <main id="main-content">
+      <article>
+<h1>Development Notes</h1>
+<p>
+  When developing a target application from a Simulink model, several points must be observed. Some may seem
+  trivial, but others are not immediately obvious and can cause failures during code generation or compilation
+  on the target. The table below summarizes the guidelines; each one is explained in detail in the following
+  sections.
+</p>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>#</th><th>Guideline</th><th>Why it matters</th><th>Details</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1</strong></td>
+        <td>Use the Simulink template model</td>
+        <td>All settings required for the automated code generation and deployment process are pre-configured.</td>
+        <td><a href="#template-model">Use the Simulink template model</a></td>
+      </tr>
+      <tr>
+        <td><strong>2</strong></td>
+        <td>Enable concurrent task execution</td>
+        <td>Tasks run in parallel real-time threads on the target.</td>
+        <td><a href="#concurrent-tasks">Enable concurrent task execution</a></td>
+      </tr>
+      <tr>
+        <td><strong>3</strong></td>
+        <td>Protect rate transition blocks</td>
+        <td>Unsynchronized shared state between concurrent threads is a data race.</td>
+        <td><a href="#rate-transition">Protect rate transition blocks</a></td>
+      </tr>
+      <tr>
+        <td><strong>4</strong></td>
+        <td>Keep <code>step()</code> code exception-free</td>
+        <td>The real-time call chain is <code>noexcept</code>; an exception terminates the application.</td>
+        <td><a href="#exception-free">Keep step() code exception-free</a></td>
+      </tr>
+      <tr>
+        <td><strong>5</strong></td>
+        <td>Separate directory and socket per application</td>
+        <td>Deploying one application overwrites the software directory of another.</td>
+        <td><a href="#multiple-applications">Multiple applications on one target</a></td>
+      </tr>
+      <tr>
+        <td><strong>6</strong></td>
+        <td>Avoid the keyword <code>DEBUG</code></td>
+        <td>In DEBUG builds the C macro <code>DEBUG</code> is defined.</td>
+        <td><a href="#debug-keyword">Avoid the keyword DEBUG</a></td>
+      </tr>
+      <tr>
+        <td><strong>7</strong></td>
+        <td>Use globally unique file names</td>
+        <td>Code files of Legacy Code Tool blocks and custom code are copied into a single directory.</td>
+        <td><a href="#unique-filenames">Use globally unique file names</a></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="template-model">Use the Simulink Template Model</h2>
+<aside class="callout callout-important">
+  <p class="callout-title"><img class="callout-icon callout-icon-light" src="assets/icons/important-light.svg" alt="" width="18" height="18">
+      <img class="callout-icon callout-icon-dark" src="assets/icons/important-dark.svg" alt="" width="18" height="18">Important</p>
+  <p>
+    The MATLAB command <a href="packages_gt_gettemplate.html">GT.GetTemplate</a> generates a Simulink model in
+    the current working directory. In this template, all necessary settings are configured so that code
+    generation produces code that works correctly in the automated deployment process. If settings that affect
+    code generation are modified afterwards, the deployment process may no longer work correctly.
+  </p>
+  <p>
+    Different sample rates are executed in parallel threads on the target computer. Therefore, the option
+    <strong>Allow tasks to execute concurrently on target</strong> must be enabled in the Simulink configuration
+    parameters, and the system target file must be set to <strong>ert.tlc</strong>.
+  </p>
+</aside>
+
+<h2 id="concurrent-tasks">Enable Concurrent Task Execution</h2>
+<aside class="callout callout-important">
+  <p class="callout-title"><img class="callout-icon callout-icon-light" src="assets/icons/important-light.svg" alt="" width="18" height="18">
+      <img class="callout-icon callout-icon-dark" src="assets/icons/important-dark.svg" alt="" width="18" height="18">Important</p>
+  <p>
+    The deployed application runs every task of the model concurrently on its own real-time thread. Keep the
+    Simulink option <strong>Allow tasks to execute concurrently on target</strong> enabled (system target file
+    <strong>ert.tlc</strong>); the <a href="packages_gt_gettemplate.html">template model</a> is already
+    configured this way.
+  </p>
+  <p>
+    As a consequence, the <code>step()</code> function of each task runs independently of the others. Every
+    variable, signal, Stateflow instance, and driver work vector that is read or written inside a given
+    task's <code>step()</code> must be <strong>exclusive to that task</strong> (i.e., rate-partitioned). See
+    <a href="timingscheduling.html#concurrency">Timing and Scheduling</a> for the full contract.
+  </p>
+</aside>
+
+<h2 id="rate-transition">Protect Rate Transition Blocks</h2>
+<aside class="callout callout-important">
+  <p class="callout-title"><img class="callout-icon callout-icon-light" src="assets/icons/important-light.svg" alt="" width="18" height="18">
+      <img class="callout-icon callout-icon-dark" src="assets/icons/important-dark.svg" alt="" width="18" height="18">Important</p>
+  <p>
+    Different sample rates in the model are connected by rate transition blocks. On the target computer, the
+    corresponding threads run concurrently. To ensure data integrity, the option
+    <strong>Ensure data integrity during data transfer</strong> must be enabled in the mask of every rate
+    transition block.
+  </p>
+</aside>
+
+<h2 id="exception-free">Keep step() Code Exception-Free</h2>
+<aside class="callout callout-important">
+  <p class="callout-title"><img class="callout-icon callout-icon-light" src="assets/icons/important-light.svg" alt="" width="18" height="18">
+      <img class="callout-icon callout-icon-dark" src="assets/icons/important-dark.svg" alt="" width="18" height="18">Important</p>
+  <p>
+    The <code>step()</code> code of the model — including any custom code or blocks generated with the Legacy Code
+    Tool — runs on the real-time threads and must be <strong>exception-free</strong>. The real-time call chain is
+    <code>noexcept</code>: if an exception is thrown during execution, the C++ runtime calls
+    <code>std::terminate</code> and the target stops immediately. This is intended behaviour, not a fault of the
+    runtime. Do not rely on exceptions for error handling in the step functions; signal errors through the model
+    outputs and stop execution at runtime via the <a href="library_gt_interface_stopexecution.html">Stop Execution</a> block instead.
+  </p>
+</aside>
+
+<h2 id="multiple-applications">Multiple Applications on One Target</h2>
+<aside class="callout callout-note">
+  <p class="callout-title"><img class="callout-icon callout-icon-light" src="assets/icons/note-light.svg" alt="" width="18" height="18">
+      <img class="callout-icon callout-icon-dark" src="assets/icons/note-dark.svg" alt="" width="18" height="18">Note</p>
+  <p>
+    If several applications are to run on the same target computer, each application must use a distinct target
+    socket name and a separate software directory; otherwise, the software directory of one application is
+    overwritten when another application is deployed. Both parameters can be set
+    with the <a href="packages_gt_generictarget.html#targetSocketName">targetSocketName</a> and
+    <a href="packages_gt_generictarget.html#targetSoftwareDirectory">targetSoftwareDirectory</a> properties of
+    the <a href="packages_gt_generictarget.html">GT.GenericTarget</a> class.
+  </p>
+</aside>
+
+<h2 id="debug-keyword">Avoid the Keyword DEBUG</h2>
+<aside class="callout callout-warning">
+  <p class="callout-title"><img class="callout-icon callout-icon-light" src="assets/icons/warning-light.svg" alt="" width="18" height="18">
+      <img class="callout-icon callout-icon-dark" src="assets/icons/warning-dark.svg" alt="" width="18" height="18">Warning</p>
+  <p>
+    If the application is built in DEBUG mode, the C macro <code>DEBUG</code> is defined. Therefore, avoid block
+    and signal names that produce function or variable names containing <code>DEBUG</code> in the generated code.
+  </p>
+</aside>
+
+<h2 id="unique-filenames">Use Globally Unique File Names</h2>
+<aside class="callout callout-note">
+  <p class="callout-title"><img class="callout-icon callout-icon-light" src="assets/icons/note-light.svg" alt="" width="18" height="18">
+      <img class="callout-icon callout-icon-dark" src="assets/icons/note-dark.svg" alt="" width="18" height="18">Note — Legacy Code Tool and custom code</p>
+  <p>
+    The Legacy Code Tool can be used to generate a Simulink block directly from existing C/C++ code; most of
+    the blocks in the Generic Target library were generated this way. During code generation, all code files
+    belonging to such blocks are copied into a single directory. If two blocks use the same file name, the
+    corresponding files overwrite each other. Use globally unique file names and make sure the function names
+    within the code files are unambiguous. The same applies to additional source files added as custom code. For
+    reference, all C functions of the toolbox blocks carry the prefix <code>GT_</code>.
+  </p>
+</aside>
+      </article>
+      <footer class="site-footer">
+        <span>Generic Target Toolbox &mdash; offline documentation</span>
+        <span>Version 2.2.0</span>
+      </footer>
+    </main>
+  </div>
+</div>
+<button id="backToTop" type="button" aria-label="Back to top"><img class="icon-up" src="assets/icons/arrow-up.svg" alt="" width="20" height="20"></button>
+<script src="assets/script.js"></script>
+</body>
+</html>

@@ -37,6 +37,9 @@ RealTimeScheduler::RealTimeScheduler() {
     // start master thread
     m_masterThread = std::thread(&RealTimeScheduler::MasterThread, this);
 
+    // set thread affinity
+    gt::RuntimeEnvironment::PinToRealtimePool(m_masterThread.native_handle());
+
     // set master thread priority
     ::sched_param param;
     param.sched_priority = gt::basePriority;

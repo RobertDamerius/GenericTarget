@@ -20,6 +20,7 @@
 
 #if defined(GENERIC_TARGET_IMPLEMENTATION)
 #include <GenericTarget/GT_Common.hpp>
+#include <GenericTarget/GT_RuntimeEnvironment.hpp>
 #endif
 
 using namespace gt::driver::details;
@@ -376,6 +377,7 @@ TCPClientService::TCPClientService(const TCPClientServiceConfig& serviceConfig) 
 
     // set worker thread priority
     #if defined(GENERIC_TARGET_IMPLEMENTATION)
+    gt::RuntimeEnvironment::PinToBackgroundPool(m_worker.native_handle());
     const sched_param param{};
     const int errorCode = ::pthread_setschedparam(m_worker.native_handle(), SCHED_OTHER, &param);
     if (errorCode != 0) {

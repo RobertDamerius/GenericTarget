@@ -66,6 +66,7 @@
 #include <unistd.h>
 
 #include <GenericTarget/GT_Common.hpp>
+#include <GenericTarget/GT_RuntimeEnvironment.hpp>
 
 
 namespace gt::driver::details {
@@ -124,6 +125,7 @@ class RealTimeDataRecorder final {
 
             // A std::thread inherits the scheduling policy of its creator. Make sure the worker is never SCHED_FIFO /
             // SCHED_RR, even if the recorder is constructed from a real-time thread.
+            gt::RuntimeEnvironment::PinToBackgroundPool(m_thread.native_handle());
             const sched_param param{};
             const int errorCode = ::pthread_setschedparam(m_thread.native_handle(), SCHED_OTHER, &param);
             if (errorCode != 0) {

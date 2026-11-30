@@ -14,6 +14,7 @@
 #include <sys/utsname.h>
 #include <sys/un.h>
 #include <net/if.h>
+#include <sched.h>
 
 
 using namespace gt;
@@ -208,6 +209,22 @@ void App::PrintInfo() {
     GENERIC_TARGET_PRINT_RAW("\n");
     GENERIC_TARGET_PRINT_RAW("Maximum thread priority:  {}\n", ::sched_get_priority_max(SCHED_FIFO));
     GENERIC_TARGET_PRINT_RAW("Minimum thread priority:  {}\n", ::sched_get_priority_min(SCHED_FIFO));
+    GENERIC_TARGET_PRINT_RAW("Real-Time CPU Pool:       [");
+    for (std::size_t i{0}; i < SimulinkInterface::realtimeCpuPool.size(); ++i) {
+        if (i != 0U) {
+            GENERIC_TARGET_PRINT_RAW(", ");
+        }
+        GENERIC_TARGET_PRINT_RAW("{}", SimulinkInterface::realtimeCpuPool[i]);
+    }
+    GENERIC_TARGET_PRINT_RAW("]\n");
+    GENERIC_TARGET_PRINT_RAW("Background CPU Pool:      [");
+    for (std::size_t i{0}; i < SimulinkInterface::backgroundCpuPool.size(); ++i) {
+        if (i != 0U) {
+            GENERIC_TARGET_PRINT_RAW(", ");
+        }
+        GENERIC_TARGET_PRINT_RAW("{}", SimulinkInterface::backgroundCpuPool[i]);
+    }
+    GENERIC_TARGET_PRINT_RAW("]\n");
     GENERIC_TARGET_PRINT_RAW("\n");
     GENERIC_TARGET_PRINT_RAW("modelName:                {}\n", SimulinkInterface::modelName);
     GENERIC_TARGET_PRINT_RAW("targetSocketName:         {}\n", SimulinkInterface::targetSocketName);

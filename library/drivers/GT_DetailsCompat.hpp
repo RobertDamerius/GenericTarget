@@ -98,6 +98,12 @@ class RuntimeEnvironment final {
             return {};
         }
         static void RequestStop() noexcept {}
+        static void PinToRealtimePool(const ::pthread_t thread) {
+            static_cast<void>(thread);
+        }
+        static void PinToBackgroundPool(const ::pthread_t thread) {
+            static_cast<void>(thread);
+        }
 };
 
 

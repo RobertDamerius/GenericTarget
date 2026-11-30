@@ -46,16 +46,18 @@
 <nav class="nav-group" aria-label="Core Concepts">
 <ul class="nav-list">
   <li><a class="nav-link" href="application.html">Application Overview</a></li>
+  <li><a class="nav-link" href="howitworks.html">How It Works</a></li>
   <li><a class="nav-link" href="timingscheduling.html">Timing and Scheduling</a></li>
   <li><a class="nav-link" href="datarecording.html">Data Recording</a></li>
   <li><a class="nav-link active" href="consoleoutput.html" aria-current="page">Console Output</a></li>
   <li><a class="nav-link" href="deployment.html">Deployment Process</a></li>
+  <li><a class="nav-link" href="development_notes.html">Development Notes</a></li>
 </ul>
 </nav>
 <span class="nav-group-label">Examples</span>
 <nav class="nav-group" aria-label="Examples">
 <ul class="nav-list">
-  <li><a class="nav-link" href="example_udpreceiveloop.html">UDP Reception Loop</a></li>
+  <li><a class="nav-link" href="example_udpreceiveloop.html">UDP Receive Loop</a></li>
   <li><a class="nav-link" href="example_deploymultiplemodels.html">Deploy Multiple Models</a></li>
   <li><a class="nav-link" href="autostart.html">Autostart Target Application</a></li>
   <li><a class="nav-link" href="example_debugging.html">Debugging with VSCode</a></li>
@@ -123,7 +125,7 @@
 <h2>Example Console Output</h2>
 <p>A typical console output is shown below:</p>
 <pre>==========================================================================
-[2026-11-21 19:48:05.231263403 UTC] &gt;&gt;&gt; TARGET START (PID: 1228)
+[2026-11-30 21:12:04.177102722 UTC] >>> TARGET START (PID: 656)
 ==========================================================================
 
 sysname:                  Linux
@@ -140,6 +142,8 @@ Application Path:         /home/target/GenericTarget/
 Arguments:                [/home/target/GenericTarget/GenericTarget]
 Maximum thread priority:  99
 Minimum thread priority:  1
+Real-Time CPU Pool:       []
+Background CPU Pool:      []
 
 modelName:                model
 targetSocketName:         /run/generic-target/app.lock
@@ -148,27 +152,18 @@ basePriority:             49
 tasks:                    [0]: name="D1", sampleTicks=1, sampleOffset=0
                           [1]: name="D2", sampleTicks=100, sampleOffset=0
 
-[2026-11-21 19:48:05.231510724 UTC] [INFO] Creating application socket
-[2026-11-21 19:48:05.231516334 UTC] [INFO] Creating real-time scheduler
-[2026-11-21 19:48:05.235838770 UTC] [INFO] Initializing model
-[2026-11-21 19:48:05.241518218 UTC] [INFO] UDP socket operational {port=0, deviceName="", socketPriority=6, allowBroadcast=0, allowZeroLengthMessage=0, multicastAll=1, multicastLoop=1, multicastTTL=1, multicastInterfaceAddress=0.0.0.0}
-[2026-11-21 19:48:05.244202168 UTC] [INFO] Starting recording session
-[2026-11-21 19:48:05.249510960 UTC] [INFO] Starting data recorder {numBytesPerSample=334, numSamplesPerFile=0, sampleCapacityLog2=4, baseFileName="/mnt/d/Data/Repositories/GenericTarget/test/release/data/20261121_194805244/bus_"}
-[2026-11-21 19:48:05.253439139 UTC] [INFO] UDP socket operational {port=-1, deviceName="", socketPriority=6, allowBroadcast=1, allowZeroLengthMessage=0, multicastAll=1, multicastLoop=1, multicastTTL=1, multicastInterfaceAddress=0.0.0.0}
-[2026-11-21 19:48:05.253466429 UTC] [INFO] UDP socket operational {port=1900, deviceName="", socketPriority=6, allowBroadcast=0, allowZeroLengthMessage=0, multicastAll=1, multicastLoop=1, multicastTTL=1, multicastInterfaceAddress=0.0.0.0}
-[2026-11-21 19:48:05.253482451 UTC] [INFO] Starting real-time scheduling
-[2026-11-21 19:48:05.253529420 UTC] [INFO] Real-time application running
-[2026-11-21 19:48:05.253640617 UTC] [INFO] All UDP sockets are ready for operation
-[2026-11-21 19:48:15.253831719 UTC] [INFO] The application is interrupted by a stop request.
-[2026-11-21 19:48:15.253927467 UTC] [INFO] Stopping real-time scheduler
-[2026-11-21 19:48:15.254348658 UTC] [INFO] Terminating model
-[2026-11-21 19:48:15.279726991 UTC] [INFO] Closed UDP socket {port=0, deviceName="", socketPriority=6, allowBroadcast=0, allowZeroLengthMessage=0, multicastAll=1, multicastLoop=1, multicastTTL=1, multicastInterfaceAddress=0.0.0.0}
-[2026-11-21 19:48:15.279789889 UTC] [INFO] Closed UDP socket {port=-1, deviceName="", socketPriority=6, allowBroadcast=1, allowZeroLengthMessage=0, multicastAll=1, multicastLoop=1, multicastTTL=1, multicastInterfaceAddress=0.0.0.0}
-[2026-11-21 19:48:15.279874209 UTC] [INFO] Closed UDP socket {port=1900, deviceName="", socketPriority=6, allowBroadcast=0, allowZeroLengthMessage=0, multicastAll=1, multicastLoop=1, multicastTTL=1, multicastInterfaceAddress=0.0.0.0}
-[2026-11-21 19:48:15.282913765 UTC] [INFO] Destroying real-time scheduler
-[2026-11-21 19:48:15.282946837 UTC] [INFO] Destroying application socket
+[2026-11-30 21:12:04.177271425 UTC] [INFO] Creating application socket
+[2026-11-30 21:12:04.177279510 UTC] [INFO] Creating real-time scheduler
+[2026-11-30 21:12:04.182163706 UTC] [INFO] Initializing model
+[2026-11-30 21:12:04.200398755 UTC] [INFO] Starting real-time scheduling
+[2026-11-30 21:12:04.200434020 UTC] [INFO] Real-time application running
+[2026-11-30 21:12:14.200599801 UTC] [INFO] The application is interrupted by a stop request.
+[2026-11-30 21:12:14.200699263 UTC] [INFO] Stopping real-time scheduler
+[2026-11-30 21:12:14.200982522 UTC] [INFO] Terminating model
+[2026-11-30 21:12:14.231652516 UTC] [INFO] Destroying real-time scheduler
+[2026-11-30 21:12:14.231740611 UTC] [INFO] Destroying application socket
 --------------------------------------------------------------------------
-[2026-11-21 19:48:15.282971385 UTC] &lt;&lt;&lt; TARGET STOP (PID: 1228)
+[2026-11-30 21:12:14.231757197 UTC] <<< TARGET STOP (PID: 656)
 ==========================================================================</pre>
 
 <h2>Log Format</h2>

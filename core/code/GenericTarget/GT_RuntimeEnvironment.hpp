@@ -5,6 +5,7 @@
 #include <span>
 #include <string>
 #include <memory>
+#include <pthread.h>
 #include <GenericTarget/GT_App.hpp>
 #include <GenericTarget/GT_Semaphore.hpp>
 
@@ -63,6 +64,22 @@ class RuntimeEnvironment final {
          * @brief Call this function if the real-time application is to be terminated.
          */
         static void RequestStop() noexcept;
+
+        /**
+         * @brief Pin a thread to the real-time pool.
+         * @param[in] thread The thread to be pinned to the real-time pool.
+         * @throws std::invalid_argument if CPU number is invalid.
+         * @throws std::runtime_error if affinity could not be set.
+         */
+        static void PinToRealtimePool(const ::pthread_t thread);
+
+        /**
+         * @brief Pin a thread to the non-realtime background pool.
+         * @param[in] thread The thread to be pinned to the background pool.
+         * @throws std::invalid_argument if CPU number is invalid.
+         * @throws std::runtime_error if affinity could not be set.
+         */
+        static void PinToBackgroundPool(const ::pthread_t thread);
 
     protected:
         /* Only the main entry function is allowed to access the protected member functions */

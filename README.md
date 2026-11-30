@@ -5,21 +5,23 @@
   <br><br>
   <a href="https://github.com/RobertDamerius/GenericTarget/releases/latest"><img src="https://img.shields.io/github/v/release/RobertDamerius/GenericTarget?include_prereleases&label=release" alt="Latest release" /></a>
   <a href="https://github.com/RobertDamerius/GenericTarget/blob/main/LICENSE"><img src="https://img.shields.io/github/license/RobertDamerius/GenericTarget" alt="MIT License" /></a>
-  <a href="readme.html"><img src="https://img.shields.io/badge/docs-offline%20HTML-blue" alt="Offline documentation" /></a>
+  <a href="documentation/index.html"><img src="https://img.shields.io/badge/docs-offline%20HTML-blue" alt="Offline documentation" /></a>
   <a href="https://mathworks.com/products/simulink.html"><img src="https://img.shields.io/badge/MATLAB-R2025b%2B-orange" alt="MATLAB R2025b+" /></a>
   <br><br>
 </div>
 
-Generic Target deploys MATLAB/Simulink models as real-time applications on Linux. It can run on any 64-bit hardware capable of running Linux; real-time operation requires a **PREEMPT_RT** kernel. The toolbox is designed for applications that communicate with external devices over network interfaces, with support for protocols such as UDP and TCP.
+Generic Target deploys MATLAB/Simulink models as real-time applications on Linux. The target can be any
+**little-endian, 64-bit** machine (for example x86_64 or ARM64) running a **PREEMPT_RT** kernel; no
+vendor-specific target hardware is required. The toolbox is designed for applications that communicate with
+external devices over network interfaces, with support for UDP and TCP.
 
 ## 📋 Requirements
 
 ### Host Computer
 
-- MATLAB R2025b or newer.
-- Simulink and Embedded Coder.
+- MATLAB R2025b or newer, with Simulink and Embedded Coder.
 - SSH/SCP client for deploying to a remote target.
-- A C/C++ compiler configured in MATLAB with `mex -setup` to build or rebuild driver blocks.
+- C/C++ compiler configured in MATLAB with `mex -setup` to build or rebuild the driver blocks.
 
 ### Target Computer
 
@@ -30,13 +32,13 @@ Generic Target deploys MATLAB/Simulink models as real-time applications on Linux
 
 ## ✨ Features
 
-- **Hardware agnostic**: Runs in Linux userspace and supports Linux-compatible 64-bit hardware.
-- **Multithreading**: Schedules tasks with multiple sample rates using thread priorities.
-- **UDP communication**: Provides direct socket access, sender addresses, dynamic multicast joining, and socket error handling.
-- **TCP communication**: Manages connection lifecycle, disconnections, and automatic reconnection.
-- **Timing**: Provides system time in local, UTC, and UNIX timestamp formats.
-- **Data recording**: Writes data continuously to reduce loss in case of system failure.
-- **System monitoring**: Exposes thermal zones, CPU and task overloads, and task execution time.
+- **Hardware agnostic**: runs in Linux userspace and supports any Linux-compatible, 64-bit hardware.
+- **Multi-rate scheduling**: executes tasks with multiple sample rates in parallel real-time threads, prioritized by sample rate with `SCHED_FIFO`.
+- **UDP communication**: direct socket access, sender addresses, dynamic multicast joining, and socket error handling.
+- **TCP communication**: connection lifecycle management, disconnection handling, and automatic reconnection.
+- **Timing**: system time in local, UTC, and UNIX timestamp formats, model execution time, and nanosecond-accurate UTC timestamps.
+- **Data recording**: writes recorded data continuously to files, so no data is lost in case of a system failure.
+- **System monitoring**: exposes thermal zones, application arguments, CPU and task overloads, and task execution time.
 
 ## 📦 Install
 
@@ -46,33 +48,43 @@ Clone this repository or download the [latest release](https://github.com/Robert
 GT.BuildDrivers()
 ```
 
-For installation through MATLAB projects, see the documentation.
+The documentation also covers adding the toolbox as a reference project to an existing MATLAB project.
 
 ## 🚀 Get Started
 
-Open [readme.html](readme.html) in a browser for target setup instructions and a guide to creating and deploying an application.
+Open [readme.html](readme.html) in a browser for the complete documentation: target setup, creating and deploying a model, and running the application. The shortest path is:
+
+1. [Install the toolbox](documentation/install_toolbox.html) — `install.m` and `GT.BuildDrivers()`.
+2. [Prepare the target computer](documentation/prepare_target.html) — Linux with PREEMPT_RT and passwordless SSH.
+3. [Create and deploy a model](documentation/create_and_deploy.html) — `GT.GetTemplate()`, develop, then `GT.GenericTarget(...).Deploy(model)`.
 
 ## 📖 Documentation
 
-The offline HTML documentation covers setup, configuration and deployment. Open [readme.html](readme.html) in a browser, or launch it from MATLAB:
+The offline HTML documentation is the entry point [documentation/index.html](documentation/index.html) (the
+repository root `readme.html` redirects to it). Open it directly in a browser, or launch it from MATLAB:
 
 ```matlab
 GT.OpenDocumentation()
 ```
+
+The documentation covers installation, target preparation, core concepts (application lifecycle, timing and
+scheduling, data recording, console output, deployment), worked examples, and a complete API reference for the
+MATLAB package and the Simulink library.
 
 ## 📁 Repository Overview
 
 | File / Directory    | Description                                 |
 | :------------------ | :------------------------------------------ |
 | `core/`             | Generic Target Core source and templates    |
-| `documentation/`    | offline HTML documentation and source files |
+| `documentation/`    | offline HTML documentation                  |
 | `library/`          | MATLAB/Simulink library                     |
 | `packages/`         | MATLAB `GT` package                         |
 | `resources/`        | MATLAB project definition files             |
+| `test/`             | test model and deployment scripts           |
 | `GenericTarget.prj` | MATLAB project                              |
 | `install.m`         | adds the toolbox to the MATLAB path         |
 | `LICENSE`           | license information                         |
-| `readme.html`       | entry point for the HTML documentation      |
+| `readme.html`       | redirect to the HTML documentation          |
 | `README.md`         | this file                                   |
 
 ## 📄 License
