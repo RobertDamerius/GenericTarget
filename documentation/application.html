@@ -168,6 +168,7 @@
   <li>Lock memory pages to prevent swapping via <code>mlockall(MCL_CURRENT | MCL_FUTURE)</code>.</li>
   <li>Set up signal handlers for handling <code>SIGINT</code>/<code>SIGTERM</code>, as well as a crash handler that creates backtrace logs.</li>
   <li>Set the file mode creation mask globally via <code>umask(0000)</code>, such that all data recording files created have full user permissions.</li>
+  <li>Set scheduling policy of the main thread.</li>
 </ul>
 
 <aside class="callout callout-note">
@@ -271,7 +272,8 @@
       <tr><td><code>1</code></td><td><code>MemoryLockFailed</code></td><td>Failed to lock memory pages using <code>mlockall(MCL_CURRENT | MCL_FUTURE)</code>. This prevents the application from being swapped to disk, which is essential for real-time behavior.</td></tr>
       <tr><td><code>2</code></td><td><code>SignalHandlerFailed</code></td><td>Failed to set up signal handlers for <code>SIGINT</code>, <code>SIGTERM</code>, or the crash handler. This typically indicates an error in installing the signal handling routines.</td></tr>
       <tr><td><code>3</code></td><td><code>SemaphoreInitFailed</code></td><td>Failed to initialize a semaphore for the main thread. The Semaphore is used to wait for stop requests.</td></tr>
-      <tr><td><code>4</code></td><td><code>AppStartupFailed</code></td><td>A generic startup failure that occurred during the initialization phase.</td></tr>
+      <tr><td><code>4</code></td><td><code>SchedParamFailed</code></td><td>Failed to set scheduling parameter for the main thread. The main thread uses the <code>SCHED_OTHER</code> scheduling policy with a default non-realtime priority.</td></tr>
+      <tr><td><code>5</code></td><td><code>AppStartupFailed</code></td><td>A generic startup failure that occurred during the initialization phase.</td></tr>
       <tr><td><code>128 + signal</code></td><td><code>CrashHandler</code></td><td>The application crashed with <code>signal</code> and printed a <a href="example_crashreport.html">backtrace</a> to the console output.</td></tr>
     </tbody>
   </table>

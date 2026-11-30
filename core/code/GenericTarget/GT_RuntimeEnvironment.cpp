@@ -86,6 +86,14 @@ int RuntimeEnvironment::Main(int argc, char** argv) {
         return exit_code::SemaphoreInitFailed;
     }
 
+    // ensure that the main thread is a non-realtime background thread
+    const sched_param param{};
+    const int errorCode = ::pthread_setschedparam(::pthread_self(), SCHED_OTHER, &param);
+    if (errorCode != 0) {
+        GENERIC_TARGET_PRINT_ERROR("Failed to set scheduling policy SCHED_OTHER for main thread with error code {}", errorCode);
+        return exit_code::SchedParamFailed;
+    }
+
     // set file mode creation mask globally
     constexpr int kMaskUnrestricted{0000};
     static_cast<void>(::umask(kMaskUnrestricted));

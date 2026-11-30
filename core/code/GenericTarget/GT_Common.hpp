@@ -91,7 +91,8 @@ namespace exit_code {
     constexpr int MemoryLockFailed{1};
     constexpr int SignalHandlerFailed{2};
     constexpr int SemaphoreInitFailed{3};
-    constexpr int AppStartupFailed{4};
+    constexpr int SchedParamFailed{4};
+    constexpr int AppStartupFailed{5};
 } /* namespace: exit_code*/
 
 
