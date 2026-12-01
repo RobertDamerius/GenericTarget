@@ -313,10 +313,14 @@
 <h3>Update the GRUB bootloader menu</h3>
 <p>
   The GRUB configuration can be adjusted to reduce the bootloader timeout, which by default can delay every boot
-  by several seconds. To modify the configuration, open the GRUB defaults file with the <strong>nano</strong>
-  editor:
+  by several seconds. The configuration is stored in the <code>/etc/default/grub</code> file. Open this file
+  with the <strong>nano</strong> editor to make your boot option changes:
 </p>
 <pre>sudo nano /etc/default/grub</pre>
+<p>
+  Make any GRUB changes in this <code>/etc/default/grub</code> file, for example in the
+  <code>GRUB_CMDLINE_LINUX_DEFAULT</code> setting.
+</p>
 <p>After the changes, regenerate the bootloader configuration with:</p>
 <pre>sudo update-grub</pre>
 <p>The exact boot options available depend on the GRUB version and the distribution.</p>
@@ -324,17 +328,57 @@
 <h3 id="isolating-cpu-cores">Isolating CPU cores</h3>
 <p>
   Application threads can be pinned to specific CPU cores using
-  <a href="packages_gt_threadaffinity.html">threadAffinity</a>. CPU cores can additionally be isolated via the
-  GRUB <code>isolcpus</code> option, which prevents the general-purpose
-  scheduler from placing operating system processes on those cores. This allows the operating system to be
-  restricted to certain cores while others are dedicated to the real-time application. For example, on an 8-core
-  system, cores 0 and 1 can be left to the operating system while cores 2 to 7 are isolated:
+  <a href="packages_gt_threadaffinity.html">threadAffinity</a>. CPU isolation and IRQ affinity are separate
+  settings: pinning a real-time thread should be combined with isolating its cores and moving IRQs away from
+  those cores. IRQ, short for interrupt request, means a hardware or software event such as a network packet or
+  disk request that asks the operating system to stop its current work temporarily and handle the event.
 </p>
-<pre>GRUB_CMDLINE_LINUX_DEFAULT="isolcpus=2-7"</pre>
+<p>
+  For a fixed 8-logical-CPU layout, a practical starting point is to keep CPUs 0 and 1 as housekeeping cores
+  and isolate CPUs 2 through 7 for real-time and background threads:
+</p>
+<pre><code>GRUB_CMDLINE_LINUX_DEFAULT="<span class="command-highlight-blue">isolcpus=domain,managed_irq,2-7</span> <span class="command-highlight-green">irqaffinity=0-1</span> <span class="command-highlight-orange">rcu_nocbs=2-7</span>"</code></pre>
+<ul>
+  <li><code><span class="command-highlight-blue">domain</span></code> takes the isolated cores out of scheduler load
+      balancing and keeps unbound workqueues and kernel threads away from them.</li>
+  <li><code><span class="command-highlight-blue">managed_irq</span></code> directs managed IRQs, such as
+      multi-queue NIC and NVMe queues, toward housekeeping cores where the kernel supports it.</li>
+  <li><code><span class="command-highlight-blue">2-7</span></code> identifies the isolated real-time CPUs.</li>
+  <li><code><span class="command-highlight-green">irqaffinity=0-1</span></code> sets the default affinity for
+      other IRQs to the housekeeping CPUs.</li>
+  <li><code><span class="command-highlight-orange">rcu_nocbs=2-7</span></code> moves Read-Copy Update (RCU)
+      callback processing off the real-time CPUs. RCU is a Linux synchronization mechanism that allows many
+      threads to read shared kernel data while the kernel safely updates it.</li>
+</ul>
+<p>
+  Explicit thread affinity still overrides isolation. Therefore, it is also possible to pin real-time threads to CPUs 2 through 7 and
+  place ordinary background workers on CPUs 0 and 1. Always retain at least one housekeeping core, ideally CPU
+  0 plus another core, so the kernel has somewhere to run its work.
+</p>
 <p>
   After any change to the GRUB configuration, run <code>sudo update-grub</code> and reboot the target for the
   changes to take effect.
 </p>
+<aside class="callout callout-important">
+  <p class="callout-title"><img class="callout-icon callout-icon-light" src="assets/icons/important-light.svg" alt="" width="18" height="18">
+      <img class="callout-icon callout-icon-dark" src="assets/icons/important-dark.svg" alt="" width="18" height="18">IRQ maintenance</p>
+  <p>
+    The <code>irqbalance</code> service automatically distributes IRQs and may move them back onto isolated CPUs.
+    To disable it on Debian, first open a terminal on the target and stop the running service:
+  </p>
+  <pre>sudo systemctl stop irqbalance</pre>
+  <p>Prevent it from starting again after a reboot:</p>
+  <pre>sudo systemctl disable irqbalance</pre>
+  <p>Verify that the service is stopped and disabled:</p>
+  <pre>sudo systemctl status irqbalance</pre>
+  <p>
+    The status should show <code>inactive (dead)</code> and a disabled unit. If you prefer to keep
+    <code>irqbalance</code> enabled, exclude CPUs 2 through 7 instead. Add
+    <code>IRQBALANCE_BANNED_CPULIST=2-7</code> to the service configuration, then restart the service:
+  </p>
+  <pre>sudo nano /etc/default/irqbalance</pre>
+  <pre>sudo systemctl restart irqbalance</pre>
+</aside>
 
       </article>
       <footer class="site-footer">

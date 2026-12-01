@@ -140,9 +140,9 @@
   <code>/etc/systemd/system/</code> describes how a program should be started; once enabled, the corresponding
   service runs automatically at every boot. Create the service file with:
 </p>
-<pre>sudo nano /etc/systemd/system/generictarget.service</pre>
+<pre><code>sudo nano /etc/systemd/system/generictarget.service</code></pre>
 <p>Paste the following configuration into the file:</p>
-<pre>[Unit]
+<pre><code>[Unit]
 Description=GenericTarget
 After=network.target remote-fs.target
 
@@ -154,27 +154,27 @@ User=root
 ExecStartPre=/bin/sleep 5
 
 # Ensure log file exists and is owned by your regular user before starting
-ExecStartPre=/bin/touch /home/UserName/PathToApplication/output.log
-ExecStartPre=/bin/chown UserName:UserName /home/UserName/PathToApplication/output.log
+ExecStartPre=/bin/touch /home/<span class="command-highlight-red">UserName</span>/<span class="command-highlight-red">PathToApplication</span>/output.log
+ExecStartPre=/bin/chown <span class="command-highlight-red">UserName</span>:<span class="command-highlight-red">UserName</span> /home/<span class="command-highlight-red">UserName</span>/<span class="command-highlight-red">PathToApplication</span>/output.log
 
 # Run application
-ExecStart=/home/UserName/PathToApplication/ApplicationName
+ExecStart=/home/<span class="command-highlight-red">UserName</span>/<span class="command-highlight-red">PathToApplication</span>/<span class="command-highlight-red">ApplicationName</span>
 
 # Systemd native logging (append mode)
-StandardOutput=append:/home/UserName/PathToApplication/output.log
+StandardOutput=append:/home/<span class="command-highlight-red">UserName</span>/<span class="command-highlight-red">PathToApplication</span>/output.log
 StandardError=inherit
 
 # Restart behavior in case of crashes
 Restart=no
 
 [Install]
-WantedBy=multi-user.target</pre>
+WantedBy=multi-user.target</code></pre>
 <p>Before saving, replace the placeholders with your own values:</p>
 <ul>
-  <li><code>UserName</code> — the user name on the target computer.</li>
-  <li><code>PathToApplication</code> — the path of the application directory in the user's home folder (default:
+  <li><code><span class="command-highlight-red">UserName</span></code> — the user name on the target computer.</li>
+  <li><code><span class="command-highlight-red">PathToApplication</span></code> — the path of the application directory in the user's home folder (default:
       <code>GenericTarget</code>).</li>
-  <li><code>ApplicationName</code> — the name of the deployed executable as found in the application
+  <li><code><span class="command-highlight-red">ApplicationName</span></code> — the name of the deployed executable as found in the application
       directory (default: <code>GenericTarget</code>).</li>
 </ul>
 <h3>What the configuration does</h3>
@@ -194,10 +194,10 @@ WantedBy=multi-user.target</pre>
       needed.</li>
   <li><code>ExecStartPre=/bin/touch .../output.log</code> — create the log file in advance so that it exists before the
       application starts.</li>
-  <li><code>ExecStartPre=/bin/chown UserName:UserName .../output.log</code> — set ownership of the log file to your
+  <li><code>ExecStartPre=/bin/chown <span class="command-highlight-red">UserName</span>:<span class="command-highlight-red">UserName</span> .../output.log</code> — set ownership of the log file to your
       regular user, making it readable and writable from a non-root session (for example when reading logs over
       SSH).</li>
-  <li><code>ExecStart=.../ApplicationName</code> — start the application. Configure CPU pinning through the
+  <li><code>ExecStart=.../<span class="command-highlight-red">ApplicationName</span></code> — start the application. Configure CPU pinning through the
       <code>threadAffinity</code> property before generating and deploying the application; see
       <a href="packages_gt_threadaffinity.html">Thread Affinity</a>.</li>
   <li><code>StandardOutput=append:.../output.log</code> — append all console output to the log file instead of writing

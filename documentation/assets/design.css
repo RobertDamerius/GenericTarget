@@ -567,6 +567,33 @@ pre code {
   word-break: normal;
 }
 
+.command-highlight-blue,
+.command-highlight-green,
+.command-highlight-orange,
+.command-highlight-red {
+  padding: 0.08em 0.22em;
+  border-radius: 4px;
+  color: #e2e8f0;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.command-highlight-blue {
+  background-color: rgba(59, 130, 246, 0.55);
+}
+
+.command-highlight-green {
+  background-color: rgba(22, 163, 74, 0.55);
+}
+
+.command-highlight-orange {
+  background-color: rgba(234, 88, 12, 0.55);
+}
+
+.command-highlight-red {
+  background-color: rgba(220, 38, 38, 0.55);
+}
+
 .codeblock {
   position: relative;
 }
