@@ -37,7 +37,7 @@ external devices over network interfaces, with support for UDP and TCP.
 - **UDP communication**: direct socket access, sender addresses, dynamic multicast joining, and socket error handling.
 - **TCP communication**: connection lifecycle management, disconnection handling, and automatic reconnection.
 - **Timing**: system time in local, UTC, and UNIX timestamp formats, model execution time, and nanosecond-accurate UTC timestamps.
-- **Data recording**: writes recorded data continuously to files, so no data is lost in case of a system failure.
+- **Data recording**: continuously writes and syncs samples to storage on a background thread, so completed records survive an abrupt failure without waiting for normal shutdown.
 - **System monitoring**: exposes thermal zones, application arguments, CPU and task overloads, and task execution time.
 
 ## 📦 Install

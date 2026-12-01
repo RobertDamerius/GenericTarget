@@ -126,9 +126,10 @@
 
 <h2 id="architecture">Architecture: Timer, Scheduler, Worker Threads</h2>
 <p>
-  The target application is multi-threaded. A hardware timer generates periodic events with a period equal to
-  the base sample time of the Simulink model. A <strong>Real-Time Scheduler</strong> (master) thread receives
-  these timer events and distributes them to the <strong>worker threads</strong> in a timely manner.
+  The target application is multi-threaded. The core arms a Linux <code>timerfd</code> against
+  <code>CLOCK_MONOTONIC</code> with a period equal to the base sample time of the Simulink model. A
+  <strong>Real-Time Scheduler</strong> (master) thread waits for timer expirations and distributes them to the
+  <strong>worker threads</strong>.
 </p>
 <p>
   Each sample rate, or periodic partition, in the Simulink model corresponds to a separate worker thread.
@@ -136,7 +137,7 @@
   receives the trigger from the master thread, it executes the corresponding function from the generated code.
 </p>
 <figure class="figure">
-  <img src="img/timingscheduling.svg" alt="Timing diagram of a hardware timer generating periodic events that are distributed by the master thread to three worker threads">
+  <img src="img/timingscheduling.svg" alt="Timing diagram of Linux timerfd expirations distributed by the master thread to three worker threads">
   <figcaption>Example with three worker threads. Timer events are symbolized by a red stopwatch.</figcaption>
 </figure>
 <p>

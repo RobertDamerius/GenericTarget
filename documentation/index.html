@@ -153,7 +153,11 @@
   </div>
   <div class="component-card">
     <h3>Data recording</h3>
-    <p>Writes recorded data continuously to files, so that no data is lost in case of a crash or power failure.</p>
+    <p>
+      Continuously writes and syncs samples to storage on a background thread, so completed records survive an
+      abrupt failure without waiting for normal shutdown. Samples still buffered or being written may be lost,
+      and a writer overrun can overwrite older samples.
+    </p>
   </div>
   <div class="component-card">
     <h3>Timing</h3>

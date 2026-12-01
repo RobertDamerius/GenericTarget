@@ -122,7 +122,9 @@
   Data recording is performed with the <a href="library_gt_interface_writebustofile.html">Write Bus To File</a> block.
   Recorded data is written to files automatically: each sample is first written into an internal ring buffer, and a
   dedicated non-realtime recording thread transfers the buffered samples to the data files. Every data recorder
-  object is identified by a unique ID, which is also used in the names of the recording files.
+  object is identified by a unique ID, which is also used in the names of the recording files. The thread writes
+  and syncs samples continuously, so completed records are preserved if the application or target fails before an
+  orderly shutdown.
 </p>
 
 <h2>Initialization</h2>
@@ -136,8 +138,9 @@
 
 <h2>Termination</h2>
 <p>
-  During the termination phase, any samples that are still buffered are flushed to the data files, so that no
-  recorded data is lost.
+  During orderly termination, samples still in the ring buffer are drained to the data files. This cannot recover
+  samples already overwritten because the recording thread fell behind. An abrupt process or system failure can
+  also lose samples still buffered or in the process of being written.
 </p>
 
 <h2>Separate Data Recording Thread</h2>
@@ -146,10 +149,11 @@
   buffered samples to the data files in their original order. When the number of written samples reaches the
   <code>numSamplesPerFile</code> parameter set in the mask of the corresponding Write Bus To File block, the thread
   automatically opens a new data file and continues writing there; if this parameter is zero, all samples are
-  written to a single file. Every sample is written and synced to physical storage before the next one is touched,
-  so after a crash or power loss only samples that were still in the ring buffer or in the process of being written
-  are lost. If the recording thread cannot keep up with the sample rate, new samples overwrite the oldest ones in
-  the ring buffer and data may be lost (see <a href="library_gt_interface_writebustofile.html#ring-buffer">Ring Buffer</a>).
+  written to a single file. Each sample is synced to storage before the next one is written. Consequently, a crash
+  or power loss does not discard all data: only samples still in the ring buffer or in the process of being written
+  may be lost. If the recording thread cannot keep up with the sample rate, new samples overwrite the oldest ones
+  in the ring buffer and data may be lost (see
+  <a href="library_gt_interface_writebustofile.html#ring-buffer">Ring Buffer</a>).
 </p>
 
 <h2 id="protocol">File Format</h2>

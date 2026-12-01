@@ -182,8 +182,10 @@
   internal ring buffer (see <a href="#ring-buffer">Ring Buffer</a>). When the number of written samples reaches
   the value of <code>numSamplesPerFile</code>, the background thread opens a new data file and continues
   writing there. Each recorded sample contains the <a href="library_gt_time_utctime.html">UTC Time</a> as well
-  as all values of the bus at that point in time. During termination of the application, any samples still held
-  in the buffer are flushed to the data files so that no recorded data is lost.
+  as all values of the bus at that point in time. The background thread syncs each sample to storage before writing
+  the next, so completed records survive an abrupt failure without waiting for orderly termination. Samples still
+  held in the buffer or being written may be lost, and if the thread falls behind, older samples may be overwritten.
+  During orderly termination, remaining buffered samples are drained to the data files.
 </p>
 
 <h3 id="ring-buffer">Ring Buffer</h3>

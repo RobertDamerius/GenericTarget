@@ -219,9 +219,11 @@
   While the application is running, it writes a time-stamped log to the
   <a href="consoleoutput.html">console output</a>. Data recorded with the
   <a href="library_gt_interface_writebustofile.html">Write Bus To File</a> block is written continuously to
-  files by a dedicated recording thread, so that no recorded data is lost in case of a system failure
-  (see <a href="datarecording.html">Data Recording</a>). The timing-related blocks expose the runtime status
-  of the application, such as task execution times and
+  files and synced to storage by a dedicated recording thread, so completed records do not depend on orderly
+  shutdown. If the thread cannot keep up, older samples are overwritten in the finite ring buffer; a system
+  failure can lose samples still buffered or being written. During orderly termination, remaining buffered
+  samples are drained (see <a href="datarecording.html">Data Recording</a>). The
+  timing-related blocks expose the runtime status of the application, such as task execution times and
   <a href="timingscheduling.html#overload">overload counters</a>.
 </p>
 <p>
