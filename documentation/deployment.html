@@ -120,7 +120,7 @@
 <h1>Deployment Overview</h1>
 <p>
   A Simulink model is created on the basis of the provided template model. Using the
-  <a href="packages_gt_generictarget.html">GT.GenericTarget</a> MATLAB class, the model is then deployed to the
+  <a href="packages_gt_generictarget.html"><code>GT.GenericTarget</code></a> MATLAB class, the model is then deployed to the
   target computer. During code generation, Simulink produces generic C/C++ code that essentially consists of a
   class with the methods <code>initialize()</code>, <code>step()</code>, and <code>terminate()</code>; the name
   of the generated class is derived from the name of the Simulink model.
@@ -128,7 +128,7 @@
 <p>
   In addition to the generated code, the <code>codeInfo.mat</code> file is created during model code
   generation. It contains metadata such as sample rates and function names. From this information and the
-  properties of the <a href="packages_gt_generictarget.html">GT.GenericTarget</a> object, the Simulink interface
+  properties of the <a href="packages_gt_generictarget.html"><code>GT.GenericTarget</code></a> object, the Simulink interface
   code is generated; the programming interface between the Generic Target Core and this interface class is
   always the same. All source files are then transferred to the target via SCP and compiled on the target
   computer.
@@ -138,10 +138,10 @@
   <figcaption>Deployment and execution overview.</figcaption>
 </figure>
 
-<h2>Using the MATLAB Class GT.GenericTarget</h2>
+<h2>Using the MATLAB Class <a href="packages_gt_generictarget.html"><code>GT.GenericTarget</code></a></h2>
 <p>
   For a repeatable deployment process, a MATLAB script or function is recommended. First, a
-  <a href="packages_gt_generictarget.html">GT.GenericTarget</a> object is created:
+  <a href="packages_gt_generictarget.html"><code>GT.GenericTarget</code></a> object is created:
 </p>
 <pre>target = GT.GenericTarget('username','hostname');</pre>
 <p>The target can be addressed by its IP address or by a host name.</p>
@@ -176,7 +176,7 @@
 <p>
   A temporary code generation folder is created that will contain the complete application. The Generic Target
   Core is copied into this folder first, and the Makefile is generated according to the properties of the
-  <a href="packages_gt_generictarget.html">GT.GenericTarget</a> object.
+  <a href="packages_gt_generictarget.html"><code>GT.GenericTarget</code></a> object.
 </p>
 
 <h3>2. slbuild</h3>
@@ -213,7 +213,7 @@
 <h3>6. Generate Interface Code</h3>
 <p>
   Based on the information in the <code>codeInfo.mat</code> file, the Simulink interface class is generated.
-  The properties of the <a href="packages_gt_generictarget.html">GT.GenericTarget</a> object are integrated into
+  The properties of the <a href="packages_gt_generictarget.html"><code>GT.GenericTarget</code></a> object are integrated into
   the interface class as well. A template for the interface class is located in the <code>core/</code> directory
   of the toolbox; placeholders marked with <code>$</code> characters are replaced by the corresponding values
   during code generation.

@@ -174,7 +174,7 @@
     <tbody>
       <tr>
         <td><strong>Host computer</strong></td>
-        <td>MATLAB R2025b or newer with Simulink and Embedded Coder; an SSH/SCP client; a C/C++ compiler configured in MATLAB (<code>mex -setup</code>) to build the driver blocks.</td>
+        <td>MATLAB R2025b or newer with Simulink and Embedded Coder; an SSH/SCP client; a C/C++ compiler configured in MATLAB (<code>mex -setup</code>) to build the driver blocks. On Windows, <strong>MSYS2/MinGW64</strong> is recommended.</td>
       </tr>
       <tr>
         <td><strong>Target computer</strong></td>
@@ -188,18 +188,18 @@
 <p>The toolbox consists of four components:</p>
 <ul>
   <li><strong>MATLAB package</strong> (<code>GT</code>) — The
-      <a href="packages_gt_generictarget.html">GT.GenericTarget</a> class generates the source code for the
+      <a href="packages_gt_generictarget.html"><code>GT.GenericTarget</code></a> class generates the source code for the
       Generic Target application from a Simulink model and deploys it to the target. It is also used to start
       and stop the application and to download recorded data. The package additionally provides functions to
       load the recorded data back into MATLAB
-      (<a href="packages_gt_loaddatafiles.html">GT.LoadDataFiles</a>,
-      <a href="packages_gt_loaddatadirectory.html">GT.LoadDataDirectory</a>).</li>
+      (<a href="packages_gt_loaddatafiles.html"><code>GT.LoadDataFiles</code></a>,
+      <a href="packages_gt_loaddatadirectory.html"><code>GT.LoadDataDirectory</code></a>).</li>
   <li><strong>Simulink library</strong> — The driver blocks used to develop a target application: network
       communication, data recording, execution control, and time measurement. Most blocks also work during
       simulation (see the
       <a href="install_toolbox.html#simulinksupport">Simulink support overview</a>).</li>
   <li><strong>Template model</strong> — Generated with
-      <a href="packages_gt_gettemplate.html">GT.GetTemplate</a>, this Simulink model is pre-configured with
+      <a href="packages_gt_gettemplate.html"><code>GT.GetTemplate</code></a>, this Simulink model is pre-configured with
       all settings required for the automated code generation and deployment process and serves as the basis
       for new applications.</li>
   <li><strong>Generic Target Core</strong> — The build tools and source code of the real-time core that is the
@@ -210,13 +210,13 @@
 <h2>Quick Start</h2>
 <ol>
   <li><strong>Install the toolbox</strong> — Run <code>install.m</code> in MATLAB and rebuild the driver
-      blocks with <code>GT.BuildDrivers()</code>. See
+      blocks with <a href="packages_gt_builddrivers.html"><code>GT.BuildDrivers()</code></a>. See
       <a href="install_toolbox.html">Install the Toolbox</a>.</li>
   <li><strong>Prepare the target computer</strong> — A little-endian, 64-bit Linux system with a
       <strong>PREEMPT_RT</strong> kernel and passwordless SSH authentication from the host. See
       <a href="prepare_target.html">Prepare the Target Computer</a>.</li>
   <li><strong>Create the model</strong> — Generate the template model with
-      <code>GT.GetTemplate()</code> and develop your application on its basis. See
+      <a href="packages_gt_gettemplate.html"><code>GT.GetTemplate()</code></a> and develop your application on its basis. See
       <a href="create_and_deploy.html">Create and Deploy a Model</a>.</li>
   <li><strong>Deploy and run</strong> — A minimal deployment script looks like this:</li>
 </ol>
@@ -253,8 +253,8 @@ target.Start();</pre>
     </ul>
   <h3>API reference</h3>
     <ul>
-      <li><a href="packages_gt_generictarget.html">GT.GenericTarget</a></li>
-      <li><a href="packages_gt_compilerflags.html">GT.CompilerFlags</a></li>
+      <li><a href="packages_gt_generictarget.html"><code>GT.GenericTarget</code></a></li>
+      <li><a href="packages_gt_compilerflags.html"><code>GT.CompilerFlags</code></a></li>
       <li><a href="packages_gt_builddrivers.html">GT functions</a></li>
       <li><a href="library_gt_interface_tcpclientsend.html">Simulink library blocks</a></li>
     </ul>

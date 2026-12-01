@@ -163,7 +163,7 @@ target.threadAffinity.backgroundCpuPool = int32([0 1]);
 target.Deploy('MyModel');</pre>
 <p>
   The pool assignments are embedded during code generation, so configure them before calling
-  <code>target.Deploy()</code>. Changing the pools later requires generating and deploying the application again.
+  <a href="packages_gt_generictarget.html#Deploy"><code>target.Deploy()</code></a>. Changing the pools later requires generating and deploying the application again.
 </p>
 <p>
   Models may also create non-real-time background threads for additional blocks. For example, UDP sockets use
@@ -183,7 +183,7 @@ target.Deploy('MyModel');</pre>
   </p>
   <p>
     For details about pool assignment and validation, see
-    <a href="packages_gt_threadaffinity.html">GT.ThreadAffinity</a>.
+    <a href="packages_gt_threadaffinity.html"><code>GT.ThreadAffinity</code></a>.
   </p>
 </aside>
       </article>

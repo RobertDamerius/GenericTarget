@@ -539,6 +539,10 @@ code {
   word-break: break-word;
 }
 
+a code {
+  color: var(--text-link);
+}
+
 /* Code blocks */
 pre {
   margin: 0 0 var(--space-5);

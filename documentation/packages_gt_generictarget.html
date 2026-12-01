@@ -127,10 +127,10 @@
 
 <h2 id="construction">Construction</h2>
 <p>
-  <code>target = GT.GenericTarget()</code> creates a target object with all default property values.
+  <a href="packages_gt_generictarget.html"><code>target = GT.GenericTarget()</code></a> creates a target object with all default property values.
 </p>
 <p>
-  <code>target = GT.GenericTarget(targetUsername, targetAddress)</code> creates a target object and sets the
+  <a href="packages_gt_generictarget.html"><code>target = GT.GenericTarget(targetUsername, targetAddress)</code></a> creates a target object and sets the
   properties <code>targetUsername</code> and <code>targetAddress</code>; all other properties keep their default
   values.
 </p>
@@ -151,9 +151,9 @@
       <tr><td><a href="#targetProductName"><code>targetProductName</code></a></td><td><code>char array</code></td><td><code>'GenericTarget'</code></td><td>File name of the executable on the target.</td></tr>
       <tr><td><a href="#targetSocketName"><code>targetSocketName</code></a></td><td><code>char array</code></td><td><code>'/run/generic-target/app.lock'</code></td><td>A system-wide unique socket name to be set for an abstract UNIX socket (without a leading null byte). Must not contain whitespaces.</td></tr>
       <tr><td><a href="#applicationArguments"><code>applicationArguments</code></a></td><td><code>char array</code></td><td><code>''</code></td><td>A string representing additional arguments passed to the application during a Start call.</td></tr>
-      <tr><td><a href="packages_gt_threadaffinity.html"><code>threadAffinity</code></a></td><td><a href="packages_gt_threadaffinity.html"><code>GT.ThreadAffinity</code></a></td><td><code>GT.ThreadAffinity()</code></td><td>CPU core affinity settings for the application's real-time and background threads.</td></tr>
+      <tr><td><a href="packages_gt_threadaffinity.html"><code>threadAffinity</code></a></td><td><a href="packages_gt_threadaffinity.html"><code>GT.ThreadAffinity</code></a></td><td><a href="packages_gt_threadaffinity.html"><code>GT.ThreadAffinity()</code></a></td><td>CPU core affinity settings for the application's real-time and background threads.</td></tr>
       <tr><td><a href="#customCode"><code>customCode</code></a></td><td><code>cell array</code></td><td><code>{}</code></td><td>Cell array of files or directories containing custom code to be uploaded along with the generated code.</td></tr>
-      <tr><td><a href="#additionalCompilerFlags"><code>additionalCompilerFlags</code></a></td><td><a href="packages_gt_compilerflags.html"><code>GT.CompilerFlags</code></a></td><td><code>GT.CompilerFlags()</code></td><td>An object of the <a href="packages_gt_compilerflags.html">GT.CompilerFlags</a> class with additional compiler flags applied during Makefile generation.</td></tr>
+      <tr><td><a href="#additionalCompilerFlags"><code>additionalCompilerFlags</code></a></td><td><a href="packages_gt_compilerflags.html"><code>GT.CompilerFlags</code></a></td><td><a href="packages_gt_compilerflags.html"><code>GT.CompilerFlags()</code></a></td><td>An object of the <a href="packages_gt_compilerflags.html"><code>GT.CompilerFlags</code></a> class with additional compiler flags applied during Makefile generation.</td></tr>
     </tbody>
   </table>
 </div>
@@ -208,7 +208,7 @@
 
 <h3 id="applicationArguments">applicationArguments</h3>
 <p>
-  Additional command-line arguments that are appended to the start command during a <a href="#Start">Start</a>
+  Additional command-line arguments that are appended to the start command during a <a href="#Start"><code>Start</code></a>
   call.
 </p>
 
@@ -220,7 +220,7 @@
 
 <h3 id="additionalCompilerFlags">additionalCompilerFlags</h3>
 <p>
-  An object of the <a href="packages_gt_compilerflags.html">GT.CompilerFlags</a> class with additional compiler
+  An object of the <a href="packages_gt_compilerflags.html"><code>GT.CompilerFlags</code></a> class with additional compiler
   flags that are applied when the Makefile is generated on the target.
 </p>
 
@@ -248,14 +248,14 @@
 </ul>
 
 <h2 id="Deploy">Deploy</h2>
-<p class="api-signature"><code>commands = target.Deploy(modelName)</code></p>
-<p><code>target</code> is the <a href="#construction">GT.GenericTarget</a> object.</p>
+<p class="api-signature"><a href="packages_gt_generictarget.html#Deploy"><code>commands = target.Deploy(modelName)</code></a></p>
+<p><code>target</code> is the <a href="#construction"><code>GT.GenericTarget</code></a> object.</p>
 <p>
   Deploys the target application. The code for the Simulink model is generated, and a Simulink interface class
   is generated from the code information of the Simulink code generation process. The source code is compressed
   and transferred to the target via SCP; an SSH connection is then used to unpack the archive and build the
   target application on the target computer. The application is <strong>not started</strong> at the end of this
-  process — run <a href="#Start">Start</a> to start it.
+  process — run <a href="#Start"><code>Start</code></a> to start it.
 </p>
 <h3>Input Arguments</h3>
 <ul>
@@ -267,17 +267,17 @@
 </ul>
 
 <h2 id="DeployGeneratedCode">DeployGeneratedCode</h2>
-<p class="api-signature"><code>commands = target.DeployGeneratedCode(zipFileName)</code></p>
-<p><code>target</code> is the <a href="#construction">GT.GenericTarget</a> object.</p>
+<p class="api-signature"><a href="packages_gt_generictarget.html#DeployGeneratedCode"><code>commands = target.DeployGeneratedCode(zipFileName)</code></a></p>
+<p><code>target</code> is the <a href="#construction"><code>GT.GenericTarget</code></a> object.</p>
 <p>
   Deploys previously generated code to the target computer. The code must have been generated with the
-  <a href="#GenerateCode">GenerateCode</a> method. The archive is transferred to the target via SCP; an SSH
+  <a href="#GenerateCode"><code>GenerateCode</code></a> method. The archive is transferred to the target via SCP; an SSH
   connection is then used to unpack it and build the target application. The application is <strong>not
-  started</strong> at the end of this process — run <a href="#Start">Start</a> to start it.
+  started</strong> at the end of this process — run <a href="#Start"><code>Start</code></a> to start it.
 </p>
 <h3>Input Arguments</h3>
 <ul>
-  <li><strong>zipFileName</strong> — The name of the zip file that contains the code generated with the <a href="#GenerateCode">GenerateCode</a> member function. The file extension must be <code>'.zip'</code>.</li>
+  <li><strong>zipFileName</strong> — The name of the zip file that contains the code generated with the <a href="#GenerateCode"><code>GenerateCode</code></a> member function. The file extension must be <code>'.zip'</code>.</li>
 </ul>
 <h3>Output Arguments</h3>
 <ul>
@@ -285,8 +285,8 @@
 </ul>
 
 <h2 id="DeployToHost">DeployToHost</h2>
-<p class="api-signature"><code>target.DeployToHost(modelName, directory)</code></p>
-<p><code>target</code> is the <a href="#construction">GT.GenericTarget</a> object.</p>
+<p class="api-signature"><a href="packages_gt_generictarget.html#DeployToHost"><code>target.DeployToHost(modelName, directory)</code></a></p>
+<p><code>target</code> is the <a href="#construction"><code>GT.GenericTarget</code></a> object.</p>
 <p>
   Deploys the target application to a directory on the host machine. The complete Generic Target framework,
   including the generated code, is written into the specified directory. The software is <strong>not
@@ -299,8 +299,8 @@
 </ul>
 
 <h2 id="GenerateCode">GenerateCode</h2>
-<p class="api-signature"><code>target.GenerateCode(zipFileName, modelName)</code></p>
-<p><code>target</code> is the <a href="#construction">GT.GenericTarget</a> object.</p>
+<p class="api-signature"><a href="packages_gt_generictarget.html#GenerateCode"><code>target.GenerateCode(zipFileName, modelName)</code></a></p>
+<p><code>target</code> is the <a href="#construction"><code>GT.GenericTarget</code></a> object.</p>
 <p>
   Generates the code for the Simulink model and the Simulink interface class, which is derived from the code
   information of the Simulink code generation process. The complete source code is compressed into a
@@ -313,8 +313,8 @@
 </ul>
 
 <h2 id="Start">Start</h2>
-<p class="api-signature"><code>commands = target.Start()</code></p>
-<p><code>target</code> is the <a href="#construction">GT.GenericTarget</a> object.</p>
+<p class="api-signature"><a href="packages_gt_generictarget.html#Start"><code>commands = target.Start()</code></a></p>
+<p><code>target</code> is the <a href="#construction"><code>GT.GenericTarget</code></a> object.</p>
 <p>
   Starts the target application over an SSH connection. If the application is already running, the call has no
   effect. The application's <a href="consoleoutput.html">console output</a> is redirected to
@@ -326,8 +326,8 @@
 </ul>
 
 <h2 id="Stop">Stop</h2>
-<p class="api-signature"><code>commands = target.Stop()</code></p>
-<p><code>target</code> is the <a href="#construction">GT.GenericTarget</a> object.</p>
+<p class="api-signature"><a href="packages_gt_generictarget.html#Stop"><code>commands = target.Stop()</code></a></p>
+<p><code>target</code> is the <a href="#construction"><code>GT.GenericTarget</code></a> object.</p>
 <p>
   Stops the target application over an SSH connection. If no application is running, the call has no effect.
 </p>
@@ -337,8 +337,8 @@
 </ul>
 
 <h2 id="Reboot">Reboot</h2>
-<p class="api-signature"><code>commands = target.Reboot()</code></p>
-<p><code>target</code> is the <a href="#construction">GT.GenericTarget</a> object.</p>
+<p class="api-signature"><a href="packages_gt_generictarget.html#Reboot"><code>commands = target.Reboot()</code></a></p>
+<p><code>target</code> is the <a href="#construction"><code>GT.GenericTarget</code></a> object.</p>
 <p>Reboots the target computer. The reboot command is executed over an SSH connection.</p>
 <h3>Output Arguments</h3>
 <ul>
@@ -346,8 +346,8 @@
 </ul>
 
 <h2 id="Shutdown">Shutdown</h2>
-<p class="api-signature"><code>commands = target.Shutdown()</code></p>
-<p><code>target</code> is the <a href="#construction">GT.GenericTarget</a> object.</p>
+<p class="api-signature"><a href="packages_gt_generictarget.html#Shutdown"><code>commands = target.Shutdown()</code></a></p>
+<p><code>target</code> is the <a href="#construction"><code>GT.GenericTarget</code></a> object.</p>
 <p>Shuts down the target computer. The shutdown command is executed over an SSH connection.</p>
 <h3>Output Arguments</h3>
 <ul>
@@ -355,8 +355,8 @@
 </ul>
 
 <h2 id="ShowPID">ShowPID</h2>
-<p class="api-signature"><code>commands = target.ShowPID()</code></p>
-<p><code>target</code> is the <a href="#construction">GT.GenericTarget</a> object.</p>
+<p class="api-signature"><a href="packages_gt_generictarget.html#ShowPID"><code>commands = target.ShowPID()</code></a></p>
+<p><code>target</code> is the <a href="#construction"><code>GT.GenericTarget</code></a> object.</p>
 <p>
   Prints the process IDs of all processes on the target whose name matches
   <code>targetProductName</code>. This can be used to check whether the application is running; if no process
@@ -368,8 +368,8 @@
 </ul>
 
 <h2 id="ShowIsolatedCPUCores">ShowIsolatedCPUCores</h2>
-<p class="api-signature"><code>commands = target.ShowIsolatedCPUCores()</code></p>
-<p><code>target</code> is the <a href="#construction">GT.GenericTarget</a> object.</p>
+<p class="api-signature"><a href="packages_gt_generictarget.html#ShowIsolatedCPUCores"><code>commands = target.ShowIsolatedCPUCores()</code></a></p>
+<p><code>target</code> is the <a href="#construction"><code>GT.GenericTarget</code></a> object.</p>
 <p>
   Prints the isolated CPU cores on the target (see the <code>isolcpus</code> option in
   <a href="prepare_target.html#step4">hardware tuning</a>). If no CPU cores are isolated, the output is empty.
@@ -380,8 +380,8 @@
 </ul>
 
 <h2 id="DownloadDataDirectory">DownloadDataDirectory</h2>
-<p class="api-signature"><code>commands = target.DownloadDataDirectory(hostDirectory, targetDataDirectory)</code></p>
-<p><code>target</code> is the <a href="#construction">GT.GenericTarget</a> object.</p>
+<p class="api-signature"><a href="packages_gt_generictarget.html#DownloadDataDirectory"><code>commands = target.DownloadDataDirectory(hostDirectory, targetDataDirectory)</code></a></p>
+<p><code>target</code> is the <a href="#construction"><code>GT.GenericTarget</code></a> object.</p>
 <p>
   Downloads a recorded data directory from the target and writes it to <code>hostDirectory</code>.
 </p>
@@ -396,8 +396,8 @@
 </ul>
 
 <h2 id="DownloadAllData">DownloadAllData</h2>
-<p class="api-signature"><code>commands = target.DownloadAllData(hostDirectory)</code></p>
-<p><code>target</code> is the <a href="#construction">GT.GenericTarget</a> object.</p>
+<p class="api-signature"><a href="packages_gt_generictarget.html#DownloadAllData"><code>commands = target.DownloadAllData(hostDirectory)</code></a></p>
+<p><code>target</code> is the <a href="#construction"><code>GT.GenericTarget</code></a> object.</p>
 <p>
   Downloads all recorded data directories from the target and writes them to <code>hostDirectory</code>.
 </p>
@@ -411,8 +411,8 @@
 </ul>
 
 <h2 id="DeleteAllData">DeleteAllData</h2>
-<p class="api-signature"><code>commands = target.DeleteAllData()</code></p>
-<p><code>target</code> is the <a href="#construction">GT.GenericTarget</a> object.</p>
+<p class="api-signature"><a href="packages_gt_generictarget.html#DeleteAllData"><code>commands = target.DeleteAllData()</code></a></p>
+<p><code>target</code> is the <a href="#construction"><code>GT.GenericTarget</code></a> object.</p>
 <p>Deletes all recorded data on the target. If a target application is running, it is stopped first.</p>
 <h3>Output Arguments</h3>
 <ul>
@@ -420,8 +420,8 @@
 </ul>
 
 <h2 id="GetTargetDataDirectoryName">GetTargetDataDirectoryName</h2>
-<p class="api-signature"><code>dataDirectory = target.GetTargetDataDirectoryName()</code></p>
-<p><code>target</code> is the <a href="#construction">GT.GenericTarget</a> object.</p>
+<p class="api-signature"><a href="packages_gt_generictarget.html#GetTargetDataDirectoryName"><code>dataDirectory = target.GetTargetDataDirectoryName()</code></a></p>
+<p><code>target</code> is the <a href="#construction"><code>GT.GenericTarget</code></a> object.</p>
 <p>Returns the absolute path of the data directory on the target.</p>
 <h3>Output Arguments</h3>
 <ul>
@@ -429,8 +429,8 @@
 </ul>
 
 <h2 id="RunCommandOnTarget">RunCommandOnTarget</h2>
-<p class="api-signature"><code>[commands, cmdout] = target.RunCommandOnTarget(cmd)</code></p>
-<p><code>target</code> is the <a href="#construction">GT.GenericTarget</a> object.</p>
+<p class="api-signature"><a href="packages_gt_generictarget.html#RunCommandOnTarget"><code>[commands, cmdout] = target.RunCommandOnTarget(cmd)</code></a></p>
+<p><code>target</code> is the <a href="#construction"><code>GT.GenericTarget</code></a> object.</p>
 <p>Runs an arbitrary command on the target computer via SSH.</p>
 <h3>Input Arguments</h3>
 <ul>

@@ -21,7 +21,7 @@ external devices over network interfaces, with support for UDP and TCP.
 
 - MATLAB R2025b or newer, with Simulink and Embedded Coder.
 - SSH/SCP client for deploying to a remote target.
-- C/C++ compiler configured in MATLAB with `mex -setup` to build or rebuild the driver blocks.
+- C/C++ compiler configured in MATLAB with `mex -setup` to build or rebuild the driver blocks. On Windows, **MSYS2/MinGW64** is recommended for building the driver blocks.
 
 ### Target Computer
 

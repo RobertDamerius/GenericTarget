@@ -123,7 +123,7 @@
   and <a href="prepare_target.html">prepared</a> the target computer. The toolbox ships with a pre-configured
   Simulink template model that should be used as the basis for every new application: it already contains all
   model settings required for correct code export. Open MATLAB and run
-  <a href="packages_gt_gettemplate.html">GT.GetTemplate</a> to generate the template in the current working
+  <a href="packages_gt_gettemplate.html"><code>GT.GetTemplate</code></a> to generate the template in the current working
   directory. The default base sample time of the model is 0.01 seconds and can be adjusted as needed. The stop
   time of the simulation is irrelevant, because the deployed application runs indefinitely.
 </p>
@@ -162,7 +162,7 @@
 <h2>Build the Model and Deploy to Hardware</h2>
 <p>
   Source code is generated from the Simulink model and deployed to the target with the
-  <a href="packages_gt_generictarget.html">GT.GenericTarget</a> class of the MATLAB package. Writing a small
+  <a href="packages_gt_generictarget.html"><code>GT.GenericTarget</code></a> class of the MATLAB package. Writing a small
   MATLAB script for the deployment process is recommended. A minimal script looks like this:
 </p>
 <pre>username = 'user';            % Set username of target pc
@@ -176,7 +176,7 @@ target.Deploy(model);</pre>
   <p class="callout-title"><img class="callout-icon callout-icon-light" src="assets/icons/tip-light.svg" alt="" width="18" height="18">
       <img class="callout-icon callout-icon-dark" src="assets/icons/tip-dark.svg" alt="" width="18" height="18">Tip — Optional settings</p>
   <p>
-    After a <code>GT.GenericTarget</code> object has been created, additional parameters can be configured.
+    After a <a href="packages_gt_generictarget.html"><code>GT.GenericTarget</code></a> object has been created, additional parameters can be configured.
     Adjust the
     <a href="packages_gt_generictarget.html#properties">properties</a> of the object before the
     <a href="packages_gt_generictarget.html#Deploy">Deploy</a> method is called.
@@ -207,8 +207,8 @@ target.Deploy(model);</pre>
 
 <h2>Start and Stop the Application</h2>
 <p>
-  Once the model has been deployed successfully, start the application with <code>target.Start()</code> and stop
-  it with <code>target.Stop()</code>. To pin application threads to specific CPU cores, configure
+  Once the model has been deployed successfully, start the application with <a href="packages_gt_generictarget.html#Start"><code>target.Start()</code></a> and stop
+  it with <a href="packages_gt_generictarget.html#Stop"><code>target.Stop()</code></a>. To pin application threads to specific CPU cores, configure
   <code>target.threadAffinity</code> before generating and deploying the application. See
   <a href="packages_gt_threadaffinity.html">Thread Affinity</a> for details.
 </p>
@@ -220,9 +220,9 @@ target.Deploy(model);</pre>
 <h2>Download Data</h2>
 <p>
   Once the application has been stopped, download the recorded data with
-  <code>target.DownloadDataDirectory()</code>. You are asked which recording directory to download; the directory
+  <a href="packages_gt_generictarget.html#DownloadDataDirectory"><code>target.DownloadDataDirectory()</code></a>. You are asked which recording directory to download; the directory
   names correspond to the UTC time of the application start. The downloaded data is read and loaded with
-  <a href="packages_gt_loaddatadirectory.html">GT.LoadDataDirectory</a>. The file format of data
+  <a href="packages_gt_loaddatadirectory.html"><code>GT.LoadDataDirectory</code></a>. The file format of data
   recording files is documented <a href="datarecording.html#protocol">here</a>.
 </p>
 <aside class="callout callout-note">

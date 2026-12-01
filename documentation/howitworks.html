@@ -174,7 +174,7 @@
 <h2>2. Code Generation and Deployment</h2>
 <p>
   Deployment is performed with the MATLAB class
-  <a href="packages_gt_generictarget.html">GT.GenericTarget</a>. During code generation, Simulink produces
+  <a href="packages_gt_generictarget.html"><code>GT.GenericTarget</code></a>. During code generation, Simulink produces
   generic C/C++ code that consists primarily of a class with the following methods:
 </p>
 <ul>
@@ -185,7 +185,7 @@
 <p>
   In addition, the <code>codeInfo.mat</code> file is generated, containing metadata such as sample rates and
   function names. From this information and the properties of the
-  <a href="packages_gt_generictarget.html">GT.GenericTarget</a> object, a Simulink interface class is generated
+  <a href="packages_gt_generictarget.html"><code>GT.GenericTarget</code></a> object, a Simulink interface class is generated
   that implements a standardized programming interface and integrates the generated code with the Generic
   Target Core. The programming interface between the core and this interface class is always the same.
 </p>
@@ -226,8 +226,8 @@
 </p>
 <p>
   After the application has been stopped, the recorded data can be downloaded from the target with
-  <a href="packages_gt_generictarget.html#DownloadDataDirectory">GT.GenericTarget.DownloadDataDirectory</a> and loaded into
-  MATLAB with <a href="packages_gt_loaddatadirectory.html">GT.LoadDataDirectory</a>.
+  <a href="packages_gt_generictarget.html#DownloadDataDirectory"><code>GT.GenericTarget.DownloadDataDirectory</code></a> and loaded into
+  MATLAB with <a href="packages_gt_loaddatadirectory.html"><code>GT.LoadDataDirectory</code></a>.
 </p>
       </article>
       <footer class="site-footer">
