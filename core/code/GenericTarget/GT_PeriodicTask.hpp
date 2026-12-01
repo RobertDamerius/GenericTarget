@@ -66,8 +66,8 @@ class PeriodicTask final {
         static_assert(std::atomic<std::uint64_t>::is_always_lock_free, "std::atomic<std::uint64_t> must always be lock-free");
         static_assert(std::atomic<double>::is_always_lock_free, "std::atomic<double> must always be lock-free");
 
-        std::int32_t m_ticks;                                                                // Decrementing tick counter to be used to notify the actual thread with a multiple of the base sampletime.
-        std::int32_t m_offsetSamples;                                                        // Decrementing tick counter to be used to wait for some ticks before starting with the actual periodic task.
+        std::int64_t m_ticks;                                                                // Decrementing tick counter to be used to notify the actual thread with a multiple of the base sampletime.
+        std::int64_t m_offsetSamples;                                                        // Decrementing tick counter to be used to wait for some ticks before starting with the actual periodic task.
         Semaphore m_sem;                                                                     // Semaphore for thread notification.
         std::atomic<bool> m_terminate{false};                                                // True if thread is to be terminated, false otherwise.
         std::atomic<bool> m_jobPendingOrRunning{false};                                      // True if a job is queued or the thread is executing model code.
