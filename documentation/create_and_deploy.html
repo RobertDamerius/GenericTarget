@@ -207,11 +207,9 @@ target.Deploy(model);</pre>
 <h2>Start and Stop the Application</h2>
 <p>
   Once the model has been deployed successfully, start the application with <code>target.Start()</code> and stop
-  it with <code>target.Stop()</code>. If the application should run on specific CPU cores, set the
-  <a href="packages_gt_generictarget.html#targetBitmaskCPUCores">targetBitmaskCPUCores</a> property of the target
-  object before calling
-  <a href="packages_gt_generictarget.html#Start">Start</a>. For example, to pin the application to cores 0 to 5,
-  set <code>target.targetBitmaskCPUCores = '0x3f';</code>.
+  it with <code>target.Stop()</code>. To pin application threads to specific CPU cores, configure
+  <code>target.threadAffinity</code> before generating and deploying the application. See
+  <a href="packages_gt_threadaffinity.html">Thread Affinity</a> for details.
 </p>
 <p>
   To stop the application from within the model — for example based on a runtime condition — use the

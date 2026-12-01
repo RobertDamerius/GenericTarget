@@ -61,7 +61,7 @@ ExecStartPre=/bin/touch /home/UserName/PathToApplication/output.log
 ExecStartPre=/bin/chown UserName:UserName /home/UserName/PathToApplication/output.log
 
 # Run application
-ExecStart=/usr/bin/taskset 0x0f /home/UserName/PathToApplication/$TARGET_README_PRODUCT_NAME$
+ExecStart=/home/UserName/PathToApplication/$TARGET_README_PRODUCT_NAME$
 
 # Systemd native logging (append mode)
 StandardOutput=append:/home/UserName/PathToApplication/output.log
@@ -74,7 +74,7 @@ Restart=no
 WantedBy=multi-user.target
 ```
 
-where `UserName`, `PathToApplication` and possibly `taskset 0x0f` have to be modified.
+where `UserName` and `PathToApplication` have to be modified.
 Reload systemd, enable the service to start automatically on boot:
 
 ```bash

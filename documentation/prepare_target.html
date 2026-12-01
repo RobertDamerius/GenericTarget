@@ -322,9 +322,9 @@
 
 <h3 id="isolating-cpu-cores">Isolating CPU cores</h3>
 <p>
-  The target application can be pinned to specific CPU cores (see
-  <a href="packages_gt_generictarget.html#targetBitmaskCPUCores">targetBitmaskCPUCores</a>). CPU cores can
-  additionally be isolated via the GRUB <code>isolcpus</code> option, which prevents the general-purpose
+  Application threads can be pinned to specific CPU cores using
+  <a href="packages_gt_threadaffinity.html">threadAffinity</a>. CPU cores can additionally be isolated via the
+  GRUB <code>isolcpus</code> option, which prevents the general-purpose
   scheduler from placing operating system processes on those cores. This allows the operating system to be
   restricted to certain cores while others are dedicated to the real-time application. For example, on an 8-core
   system, cores 0 and 1 can be left to the operating system while cores 2 to 7 are isolated:

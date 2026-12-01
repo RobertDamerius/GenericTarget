@@ -157,7 +157,7 @@ ExecStartPre=/bin/touch /home/UserName/PathToApplication/output.log
 ExecStartPre=/bin/chown UserName:UserName /home/UserName/PathToApplication/output.log
 
 # Run application
-ExecStart=/usr/bin/taskset 0x0f /home/UserName/PathToApplication/ApplicationName
+ExecStart=/home/UserName/PathToApplication/ApplicationName
 
 # Systemd native logging (append mode)
 StandardOutput=append:/home/UserName/PathToApplication/output.log
@@ -196,9 +196,9 @@ WantedBy=multi-user.target</pre>
   <li><code>ExecStartPre=/bin/chown UserName:UserName .../output.log</code> — set ownership of the log file to your
       regular user, making it readable and writable from a non-root session (for example when reading logs over
       SSH).</li>
-  <li><code>ExecStart=/usr/bin/taskset 0x0f ...</code> — start the application pinned to specific CPU cores. The
-      bitmask <code>0x0f</code> selects cores 0–3; adjust the mask according to the number of available or dedicated
-      cores, or remove <code>taskset</code> entirely if no pinning is required.</li>
+  <li><code>ExecStart=.../ApplicationName</code> — start the application. Configure CPU pinning through the
+      <code>threadAffinity</code> property before generating and deploying the application; see
+      <a href="packages_gt_threadaffinity.html">Thread Affinity</a>.</li>
   <li><code>StandardOutput=append:.../output.log</code> — append all console output to the log file instead of writing
       it to a terminal (see <a href="consoleoutput.html">Console Output</a>).</li>
   <li><code>StandardError=inherit</code> — route error output to the same destination as standard output, i.e., also
@@ -235,10 +235,10 @@ WantedBy=multi-user.target</pre>
   <p class="callout-title"><img class="callout-icon callout-icon-light" src="assets/icons/tip-light.svg" alt="" width="18" height="18">
       <img class="callout-icon callout-icon-dark" src="assets/icons/tip-dark.svg" alt="" width="18" height="18">Tip — CPU core pinning</p>
   <p>
-    The bitmask of <code>taskset</code> selects the cores on which the application runs: bit 0 is core 0, bit 1 is
-    core 1, and so on. For example, <code>0x0f</code> pins to cores 0–3. Choose a mask that matches the cores
-    available (or dedicated) on your target; for isolating cores from the operating system scheduler, see
-    <a href="prepare_target.html#isolating-cpu-cores">Isolating CPU cores</a>.
+    Use the <code>threadAffinity</code> property to pin the application's real-time and background threads to
+    selected CPU cores. These settings are embedded when the application is generated and deployed; see
+    <a href="packages_gt_threadaffinity.html">Thread Affinity</a>. For isolating cores from the operating system
+    scheduler, see <a href="prepare_target.html#isolating-cpu-cores">Isolating CPU cores</a>.
   </p>
 </aside>
 

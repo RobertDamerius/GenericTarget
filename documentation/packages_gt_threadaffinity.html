@@ -150,14 +150,10 @@
 
 <aside class="callout callout-note">
   <p class="callout-title"><img class="callout-icon callout-icon-light" src="assets/icons/note-light.svg" alt="" width="18" height="18">
-      <img class="callout-icon callout-icon-dark" src="assets/icons/note-dark.svg" alt="" width="18" height="18">Thread affinity vs. CPU core selection</p>
+      <img class="callout-icon callout-icon-dark" src="assets/icons/note-dark.svg" alt="" width="18" height="18">Thread-level CPU pinning</p>
   <p>
-    This class pins individual <strong>threads</strong> of the application to specific CPU cores. It is complementary
-    to the
-    <a href="packages_gt_generictarget.html#targetBitmaskCPUCores">targetBitmaskCPUCores</a> property, which
-    restricts the <strong>entire process</strong> to a set of cores via a hexadecimal bitmask. When both are used,
-    the cores listed in a pool should be chosen from the cores allowed by <code>targetBitmaskCPUCores</code>,
-    otherwise the start-up of the application may fail (see <a href="#notes">Notes</a>).
+    This class controls CPU pinning for the application's real-time and background threads. Configure its CPU
+    pools instead of applying process-level CPU pinning at application startup.
   </p>
 </aside>
 
@@ -203,9 +199,7 @@
   <p>
     Every value in a non-empty pool is validated at start-up: it must be a non-negative CPU index that actually
     exists on the target and is available to the process. If a core is out of range, or a thread's CPU affinity
-    cannot be set, the application prints an error and <strong>fails to start</strong>. When
-    <a href="packages_gt_generictarget.html#targetBitmaskCPUCores">targetBitmaskCPUCores</a> is set, the cores in
-    the pools must be a subset of the cores allowed by that bitmask.
+    cannot be set, the application prints an error and <strong>fails to start</strong>.
   </p>
 </aside>
 

@@ -149,8 +149,8 @@
       <tr><td><a href="#targetSoftwareDirectory"><code>targetSoftwareDirectory</code></a></td><td><code>char array</code></td><td><code>'~/GenericTarget/'</code></td><td>Directory for the software on the target. Must end with <code>'/'</code> and must not contain whitespaces.</td></tr>
       <tr><td><a href="#targetProductName"><code>targetProductName</code></a></td><td><code>char array</code></td><td><code>'GenericTarget'</code></td><td>File name of the executable on the target.</td></tr>
       <tr><td><a href="#targetSocketName"><code>targetSocketName</code></a></td><td><code>char array</code></td><td><code>'/run/generic-target/app.lock'</code></td><td>A system-wide unique socket name to be set for an abstract UNIX socket (without a leading null byte). Must not contain whitespaces.</td></tr>
-      <tr><td><a href="#targetBitmaskCPUCores"><code>targetBitmaskCPUCores</code></a></td><td><code>char array</code></td><td><code>''</code></td><td>Hexadecimal bitmask selecting the CPU cores the application is pinned to. If the string is empty, all cores are available.</td></tr>
       <tr><td><a href="#applicationArguments"><code>applicationArguments</code></a></td><td><code>char array</code></td><td><code>''</code></td><td>A string representing additional arguments passed to the application during a Start call.</td></tr>
+      <tr><td><a href="packages_gt_threadaffinity.html"><code>threadAffinity</code></a></td><td><a href="packages_gt_threadaffinity.html"><code>GT.ThreadAffinity</code></a></td><td><code>GT.ThreadAffinity()</code></td><td>CPU core affinity settings for the application's real-time and background threads.</td></tr>
       <tr><td><a href="#customCode"><code>customCode</code></a></td><td><code>cell array</code></td><td><code>{}</code></td><td>Cell array of files or directories containing custom code to be uploaded along with the generated code.</td></tr>
       <tr><td><a href="#additionalCompilerFlags"><code>additionalCompilerFlags</code></a></td><td><a href="packages_gt_compilerflags.html"><code>GT.CompilerFlags</code></a></td><td><code>GT.CompilerFlags()</code></td><td>An object of the <a href="packages_gt_compilerflags.html">GT.CompilerFlags</a> class with additional compiler flags applied during Makefile generation.</td></tr>
     </tbody>
@@ -203,14 +203,6 @@
   terminates, the socket is released. If several target applications are to run simultaneously on the same
   computer, each application must use a distinct socket name. The maximum length of the socket name is usually
   <code>106</code> characters, but could also be less (see <a href="https://man7.org/linux/man-pages/man7/unix.7.html" target="_blank">unix(7)</a>).
-</p>
-
-<h3 id="targetBitmaskCPUCores">targetBitmaskCPUCores</h3>
-<p>
-  Optionally, the target application can be pinned to specific CPU cores. The bitmask is given as a hexadecimal
-  string; the application may run only on the cores whose bit is set to 1. For example, a bitmask of
-  <code>'0x0f'</code> restricts the application to cores 0 to 3. If the string is empty, all CPU cores are
-  available.
 </p>
 
 <h3 id="applicationArguments">applicationArguments</h3>

@@ -7,7 +7,6 @@ classdef GenericTarget < handle
         targetSoftwareDirectory {mustBeTextScalar, GT.mustBeChar, GT.mustContainNoWhitespace, GT.mustEndWith(targetSoftwareDirectory,'/')} = '~/GenericTarget/';
         targetProductName {mustBeTextScalar, GT.mustBeChar, mustBeValidVariableName} = 'GenericTarget';
         targetSocketName {mustBeTextScalar, GT.mustBeChar, GT.mustContainNoWhitespace} = '/run/generic-target/app.lock';
-        targetBitmaskCPUCores {mustBeTextScalar, GT.mustBeChar, GT.mustBeHexString} = '';
         applicationArguments {mustBeTextScalar, GT.mustBeChar} = '';
         customCode {GT.mustBeUnique, GT.mustBeCellStr} = cell.empty();
         additionalCompilerFlags (1,1) GT.CompilerFlags = GT.CompilerFlags();
@@ -181,7 +180,7 @@ classdef GenericTarget < handle
                 args = [' ', this.applicationArguments];
             end
             fprintf('[GENERIC TARGET] Starting target software on %s at %s\n', this.targetUsername, this.targetAddress);
-            commands = this.RunCommandOnTarget(['sudo nohup ' this.GetTasksetOption() this.targetSoftwareDirectory this.targetProductName args ' >> ' this.targetSoftwareDirectory 'output.log 2>&1 &']);
+            commands = this.RunCommandOnTarget(['sudo nohup ' this.targetSoftwareDirectory this.targetProductName args ' >> ' this.targetSoftwareDirectory 'output.log 2>&1 &']);
         end
         function commands = Stop(this)
             %GT.GenericTarget.Stop Stop the target application. An SSH connection will be established to stop the application.
@@ -337,12 +336,6 @@ classdef GenericTarget < handle
         end
         function directory = GetCoreDirectory(~)
             directory = fullfile(extractBefore(mfilename('fullpath'), strlength(mfilename('fullpath')) - strlength(mfilename) + 1), '..', '..', 'core');
-        end
-        function tasksetOption = GetTasksetOption(this)
-            tasksetOption = '';
-            if (~isempty(this.targetBitmaskCPUCores))
-                tasksetOption = ['taskset ' this.targetBitmaskCPUCores ' '];
-            end
         end
         function CopyFrameworkToReleaseFolder(this, releaseFolder)
             % copy folders
