@@ -85,7 +85,13 @@ classdef GenericTarget < handle
             fprintf(['[GENERIC TARGET] SSH: Build new software on target ' this.targetAddress '\n']);
             cmdSSH2 = this.RunCommandOnTarget(['sudo rm -r -f ' this.targetSoftwareDirectory '.vscode ' this.targetSoftwareDirectory 'code ' this.targetSoftwareDirectory 'build ' this.targetSoftwareDirectory 'Makefile ' this.targetSoftwareDirectory 'README.md ; unzip -qq -o ' targetZipFile ' -d ' this.targetSoftwareDirectory ' ; sudo rm ' targetZipFile ' ; cd ' this.targetSoftwareDirectory ' && make clean && make -j8']);
             t = toc(tStart);
-            fprintf('\n[GENERIC TARGET] Code deployment completed after %f seconds\n', t);
+            mins = floor(t / 60);
+            secs = mod(t, 60);
+            fprintf('\n[GENERIC TARGET] Code deployment completed after ', t);
+            if (mins > 0)
+                fprintf('%d min ', mins);
+            end
+            fprintf('%.1f sec\n', secs);
             commands = [cmdSSH1(:); {cmdSCP}; cmdSSH2(:)];
         end
         function DeployToHost(this, modelName, directory)
@@ -124,7 +130,13 @@ classdef GenericTarget < handle
             fprintf('[GENERIC TARGET] Unzipping generated model code into "%s"\n', directory);
             unzip(zipFileName, directory);
             t = toc(tStart);
-            fprintf('[GENERIC TARGET] Deployment to host completed after %f seconds\n', t);
+            mins = floor(t / 60);
+            secs = mod(t, 60);
+            fprintf('\n[GENERIC TARGET] Deployment to host completed after ', t);
+            if (mins > 0)
+                fprintf('%d min ', mins);
+            end
+            fprintf('%.1f sec\n', secs);
             fprintf('To compile, open terminal in "%s" and run:\n    make clean && make -j8\n', directory);
         end
         function GenerateCode(this, zipFileName, modelName)
@@ -167,7 +179,13 @@ classdef GenericTarget < handle
             % compress code into a zip file
             this.CompressReleaseFolder(releaseFolder, zipFileName);
             t = toc(tStart);
-            fprintf('[GENERIC TARGET] Code generation completed after %f seconds\n', t);
+            mins = floor(t / 60);
+            secs = mod(t, 60);
+            fprintf('\n[GENERIC TARGET] Code generation completed after ', t);
+            if (mins > 0)
+                fprintf('%d min ', mins);
+            end
+            fprintf('%.1f sec\n', secs);
         end
         function commands = Start(this)
             %GT.GenericTarget.Start Start the target application. An SSH connection will be established to start the application.

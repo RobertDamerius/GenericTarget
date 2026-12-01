@@ -22,7 +22,7 @@ function data = LoadDataFiles(dataFileNames)
     % open all files, compare their headers and write all binary data to one byte stream
     if (isscalar(dataFileNames)), fprintf('[GENERIC TARGET] Loading %d data file [000 %%]', numel(dataFileNames));
     else, fprintf('[GENERIC TARGET] Loading %d data files [000 %%]', numel(dataFileNames)); end
-    tic();
+    tStart = tic();
     byteStream = uint8.empty();
     header = struct.empty();
     for i = 1:numel(dataFileNames)
@@ -97,7 +97,7 @@ function data = LoadDataFiles(dataFileNames)
         tt = timetable(timeVals, dataVals, 'VariableNames', safeLayerNames(end), 'DimensionNames', {'Time', 'Data'});
         data = setfield(data, safeLayerNames{:}, tt);
     end
-    t = toc();
+    t = toc(tStart);
     mins = floor(t / 60);
     secs = mod(t, 60);
     fprintf('\b\b\b\b\b\b100 %%]: finished after ');
