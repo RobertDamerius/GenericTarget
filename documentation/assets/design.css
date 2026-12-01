@@ -857,6 +857,14 @@ td code, th code {
   border-radius: 999px;
 }
 
+.simulink-block-image {
+  display: block;
+  width: 200px;
+  max-height: 100px;
+  object-fit: contain;
+  margin: 0 0 var(--space-3);
+}
+
 :root[data-theme="dark"] .api-badge {
   background-color: var(--blue-500);
 }
