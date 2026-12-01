@@ -112,11 +112,11 @@ int RuntimeEnvironment::Main(int argc, char** argv) {
     if (!SetupMemoryLocking()) {
         return exit_code::MemoryLockFailed;
     }
-    if (!SetupSignalHandlers()) {
-        return exit_code::SignalHandlerFailed;
-    }
     if (!SetupSemaphore()) {
         return exit_code::SemaphoreInitFailed;
+    }
+    if (!SetupSignalHandlers()) {
+        return exit_code::SignalHandlerFailed;
     }
 
     // ensure that the main thread is a non-realtime background thread

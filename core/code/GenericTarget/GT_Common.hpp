@@ -89,8 +89,8 @@ template <typename... Args> void print_raw(std::format_string<Args...> fmt, Args
 namespace exit_code {
     constexpr int Success{0};
     constexpr int MemoryLockFailed{1};
-    constexpr int SignalHandlerFailed{2};
-    constexpr int SemaphoreInitFailed{3};
+    constexpr int SemaphoreInitFailed{2};
+    constexpr int SignalHandlerFailed{3};
     constexpr int SchedParamFailed{4};
     constexpr int AppStartupFailed{5};
 } /* namespace: exit_code*/
