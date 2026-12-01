@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GT.ThreadAffinity &middot; Generic Target Documentation</title>
+<link rel="icon" type="image/svg+xml" href="img/icon.svg">
+<link rel="stylesheet" href="assets/design.css">
+<script src="assets/theme.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header">
+  <div class="brand">
+    <a href="index.html" aria-label="Generic Target documentation home">
+      <img src="img/icon.svg" alt="Generic Target logo" width="34" height="34">
+      <span class="brand-name">Generic Target</span>
+    </a>
+    <span class="version-badge" title="Documentation version">v2.2.0</span>
+  </div>
+  <div class="header-actions">
+    <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme">
+      <img class="icon-moon" src="assets/icons/moon-light.svg" alt="" width="16" height="16">
+      <img class="icon-sun" src="assets/icons/sun-dark.svg" alt="" width="16" height="16">
+      <span data-theme-label>Dark mode</span>
+    </button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="site-nav" aria-label="Documentation navigation">
+<span class="nav-group-label">Overview</span>
+<nav class="nav-group" aria-label="Overview">
+<ul class="nav-list">
+  <li><a class="nav-link" href="index.html">Overview</a></li>
+</ul>
+</nav>
+<span class="nav-group-label">Getting Started</span>
+<nav class="nav-group" aria-label="Getting Started">
+<ul class="nav-list">
+  <li><a class="nav-link" href="install_toolbox.html">Install the Toolbox</a></li>
+  <li><a class="nav-link" href="prepare_target.html">Prepare the Target Computer</a></li>
+  <li><a class="nav-link" href="create_and_deploy.html">Create and Deploy a Model</a></li>
+</ul>
+</nav>
+<span class="nav-group-label">Core Concepts</span>
+<nav class="nav-group" aria-label="Core Concepts">
+<ul class="nav-list">
+  <li><a class="nav-link" href="application.html">Application Overview</a></li>
+  <li><a class="nav-link" href="howitworks.html">How It Works</a></li>
+  <li><a class="nav-link" href="timingscheduling.html">Timing and Scheduling</a></li>
+  <li><a class="nav-link" href="datarecording.html">Data Recording</a></li>
+  <li><a class="nav-link" href="consoleoutput.html">Console Output</a></li>
+  <li><a class="nav-link" href="deployment.html">Deployment Process</a></li>
+  <li><a class="nav-link" href="development_notes.html">Development Notes</a></li>
+</ul>
+</nav>
+<span class="nav-group-label">Examples</span>
+<nav class="nav-group" aria-label="Examples">
+<ul class="nav-list">
+  <li><a class="nav-link" href="example_udpreceiveloop.html">UDP Receive Loop</a></li>
+  <li><a class="nav-link" href="example_deploymultiplemodels.html">Deploy Multiple Models</a></li>
+  <li><a class="nav-link" href="autostart.html">Autostart Target Application</a></li>
+  <li><a class="nav-link" href="example_debugging.html">Debugging with VSCode</a></li>
+  <li><a class="nav-link" href="example_crashreport.html">Analyzing Crash Reports</a></li>
+</ul>
+</nav>
+<span class="nav-group-label">API Reference: Classes</span>
+<nav class="nav-group" aria-label="API Reference: Classes">
+<ul class="nav-list">
+  <li><a class="nav-link" href="packages_gt_generictarget.html">GT.GenericTarget</a></li>
+  <li><a class="nav-link" href="packages_gt_compilerflags.html">GT.CompilerFlags</a></li>
+  <li><a class="nav-link active" href="packages_gt_threadaffinity.html" aria-current="page">GT.ThreadAffinity</a></li>
+</ul>
+</nav>
+<span class="nav-group-label">API Reference: GT Functions</span>
+<nav class="nav-group" aria-label="API Reference: GT Functions">
+<ul class="nav-list">
+  <li><a class="nav-link" href="packages_gt_builddrivers.html">GT.BuildDrivers</a></li>
+  <li><a class="nav-link" href="packages_gt_gettemplate.html">GT.GetTemplate</a></li>
+  <li><a class="nav-link" href="packages_gt_getversion.html">GT.GetVersion</a></li>
+  <li><a class="nav-link" href="packages_gt_opendocumentation.html">GT.OpenDocumentation</a></li>
+  <li><a class="nav-link" href="packages_gt_loaddatadirectory.html">GT.LoadDataDirectory</a></li>
+  <li><a class="nav-link" href="packages_gt_loaddatafiles.html">GT.LoadDataFiles</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbecellstr.html">GT.mustBeCellStr</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbechar.html">GT.mustBeChar</a></li>
+  <li><a class="nav-link" href="packages_gt_mustcontainnowhitespace.html">GT.mustContainNoWhitespace</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbehexstring.html">GT.mustBeHexString</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbeunique.html">GT.mustBeUnique</a></li>
+  <li><a class="nav-link" href="packages_gt_mustendwith.html">GT.mustEndWith</a></li>
+</ul>
+</nav>
+<span class="nav-group-label">API Reference: Simulink Library</span>
+<nav class="nav-group" aria-label="API Reference: Simulink Library">
+<ul class="nav-list">
+  <li><a class="nav-link" href="library_gt_interface_tcpclientsend.html">Interface / TCP Client Send</a></li>
+  <li><a class="nav-link" href="library_gt_interface_tcpclientreceive.html">Interface / TCP Client Receive</a></li>
+  <li><a class="nav-link" href="library_gt_interface_udpsend.html">Interface / UDP Send</a></li>
+  <li><a class="nav-link" href="library_gt_interface_udpreceive.html">Interface / UDP Receive</a></li>
+  <li><a class="nav-link" href="library_gt_interface_writebustofile.html">Interface / Write Bus To File</a></li>
+  <li><a class="nav-link" href="library_gt_interface_stopexecution.html">Interface / Stop Execution</a></li>
+  <li><a class="nav-link" href="library_gt_targetstats_applicationarguments.html">Target Stats / Application Arguments</a></li>
+  <li><a class="nav-link" href="library_gt_targetstats_readthermalzones.html">Target Stats / Read Thermal Zones</a></li>
+  <li><a class="nav-link" href="library_gt_time_modelexecutiontime.html">Time / Model Execution Time</a></li>
+  <li><a class="nav-link" href="library_gt_time_unixtime.html">Time / UNIX Time</a></li>
+  <li><a class="nav-link" href="library_gt_time_utctime.html">Time / UTC Time</a></li>
+  <li><a class="nav-link" href="library_gt_time_localtime.html">Time / Local Time</a></li>
+  <li><a class="nav-link" href="library_gt_time_taskexecutiontime.html">Time / Task Execution Time</a></li>
+  <li><a class="nav-link" href="library_gt_time_taskoverloads.html">Time / Task Overloads</a></li>
+  <li><a class="nav-link" href="library_gt_time_cpuoverloads.html">Time / CPU Overloads</a></li>
+  <li><a class="nav-link" href="library_gt_time_utctimestamp.html">Time / UTC Timestamp</a></li>
+  <li><a class="nav-link" href="library_gt_time_timetolatestutctimestamp.html">Time / Time To Latest UTC Timestamp</a></li>
+  <li><a class="nav-link" href="library_gt_time_utctimestampmovedon.html">Time / UTC Timestamp Moved On</a></li>
+</ul>
+</nav>
+  </nav>
+  <div class="content-main">
+    <main id="main-content">
+      <article>
+<span class="api-badge">MATLAB class</span>
+<h1>GT.ThreadAffinity</h1>
+<p>
+  This class controls the CPU core affinity of the threads of the Generic Target application on the target
+  computer. It is a property of the
+  <a href="packages_gt_generictarget.html">GT.GenericTarget</a> class (<code>threadAffinity</code>). The
+  <a href="#properties">properties</a> below select the CPU cores that the real-time threads and the background
+  threads of the application are pinned to. The values are applied when the Simulink interface is generated during
+  <a href="packages_gt_generictarget.html#Deploy">deployment</a>; the generated code then pins the corresponding
+  threads to the listed cores at application start-up.
+</p>
+
+<h2 id="construction">Construction</h2>
+<p>
+  <code>affinity = GT.ThreadAffinity()</code> creates a ThreadAffinity object with default properties — both pools
+  are empty, i.e., no thread-level CPU pinning.
+</p>
+
+<h2 id="properties">Properties</h2>
+<p>The properties of this class are summarized in the following table; detailed descriptions follow.</p>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>Property</th><th>Data Type</th><th>Default Value</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><a href="#realtimeCpuPool"><code>realtimeCpuPool</code></a></td><td><code>int32</code> vector</td><td><code>int32.empty()</code></td><td>CPU cores that the real-time threads of the application are pinned to. An empty vector disables thread-level pinning of the real-time threads.</td></tr>
+      <tr><td><a href="#backgroundCpuPool"><code>backgroundCpuPool</code></a></td><td><code>int32</code> vector</td><td><code>int32.empty()</code></td><td>CPU cores that the non-realtime background threads of the application are pinned to. An empty vector disables thread-level pinning of the background threads.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<aside class="callout callout-note">
+  <p class="callout-title"><img class="callout-icon callout-icon-light" src="assets/icons/note-light.svg" alt="" width="18" height="18">
+      <img class="callout-icon callout-icon-dark" src="assets/icons/note-dark.svg" alt="" width="18" height="18">Thread affinity vs. CPU core selection</p>
+  <p>
+    This class pins individual <strong>threads</strong> of the application to specific CPU cores. It is complementary
+    to the
+    <a href="packages_gt_generictarget.html#targetBitmaskCPUCores">targetBitmaskCPUCores</a> property, which
+    restricts the <strong>entire process</strong> to a set of cores via a hexadecimal bitmask. When both are used,
+    the cores listed in a pool should be chosen from the cores allowed by <code>targetBitmaskCPUCores</code>,
+    otherwise the start-up of the application may fail (see <a href="#notes">Notes</a>).
+  </p>
+</aside>
+
+<h3 id="realtimeCpuPool">realtimeCpuPool</h3>
+<p>
+  A vector of CPU core indices (0-based) that the <strong>real-time threads</strong> of the application are pinned
+  to. The real-time threads are the
+  <a href="timingscheduling.html#threads">Real-Time Scheduler</a> (master) thread and one worker thread per sample
+  rate of the Simulink model.
+</p>
+<p>
+  If the vector is empty (the default), no thread-level pinning is applied to the real-time threads and they may run
+  on any CPU core that is available to the process.
+</p>
+
+<h3 id="backgroundCpuPool">backgroundCpuPool</h3>
+<p>
+  A vector of CPU core indices (0-based) that the <strong>non-realtime background threads</strong> of the application
+  are pinned to. In the current implementation this is the <a href="timingscheduling.html#threads">main thread</a>,
+  which runs the initialization and termination phases of the application.
+</p>
+<p>
+  If the vector is empty (the default), no thread-level pinning is applied to the background threads.
+</p>
+
+<h2 id="notes">Notes</h2>
+<p>The following points describe the behavior of the CPU pools in detail.</p>
+
+<aside class="callout callout-important">
+  <p class="callout-title"><img class="callout-icon callout-icon-light" src="assets/icons/important-light.svg" alt="" width="18" height="18">
+      <img class="callout-icon callout-icon-dark" src="assets/icons/important-dark.svg" alt="" width="18" height="18">Important — Threads are distributed across the cores in a round-robin fashion</p>
+  <p>
+    The threads of a pool are not all pinned to the same core. They are assigned to the cores of the pool in
+    round-robin order: the first thread to the first core, the second thread to the second core, and so on. When the
+    pool contains fewer cores than threads, several threads share a core. For a pool of size <code>P</code>, the
+    <code>k</code>-th thread (1-based) is placed on core <code>pool[((k − 1) mod P) + 1]</code>.
+  </p>
+</aside>
+
+<aside class="callout callout-caution">
+  <p class="callout-title"><img class="callout-icon callout-icon-light" src="assets/icons/caution-light.svg" alt="" width="18" height="18">
+      <img class="callout-icon callout-icon-dark" src="assets/icons/caution-dark.svg" alt="" width="18" height="18">Caution — Invalid cores prevent the application from starting</p>
+  <p>
+    Every value in a non-empty pool is validated at start-up: it must be a non-negative CPU index that actually
+    exists on the target and is available to the process. If a core is out of range, or a thread's CPU affinity
+    cannot be set, the application prints an error and <strong>fails to start</strong>. When
+    <a href="packages_gt_generictarget.html#targetBitmaskCPUCores">targetBitmaskCPUCores</a> is set, the cores in
+    the pools must be a subset of the cores allowed by that bitmask.
+  </p>
+</aside>
+
+<aside class="callout callout-note">
+  <p class="callout-title"><img class="callout-icon callout-icon-light" src="assets/icons/note-light.svg" alt="" width="18" height="18">
+      <img class="callout-icon callout-icon-dark" src="assets/icons/note-dark.svg" alt="" width="18" height="18">Applied at deployment time</p>
+  <p>
+    The pool values are embedded into the generated Simulink interface when the code is generated. Changing
+    <code>realtimeCpuPool</code> or <code>backgroundCpuPool</code> therefore requires re-generating and redeploying
+    the application to take effect.
+  </p>
+</aside>
+
+<p>
+  CPU pinning is implemented with the Linux
+  <a href="https://man7.org/linux/man-pages/man3/pthread_setaffinity_np.3.html" target="_blank" rel="noopener">pthread_setaffinity_np(3)</a>
+  function, which pins a single thread to a single CPU core. The two pools are independent: the real-time pool and
+  the background pool each keep their own round-robin counter, so a core can appear in both pools.
+</p>
+
+      </article>
+      <footer class="site-footer">
+        <span>Generic Target Toolbox &mdash; offline documentation</span>
+        <span>Version 2.2.0</span>
+      </footer>
+    </main>
+  </div>
+</div>
+<button id="backToTop" type="button" aria-label="Back to top"><img class="icon-up" src="assets/icons/arrow-up.svg" alt="" width="20" height="20"></button>
+<script src="assets/script.js"></script>
+</body>
+</html>
