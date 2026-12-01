@@ -59,6 +59,7 @@
 <ul class="nav-list">
   <li><a class="nav-link" href="example_udpreceiveloop.html">UDP Receive Loop</a></li>
   <li><a class="nav-link" href="example_deploymultiplemodels.html">Deploy Multiple Models</a></li>
+  <li><a class="nav-link" href="example_threadaffinity.html">Thread Affinity</a></li>
   <li><a class="nav-link" href="autostart.html">Autostart Target Application</a></li>
   <li><a class="nav-link" href="example_debugging.html">Debugging with VSCode</a></li>
   <li><a class="nav-link" href="example_crashreport.html">Analyzing Crash Reports</a></li>
@@ -127,6 +128,10 @@
   <a href="packages_gt_generictarget.html#Deploy">deployment</a>; the generated code then pins the corresponding
   threads to the listed cores at application start-up.
 </p>
+<p>
+  For a worked example with a two-rate model, see
+  <a href="example_threadaffinity.html">Choosing CPU cores with threadAffinity</a>.
+</p>
 
 <h2 id="construction">Construction</h2>
 <p>
@@ -154,6 +159,23 @@
   <p>
     This class controls CPU pinning for the application's real-time and background threads. Configure its CPU
     pools instead of applying process-level CPU pinning at application startup.
+  </p>
+</aside>
+
+<aside class="callout callout-tip">
+  <p class="callout-title"><img class="callout-icon callout-icon-light" src="assets/icons/tip-light.svg" alt="" width="18" height="18">
+      <img class="callout-icon callout-icon-dark" src="assets/icons/tip-dark.svg" alt="" width="18" height="18">Recommendation — Give each real-time thread its own core</p>
+  <p>
+    The <code>realtimeCpuPool</code> should contain as many distinct CPU cores as the model has real-time threads:
+    one Real-Time Scheduler thread plus one worker thread for each model sample rate. Assigning a separate core
+    to each thread is recommended for the best performance, determinism, and low latency. A smaller pool is
+    allowed, but then real-time threads share cores.
+  </p>
+  <p>
+    Background threads are less timing-critical. Their <code>backgroundCpuPool</code> can contain fewer cores
+    than there are background threads; threads reuse those cores in round-robin order. In the current
+    implementation, the background pool is assigned to the main thread. See the
+    <a href="example_threadaffinity.html">Thread Affinity example</a> for a two-rate model.
   </p>
 </aside>
 
@@ -190,6 +212,10 @@
     round-robin order: the first thread to the first core, the second thread to the second core, and so on. When the
     pool contains fewer cores than threads, several threads share a core. For a pool of size <code>P</code>, the
     <code>k</code>-th thread (1-based) is placed on core <code>pool[((k − 1) mod P) + 1]</code>.
+  </p>
+  <p>
+    For real-time threads, use a pool with one distinct core per thread when possible. Background threads can
+    generally share a smaller pool; their assignments also cycle through its cores in round-robin order.
   </p>
 </aside>
 
