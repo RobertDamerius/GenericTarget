@@ -172,6 +172,12 @@
         <td>Code files of Legacy Code Tool blocks and custom code are copied into a single directory.</td>
         <td><a href="#unique-filenames">Use globally unique file names</a></td>
       </tr>
+      <tr>
+        <td><strong>8</strong></td>
+        <td>Do not print or write console output in <code>step()</code> functions</td>
+        <td>Printing disrupts deterministic real-time execution and may introduce blocking.</td>
+        <td><a href="#no-step-output">Do not print in step() functions</a></td>
+      </tr>
     </tbody>
   </table>
 </div>
@@ -234,6 +240,18 @@
     <code>std::terminate</code> and the target stops immediately. This is intended behaviour, not a fault of the
     runtime. Do not rely on exceptions for error handling in the step functions; signal errors through the model
     outputs and stop execution at runtime via the <a href="library_gt_interface_stopexecution.html">Stop Execution</a> block instead.
+  </p>
+</aside>
+
+<h2 id="no-step-output">Do Not Print in step() Functions</h2>
+<aside class="callout callout-warning">
+  <p class="callout-title"><img class="callout-icon callout-icon-light" src="assets/icons/warning-light.svg" alt="" width="18" height="18">
+      <img class="callout-icon callout-icon-dark" src="assets/icons/warning-dark.svg" alt="" width="18" height="18">Warning</p>
+  <p>
+    Print statements and console output must not be used in <code>step()</code> functions. This includes output
+    such as <code>printf</code>, C++ <code>std::cout</code> and similar functions.
+    Printing can block execution and adds nondeterministic timing and latency to real-time threads. Use model
+    outputs or <a href="library_gt_interface_writebustofile.html">data recording</a> for diagnostics instead.
   </p>
 </aside>
 

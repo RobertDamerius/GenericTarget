@@ -27,7 +27,7 @@ class SimulinkInterface final {
         static_assert(numTasks > 0, "numTasks must be greater than zero!");
         static_assert(baseSampleTime > 0.0, "baseSampleTime must be greater than zero!");
         static_assert(std::all_of(sampleTicks.begin(), sampleTicks.end(), [](std::int64_t v) { return v > 0; }), "All sampleTicks must be greater than zero!");
-        static_assert(std::all_of(offsetTicks.begin(), offsetTicks.end(), [](std::int64_t v) { return v >= 0; }), "All sampleTicks must be greater than or equal zero!");
+        static_assert(std::all_of(offsetTicks.begin(), offsetTicks.end(), [](std::int64_t v) { return v >= 0; }), "All offsetTicks must be greater than or equal zero!");
         static_assert(std::all_of(realtimeCpuPool.begin(), realtimeCpuPool.end(), [](std::int64_t v) { return v >= 0; }), "All values of realtimeCpuPool must be greater than or equal zero!");
         static_assert(std::all_of(backgroundCpuPool.begin(), backgroundCpuPool.end(), [](std::int64_t v) { return v >= 0; }), "All values of backgroundCpuPool must be greater than or equal zero!");
 

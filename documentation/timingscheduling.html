@@ -196,7 +196,7 @@
       <tr>
         <td><strong>Real-Time Scheduler</strong> (master)</td>
         <td>1</td>
-        <td><code>basePriority</code> (default 49)</td>
+        <td><code>basePriority = 49</code>, compile-time constant</td>
         <td>Waits for the periodic timer events and distributes them to all worker threads.</td>
       </tr>
       <tr>
@@ -246,8 +246,9 @@
 <h3>Real-Time Scheduler (Master) Thread</h3>
 <p>
   The <strong>Real-Time Scheduler thread</strong> runs with the highest priority, fixed to
-  <code>basePriority = 49</code>. It waits for the timer events that are generated periodically with the base
-  sample rate and distributes each event to all worker threads of the model.
+  <code>basePriority = 49</code>. This value is a compile-time constant in the target application and cannot be
+  configured through the model or at runtime. It waits for the timer events that are generated periodically with
+  the base sample rate and distributes each event to all worker threads of the model.
 </p>
 
 <h3>Model Worker Threads (per Model Task)</h3>
@@ -255,7 +256,8 @@
   For each sample rate or periodic partition of the model, one real-time <strong>worker thread</strong> is
   added. The priority of a worker thread depends on its sample rate — the smaller the sample time, the higher
   the priority. For a task ID <code>n = 0 ... N</code>, where <code>0</code> belongs to the task with the
-  smallest sample time, the priority is calculated as <code>basePriority - (n + 1)</code>.
+  smallest sample time, the priority is calculated from the fixed compile-time
+  <code>basePriority = 49</code> as <code>basePriority - (n + 1)</code>.
 </p>
 
 <h3>UDP Service Worker Threads</h3>
@@ -273,7 +275,7 @@
   thread</strong> runs in the background. This thread is responsible for the entire connection lifecycle:
   socket initialization, port binding, establishing the TCP connection to the remote server, and automatic
   reconnection attempts. If no connection is established, a reconnection is attempted repeatedly after a pause
-  of 100 milliseconds.
+  of 1 second.
 </p>
 
 <h3>Additional Background Threads</h3>
