@@ -30,7 +30,8 @@ extern void GT_DriverDataRecorderTerminate(void* const workVector);
 /**
  * @brief Perform one step of the driver.
  * @param[inout] workVector The simulink work vector storing the pointer to a RealTimeDataRecorder object.
+ * @param[out] errorCode 0 while healthy, the worker's system error code on system failure, or -1 on another worker exception or unavailable recorder.
  * @param[in] bytes Array containing the bytes for a sample.
  * @param[in] numBytesPerSample The number of bytes per sample.
  */
-extern void GT_DriverDataRecorderStep(void* const workVector, const std::uint8_t* const bytes, const std::uint32_t numBytesPerSample) noexcept;
+extern void GT_DriverDataRecorderStep(void* const workVector, std::int32_t* const errorCode, const std::uint8_t* const bytes, const std::uint32_t numBytesPerSample) noexcept;

@@ -208,7 +208,7 @@ function BuildDrivers()
     def.SFunctionName    = 'SFunctionGTDriverDataRecorder';
     def.StartFcnSpec     = 'void GT_DriverDataRecorderInitialize(void** work1, uint8 p1[], uint32 p2, uint32 p3, uint32 p4, uint32 p5, uint8 p6[], uint32 p7, uint8 p8[], uint32 p9, uint8 p10[], uint32 p11)';
     def.TerminateFcnSpec = 'void GT_DriverDataRecorderTerminate(void* work1)';
-    def.OutputFcnSpec    = 'void GT_DriverDataRecorderStep(void* work1, uint8 u1[p4], uint32 p4)';
+    def.OutputFcnSpec    = 'void GT_DriverDataRecorderStep(void* work1, int32 y1[1], uint8 u1[p4], uint32 p4)';
     def.HeaderFiles      = {'GT_DriverDataRecorder.hpp'};
     def.SourceFiles      = {'GT_DriverDataRecorder.cpp'};
     def.IncPaths         = {''};

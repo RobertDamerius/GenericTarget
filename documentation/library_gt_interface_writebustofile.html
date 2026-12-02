@@ -138,6 +138,25 @@
   All bus and signal names must be valid MATLAB variable names.
 </p>
 
+<h2>Output Ports</h2>
+<h3>details</h3>
+<p>
+  This output port is available when the <strong>showDetails</strong> checkbox is enabled in the block mask.
+  It is a bus containing the recorder's error status.
+</p>
+<p><strong>Data Type:</strong> <code>Bus</code></p>
+<p>The bus contains the following value:</p>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>Field</th><th>Data Type</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>errorCode</code></td><td><code>int32</code></td><td>Return value of the recorder's <code>Record</code> function. It is always <code>0</code> during non-target execution, such as host simulation. On the target, <code>0</code> means recording is healthy. A non-zero value indicates that the writer worker has stopped; system errors report the system error code, while other exceptions report <code>-1</code>.</td></tr>
+    </tbody>
+  </table>
+</div>
+
 <h2>Block Parameters</h2>
 <p>The following table shows all block parameters.</p>
 <div class="table-wrap">
@@ -146,6 +165,7 @@
       <tr><th>Parameter Name</th><th>Description</th></tr>
     </thead>
     <tbody>
+      <tr><td><code>showDetails</code></td><td>Enables the optional <code>details</code> output port.</td></tr>
       <tr><td><code>strID</code></td><td>Unique identifier of this data recorder. The ID is also used as the base name of the data files (for example, <code>myData_0</code>, <code>myData_1</code>, and so on). It must be unique within the model.</td></tr>
       <tr><td><code>numSamplesPerFile</code></td><td>Maximum number of samples written to a single data file before a new file is opened automatically. A value of <code>0</code> disables file rotation, so that all samples are written to one file.</td></tr>
       <tr><td><code>sampleCapacityLog2</code></td><td>Exponent for the ring buffer capacity. The buffer holds 2^<code>sampleCapacityLog2</code> samples. Valid range: [0, 16].</td></tr>
@@ -186,6 +206,15 @@
   the next, so completed records survive an abrupt failure without waiting for orderly termination. Samples still
   held in the buffer or being written may be lost, and if the thread falls behind, older samples may be overwritten.
   During orderly termination, remaining buffered samples are drained to the data files.
+</p>
+<p>
+  If a disk or other worker-time error occurs, the exception is caught by the background thread, an error is printed
+  to the console, and only the recording thread exits; the target application continues running. Recording stops and
+  pending buffered samples are not written. When the <code>showDetails</code> output is enabled, its
+  <code>errorCode</code> field reports <code>0</code> while healthy, the system error code for a system failure, or
+  <code>-1</code> for another exception. It is always <code>0</code> during non-target execution, such as host
+  simulation. Initialization and file-setup errors that occur before the worker starts are still reported as
+  initialization failures.
 </p>
 
 <h3 id="ring-buffer">Ring Buffer</h3>

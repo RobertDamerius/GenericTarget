@@ -5,14 +5,15 @@
 //
 // Threading
 //   * Exactly one thread calls Record() (single producer); the internal worker is the single consumer.
-//   * Constructor, destructor and worker are not real-time code and report every failure by throwing
-//     (std::invalid_argument, std::system_error, std::bad_alloc). An exception inside the worker leaves the thread
-//     and therefore ends the process via std::terminate(): errors are never swallowed, counted or logged.
-//   * Every Record() call must have returned before the destructor starts. The destructor drains the ring.
+//   * The constructor and worker are not real-time code. The constructor throws on setup failures; exceptions in the
+//     worker are logged and set the recorder's error status, after which the worker exits.
+//   * Every Record() call must have returned before the destructor starts. The destructor drains the ring unless the
+//     worker has failed.
 //
 // Record() - the real-time path
-//   * noexcept and wait-free: no allocation, locks, syscalls (no futex wake-up) or read-modify-write atomics. It never
-//     reads data written by the worker, so the two threads do not fight over cache lines.
+//   * noexcept and wait-free: returns 0 while healthy, the system error code after a system failure, or -1 after
+//     another exception; no allocation, locks, syscalls (no futex wake-up) or read-modify-write atomics.
+//     Apart from the error status, it never reads data written by the worker.
 //
 // Ring buffer (overwrite policy: discard the OLDEST data)
 //   * 2^N slots; slot = [64-bit sequence word | payload rounded up to a multiple of 8 bytes]. The producer never waits:
@@ -24,7 +25,7 @@
 // Durability
 //   * The worker writes every sample, in order, with its own write() followed by fdatasync(). After a crash / power
 //     loss only samples that were still in the ring or in the process of being written are lost; the last record of a
-//     file can be incomplete.
+//     file can be incomplete. After a worker failure, remaining samples are not written.
 //   * After a file has been created the directory is fsync()ed, otherwise the file itself can vanish after a power
 //     loss although its data was synced. The directory is never created here; it must already exist.
 //
@@ -142,7 +143,7 @@ class RealTimeDataRecorder final {
         }
 
         /**
-         * @brief Destroy the real-time data recorder (non-RT path). Blocks until every recorded sample is on disk.
+         * @brief Destroy the recorder (non-RT path), waiting for the worker to drain the ring or exit after failure.
          */
         ~RealTimeDataRecorder() {
             m_stop.store(true, std::memory_order_release);
@@ -161,10 +162,15 @@ class RealTimeDataRecorder final {
          * @brief Add a data sample to the recorder (RT-safe, wait-free, single producer only).
          * @param[in] bytes Pointer to sample data bytes.
          * @param[in] numBytesPerSample Number of bytes representing sample data (must match numBytesPerSample at construction).
+         * @return 0 while healthy, the system error code on system failure, or -1 on another worker exception.
          */
-        void Record(const std::uint8_t* const bytes, const std::uint32_t numBytesPerSample) noexcept {
+        std::int32_t Record(const std::uint8_t* const bytes, const std::uint32_t numBytesPerSample) noexcept {
+            const std::int32_t errorCode = m_errorCode.load(std::memory_order_acquire);
+            if (errorCode != 0) {
+                return errorCode;
+            }
             if ((bytes == nullptr) || (numBytesPerSample != m_numBytesPerSample)) {
-                return;
+                return m_errorCode.load(std::memory_order_acquire);
             }
 
             const std::uint64_t index = m_head.load(std::memory_order_relaxed);   // this thread is the only writer
@@ -194,14 +200,17 @@ class RealTimeDataRecorder final {
             // Mark the slot complete (even), which publishes the payload, then publish the new head.
             slot[0].store((2U * index) + 2U, std::memory_order_release);
             m_head.store(index + 1U, std::memory_order_release);
+            return m_errorCode.load(std::memory_order_acquire);
         }
 
     private:
         static constexpr std::size_t kCacheLine{64U};
         static constexpr std::size_t kMaxSampleCapacityLog2{16U};
         static constexpr std::chrono::milliseconds kPollInterval{1};
+        static constexpr std::int32_t kUnknownErrorCode{-1};
         static_assert(sizeof(std::size_t) == 8U, "64-bit target required");
         static_assert(std::atomic<std::uint64_t>::is_always_lock_free, "64-bit atomics must be lock-free");
+        static_assert(std::atomic<std::int32_t>::is_always_lock_free, "32-bit integer atomics must be lock-free");
 
         /* Minimal RAII file descriptor: nothing leaks if the constructor throws. */
         class UniqueFd {
@@ -223,28 +232,29 @@ class RealTimeDataRecorder final {
         };
 
         /* configuration: set in the constructor, read-only afterwards */
-        std::uint32_t m_numBytesPerSample;                          // Size of each sample in bytes.
-        std::uint32_t m_numSamplesPerFile;                          // Samples per file (0 = single file).
-        std::string m_baseFileName;                                 // The base filename; the file index is appended.
-        std::string m_fileHeader;                                   // Start of every file, followed by a NUL byte.
-        std::string m_directory;                                    // Directory of the data files.
-        std::size_t m_sampleCapacity{0U};                           // Ring capacity in samples (power of two).
-        std::size_t m_slotWords{0U};                                // 64-bit words per slot: sequence word + payload.
-        std::unique_ptr<std::atomic<std::uint64_t>[]> m_ring;       // Lock-free sample storage.
-        std::atomic<bool> m_stop{false};                            // Asks the worker to drain the ring and exit.
+        std::uint32_t m_numBytesPerSample;                              // Size of each sample in bytes.
+        std::uint32_t m_numSamplesPerFile;                              // Samples per file (0 = single file).
+        std::string m_baseFileName;                                     // The base filename; the file index is appended.
+        std::string m_fileHeader;                                       // Start of every file, followed by a NUL byte.
+        std::string m_directory;                                        // Directory of the data files.
+        std::size_t m_sampleCapacity{0U};                               // Ring capacity in samples (power of two).
+        std::size_t m_slotWords{0U};                                    // 64-bit words per slot: sequence word + payload.
+        std::unique_ptr<std::atomic<std::uint64_t>[]> m_ring;           // Lock-free sample storage.
+        std::atomic<bool> m_stop{false};                                // Asks the worker to drain the ring and exit.
+        alignas(kCacheLine) std::atomic<std::int32_t> m_errorCode{0};   // Set when the worker fails; stops further enqueues.
 
         /* written by the producer only (own cache line) */
-        alignas(kCacheLine) std::atomic<std::uint64_t> m_head{0U};  // Number of samples published (monotonic).
+        alignas(kCacheLine) std::atomic<std::uint64_t> m_head{0U};      // Number of samples published (monotonic).
 
         /* used by the worker only (own cache line; the constructor touches it before the worker starts) */
-        alignas(kCacheLine) std::uint64_t m_readIdx{0U};            // Index of the next sample to read.
-        std::uint64_t m_samplesInFile{0U};                          // Samples in the current file.
-        std::uint32_t m_nextFileIndex{0U};                          // Index of the next file to create.
-        std::string m_filePath;                                     // Path of the current file (for error messages).
-        UniqueFd m_file;                                            // Current data file.
-        std::vector<std::uint8_t> m_sample;                         // The sample that is being written.
+        alignas(kCacheLine) std::uint64_t m_readIdx{0U};                // Index of the next sample to read.
+        std::uint64_t m_samplesInFile{0U};                              // Samples in the current file.
+        std::uint32_t m_nextFileIndex{0U};                              // Index of the next file to create.
+        std::string m_filePath;                                         // Path of the current file (for error messages).
+        UniqueFd m_file;                                                // Current data file.
+        std::vector<std::uint8_t> m_sample;                             // The sample that is being written.
 
-        std::thread m_thread;                                       // Background writer (SCHED_OTHER). Keep last.
+        std::thread m_thread;                                           // Background writer (SCHED_OTHER). Keep last.
 
         /* Run a system call, retry while a signal interrupts it, throw std::system_error on any other failure. */
         template <typename Call> static auto CheckedSyscall(const char* const what, const std::string& path, Call call) {
@@ -350,31 +360,43 @@ class RealTimeDataRecorder final {
         }
 
         /**
-         * @brief Background worker: consumes the ring buffer and writes to disk. Any failure throws, which ends the process via std::terminate().
+         * @brief Background worker: consumes the ring buffer and writes to disk.
          */
         void WorkerThread() {
-            for (;;) {
-                // Read the stop flag BEFORE the head: once it is set no Record() is in flight any more, so the head
-                // loaded next is final and everything up to it gets drained.
-                const bool stopping = m_stop.load(std::memory_order_acquire);
-                const std::uint64_t head = m_head.load(std::memory_order_acquire);
+            try {
+                for (;;) {
+                    // Read the stop flag BEFORE the head: once it is set no Record() is in flight any more, so the head
+                    // loaded next is final and everything up to it gets drained.
+                    const bool stopping = m_stop.load(std::memory_order_acquire);
+                    const std::uint64_t head = m_head.load(std::memory_order_acquire);
 
-                if (m_readIdx == head) {
-                    if (stopping) {
-                        return;   // fully drained
+                    if (m_readIdx == head) {
+                        if (stopping) {
+                            return;   // fully drained
+                        }
+                        std::this_thread::sleep_for(kPollInterval);
+                    } else if (CopyOut(m_readIdx, m_sample.data())) {
+                        WriteSample();
+                        ++m_readIdx;
+                    } else {
+                        // The producer overwrote this sample (discard-oldest). Continue with the oldest sample the ring can
+                        // still hold, `head - capacity`. That is only a target: the seqlock check in CopyOut() decides
+                        // whether the slot really is still intact.
+                        const std::uint64_t newest = m_head.load(std::memory_order_acquire);
+                        const std::uint64_t oldest = (newest >= m_sampleCapacity) ? (newest - m_sampleCapacity) : 0U;
+                        m_readIdx = std::max<std::uint64_t>(m_readIdx + 1U, oldest);
                     }
-                    std::this_thread::sleep_for(kPollInterval);
-                } else if (CopyOut(m_readIdx, m_sample.data())) {
-                    WriteSample();
-                    ++m_readIdx;
-                } else {
-                    // The producer overwrote this sample (discard-oldest). Continue with the oldest sample the ring can
-                    // still hold, `head - capacity`. That is only a target: the seqlock check in CopyOut() decides
-                    // whether the slot really is still intact.
-                    const std::uint64_t newest = m_head.load(std::memory_order_acquire);
-                    const std::uint64_t oldest = (newest >= m_sampleCapacity) ? (newest - m_sampleCapacity) : 0U;
-                    m_readIdx = std::max<std::uint64_t>(m_readIdx + 1U, oldest);
                 }
+            } catch (const std::system_error& e) {
+                const std::int32_t errorCode = static_cast<std::int32_t>(e.code().value());
+                m_errorCode.store((errorCode != 0) ? errorCode : kUnknownErrorCode, std::memory_order_release);
+                GENERIC_TARGET_PRINT_ERROR("Data recorder worker stopped with error {}: {}\n", errorCode, e.what());
+            } catch (const std::exception& e) {
+                m_errorCode.store(kUnknownErrorCode, std::memory_order_release);
+                GENERIC_TARGET_PRINT_ERROR("Data recorder worker stopped: {}\n", e.what());
+            } catch (...) {
+                m_errorCode.store(kUnknownErrorCode, std::memory_order_release);
+                GENERIC_TARGET_PRINT_ERROR("Data recorder worker stopped with an unknown error\n");
             }
         }
 };

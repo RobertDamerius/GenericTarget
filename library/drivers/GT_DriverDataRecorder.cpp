@@ -48,16 +48,21 @@ void GT_DriverDataRecorderTerminate(void* const workVector) {
     #endif
 }
 
-void GT_DriverDataRecorderStep(void* const workVector, const std::uint8_t* const bytes, const std::uint32_t numBytesPerSample) noexcept {
+void GT_DriverDataRecorderStep(void* const workVector, std::int32_t* const errorCode, const std::uint8_t* const bytes, const std::uint32_t numBytesPerSample) noexcept {
+    if (errorCode == nullptr) {
+        return;
+    }
     #if defined(GENERIC_TARGET_IMPLEMENTATION)
-    if (workVector == nullptr) {
+    if ((workVector == nullptr) || (bytes == nullptr)) {
+        *errorCode = -1;
         return;
     }
     gt::driver::details::RealTimeDataRecorder* const recorder{static_cast<gt::driver::details::RealTimeDataRecorder*>(workVector)};
-    recorder->Record(bytes, numBytesPerSample);
+    *errorCode = recorder->Record(bytes, numBytesPerSample);
     #else
     static_cast<void>(workVector);
     static_cast<void>(bytes);
     static_cast<void>(numBytesPerSample);
+    *errorCode = 0;
     #endif
 }

@@ -155,6 +155,17 @@
   in the ring buffer and data may be lost (see
   <a href="library_gt_interface_writebustofile.html#ring-buffer">Ring Buffer</a>).
 </p>
+<p>
+  A worker-time exception, for example from a disk error, is caught by the recording thread. The error is printed
+  to the console and only that recorder's worker thread exits; it does not terminate the target application.
+  Recording for that ID stops, and samples still buffered are not written. If the optional <code>details</code>
+  output is enabled on the <a href="library_gt_interface_writebustofile.html">Write Bus To File</a> block, its
+  <code>errorCode</code> (<code>int32</code>) is <code>0</code> while healthy, the system error code for a
+  <code>std::system_error</code>, or <code>-1</code> for other exceptions. Non-zero codes indicate that the
+  worker has stopped. During non-target execution, such as host simulation, <code>errorCode</code> is always
+  <code>0</code>. This status is latched and recording is not retried. Errors while initializing the recorder,
+  including creating its first file, remain initialization failures rather than worker errors.
+</p>
 
 <h2 id="protocol">File Format</h2>
 <p>
