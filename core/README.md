@@ -23,7 +23,7 @@ sudo nohup ./$TARGET_README_PRODUCT_NAME$ >> output.log 2>&1 &
 To stop a possibly running application, run
 
 ```bash
-sudo ss -lpx src '@$TARGET_SOCKET_NAME$' | grep -o 'pid=[0-9]\+' | cut -d= -f2 | xargs -r sudo kill -15
+sudo ss -apx src '@$TARGET_SOCKET_NAME$' | grep -o 'pid=[0-9]\+' | cut -d= -f2 | xargs -r sudo kill -15
 ```
 
 ## How To Recompile
