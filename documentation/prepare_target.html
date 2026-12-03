@@ -363,7 +363,12 @@
       <img class="callout-icon callout-icon-dark" src="assets/icons/important-dark.svg" alt="" width="18" height="18">IRQ maintenance</p>
   <p>
     The <code>irqbalance</code> service automatically distributes IRQs and may move them back onto isolated CPUs.
-    To disable it on Debian, first open a terminal on the target and stop the running service:
+    On Debian systems where this service is installed and running, disabling it is optional but recommended.
+    Open a terminal on the target and check whether the unit exists before stopping or disabling it:
+  </p>
+  <pre>systemctl status irqbalance</pre>
+  <p>
+    If the unit exists, stop the running service:
   </p>
   <pre>sudo systemctl stop irqbalance</pre>
   <p>Prevent it from starting again after a reboot:</p>
@@ -371,7 +376,9 @@
   <p>Verify that the service is stopped and disabled:</p>
   <pre>sudo systemctl status irqbalance</pre>
   <p>
-    The status should show <code>inactive (dead)</code> and a disabled unit. If you prefer to keep
+    The status should show <code>inactive (dead)</code> and a disabled unit.
+    If <code>systemctl</code> reports that the unit does not exist, no action is required.
+    If you prefer to keep
     <code>irqbalance</code> enabled, exclude CPUs 2 through 7 instead. Add
     <code>IRQBALANCE_BANNED_CPULIST=2-7</code> to the service configuration, then restart the service:
   </p>
