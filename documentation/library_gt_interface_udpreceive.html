@@ -122,7 +122,7 @@
 <img class="simulink-block-image" src="img/library_gt_interface_udpreceive.svg" alt="UDP Receive block">
 <p class="library-path">GenericTarget / Interface / UDP Receive</p>
 <p>
-  Receives a UDP message on the local port configured in the block mask. By default, all messages currently in
+  Receives a UDP message on the local port configured in the block mask. By default, all (up to 64) messages currently in
   the operating system's network buffer are fetched and the most recent one is output; this behavior can be
   changed in the Advanced tab.
 </p>
@@ -207,7 +207,7 @@
       <tr><td><code>socketPriority</code></td><td>Socket priority (Advanced tab).</td></tr>
       <tr><td><code>allowBroadcast</code></td><td>Allows sending broadcast messages (Advanced tab).</td></tr>
       <tr><td><code>allowZeroLengthMessage</code></td><td>Allows sending zero-length messages (Advanced tab).</td></tr>
-      <tr><td><code>fetchAll</code></td><td>Fetches all messages from the network buffer (Advanced tab).</td></tr>
+      <tr><td><code>fetchAll</code></td><td>Fetches all (up to 64) messages from the network buffer (Advanced tab).</td></tr>
       <tr><td><code>SampleTime</code></td><td>Sample time of the block.</td></tr>
     </tbody>
   </table>
@@ -248,9 +248,11 @@
 <p>
   When the block executes, it retrieves messages from the operating system's receive buffer of the network
   device. The maximum message size that can be fetched is defined by the <code>rxBufferSize</code> parameter in
-  the block mask. By default, the block retrieves all available messages from the buffer and outputs the most
-  recent one. To process messages one at a time, disable the <strong>Fetch all messages</strong> checkbox in the
-  block mask — see the <a href="example_udpreceiveloop.html">UDP Receive Loop</a> example.
+  the block mask. By default, the block attempts to fetch up to 64 messages from the buffer per execution and
+  outputs the most recent one fetched. This limit bounds execution time on the real-time path; if more messages
+  are queued, they can be fetched in subsequent executions. To process messages one at a time, disable the
+  <strong>Fetch up to 64 messages</strong> checkbox in the block mask — see the
+  <a href="example_udpreceiveloop.html">UDP Receive Loop</a> example.
 </p>
 
 <h3>Multicast Interface Address</h3>

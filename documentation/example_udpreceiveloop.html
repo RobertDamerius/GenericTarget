@@ -119,19 +119,20 @@
       <article>
 <h1>UDP Receive Loop</h1>
 <p>
-  By default, the <a href="library_gt_interface_udpreceive.html">UDP Receive</a> block fetches all messages from
-  the operating system's receive buffer and outputs only the most recent one. Since it cannot be guaranteed that
-  the last message is the one the model is expecting, it is advisable to process every message currently in the
-  buffer. To do this, place the <strong>UDP Receive</strong> block inside a <strong>While Iterator</strong>
-  subsystem and disable the <strong>Fetch all messages</strong> option in the block mask of the Receive block.
+  By default, the <a href="library_gt_interface_udpreceive.html">UDP Receive</a> block fetches up to 64 messages
+  from the operating system's receive buffer per execution and outputs only the most recent one fetched. To
+  process messages one at a time, place the block inside a <strong>While Iterator</strong> subsystem and disable
+  the <strong>Fetch up to 64 messages</strong> option in the block mask.
 </p>
 <p>
   A ready-made <strong>While Iterator</strong> subsystem can be found in the Simulink library under
-  <code>GenericTarget/Examples/UDP Receive Loop</code>. This example serves as a template for a receive loop;
-  replace the gray placeholder area with the blocks that unpack and process the actual message.
+  <code>GenericTarget/Examples/UDP Receive Loop</code>. Use a maximum iteration count rather than an unlimited
+  while loop: the example limits the loop to 64 iterations. This bounds the work performed on the real-time path
+  so bursts or very large amounts of incoming data do not negatively affect real-time performance. Replace the
+  gray placeholder area with the blocks that unpack and process the actual message.
 </p>
 <figure class="figure">
-  <img src="img/UDPReceiveLoop.svg" alt="Simulink model of a While Iterator subsystem containing a UDP Receive block that loops until the receive buffer is empty">
+  <img src="img/UDPReceiveLoop.svg" alt="Simulink model of a While Iterator subsystem containing a UDP Receive block with a maximum iteration count">
   <figcaption>The UDP Receive Loop example from the Simulink library.</figcaption>
 </figure>
 
