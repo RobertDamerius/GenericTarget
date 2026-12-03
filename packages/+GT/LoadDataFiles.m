@@ -8,9 +8,9 @@ function data = LoadDataFiles(dataFileNames)
     % data ... The data structure containing time tables.
 
     % check for correct input
-    assert(iscell(dataFileNames), 'GT.LoadDataFiles(): Input "dataFileNames" must be a string or a cell array of strings!');
+    assert(iscell(dataFileNames), 'GT.LoadDataFiles(): Input "dataFileNames" must be a cell array of character vectors!');
     for i = 1:numel(dataFileNames)
-        assert(ischar(dataFileNames{i}), 'GT.LoadDataFiles(): Input "dataFileNames" must be a string or a cell array of strings!');
+        assert(ischar(dataFileNames{i}), 'GT.LoadDataFiles(): Input "dataFileNames" must be a cell array of character vectors!');
     end
 
     % fallback output
