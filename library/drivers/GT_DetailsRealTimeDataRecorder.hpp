@@ -162,7 +162,7 @@ class RealTimeDataRecorder final {
          * @brief Add a data sample to the recorder (RT-safe, wait-free, single producer only).
          * @param[in] bytes Pointer to sample data bytes.
          * @param[in] numBytesPerSample Number of bytes representing sample data (must match numBytesPerSample at construction).
-         * @return 0 while healthy, the system error code on system failure, or -1 on another worker exception.
+         * @return 0 while healthy, the system error code on system failure, or -1 on another worker exception or invalid argument.
          */
         std::int32_t Record(const std::uint8_t* const bytes, const std::uint32_t numBytesPerSample) noexcept {
             const std::int32_t errorCode = m_errorCode.load(std::memory_order_acquire);
@@ -170,7 +170,7 @@ class RealTimeDataRecorder final {
                 return errorCode;
             }
             if ((bytes == nullptr) || (numBytesPerSample != m_numBytesPerSample)) {
-                return m_errorCode.load(std::memory_order_acquire);
+                return -1; // invalid argument
             }
 
             const std::uint64_t index = m_head.load(std::memory_order_relaxed);   // this thread is the only writer
