@@ -205,8 +205,9 @@
   At runtime, the Generic Target Core manages the execution of the <code>initialize()</code>,
   <code>step()</code>, and <code>terminate()</code> functions. If the model contains multiple sample rates,
   multiple <code>step()</code> methods are generated (for example, <code>step0()</code>, <code>step1()</code>,
-  <code>step2()</code>). These run concurrently in separate threads, prioritized by sample rate — the smaller
-  the sample time, the higher the thread priority.
+  <code>step2()</code>). These run concurrently in separate threads, ordered by the generated
+  MATLAB/Simulink <code>Timing.Priority</code> values: a lower value gives a task a higher thread priority,
+  regardless of sample rate.
 </p>
 <p>
   The <a href="application.html">Application Overview</a> page describes the application lifecycle
