@@ -33,7 +33,7 @@ void PinToPool(const ::pthread_t thread, const std::span<const std::int32_t> poo
     CPU_SET(static_cast<std::size_t>(cpu), &set);
     const int errorCode = ::pthread_setaffinity_np(thread, sizeof(set), &set);
     if (errorCode != 0) {
-        throw std::runtime_error(std::format("Failed to set CPU affinity with error {}", errorCode));
+        throw std::runtime_error(std::format("Failed to set thread affinity for CPU {} with error {}", cpu, errorCode));
     }
 }
 }
