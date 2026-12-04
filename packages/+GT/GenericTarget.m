@@ -2,13 +2,13 @@ classdef GenericTarget < handle
     properties
         portSSH (1,1) uint16 {mustBePositive} = 22;
         connectTimeout (1,1) uint32 {mustBePositive} = 3;
-        targetUsername {mustBeTextScalar, GT.mustBeChar, GT.mustContainNoWhitespace} = '';
-        targetAddress {mustBeTextScalar, GT.mustBeChar, GT.mustContainNoWhitespace} = '';
-        targetSoftwareDirectory {mustBeTextScalar, GT.mustBeChar, GT.mustContainNoWhitespace, GT.mustEndWith(targetSoftwareDirectory,'/')} = '~/GenericTarget/';
-        targetProductName {mustBeTextScalar, GT.mustBeChar, mustBeValidVariableName} = 'GenericTarget';
-        targetSocketName {mustBeTextScalar, GT.mustBeChar, GT.mustContainNoWhitespace} = '/run/generic-target/app.lock';
-        applicationArguments {mustBeTextScalar, GT.mustBeChar} = '';
-        customCode {GT.mustBeUnique, GT.mustBeCellStr} = cell.empty();
+        targetUsername {GT.mustBeValidUsername} = '';
+        targetAddress {GT.mustBeValidAddress} = '';
+        targetSoftwareDirectory {GT.mustBeValidTargetPath} = '~/GenericTarget/';
+        targetProductName {GT.mustBeValidProductName} = 'GenericTarget';
+        targetSocketName {GT.mustBeValidSocketName} = '/run/generic-target/app.lock';
+        applicationArguments {GT.mustBeValidApplicationArguments} = '';
+        customCode {GT.mustBeValidCustomCode} = cell.empty();
         additionalCompilerFlags (1,1) GT.CompilerFlags = GT.CompilerFlags();
         threadAffinity (1,1) GT.ThreadAffinity = GT.ThreadAffinity();
     end
@@ -20,8 +20,8 @@ classdef GenericTarget < handle
             % targetUsername  ... The user name of the target PC required to login on target via SSH/SCP.
             % targetAddress ... The host name of the target, e.g. IP address.
             arguments
-                targetUsername {mustBeTextScalar, GT.mustBeChar} = '';
-                targetAddress {mustBeTextScalar, GT.mustBeChar} = '';
+                targetUsername {GT.mustBeValidUsername} = '';
+                targetAddress {GT.mustBeValidAddress} = '';
             end
             this.targetAddress = targetAddress;
             this.targetUsername = targetUsername;
@@ -70,24 +70,26 @@ classdef GenericTarget < handle
             assert(exist(zipFileName, 'file'), ['GT.GenericTarget.DeployGeneratedCode(): The specified zip file "', zipFileName, '" does not exist!']);
             fprintf('[GENERIC TARGET] Starting code deployment (%s) to target %s at %s\n', zipFileName, this.targetUsername, this.targetAddress);
             tStart = tic();
+            targetZipFile = [this.targetSoftwareDirectory 'tmp.zip'];
 
             % SSH: make sure that target software directory exists
             fprintf(['[GENERIC TARGET] SSH: Creating software directory "' this.targetSoftwareDirectory '" on target ' this.targetAddress '\n']);
-            cmdSSH1 = this.RunCommandOnTarget(['mkdir -p ' this.targetSoftwareDirectory]);
+            cmdSSH1 = this.RunCommandOnTarget(['mkdir -p ' this.QuoteTargetPath(this.targetSoftwareDirectory)]);
 
             % SCP: copy zip to target
-            targetZipFile = [this.targetSoftwareDirectory 'tmp.zip'];
-            cmdSCP = ['scp -o ConnectTimeout=' num2str(this.connectTimeout) ' -P ' num2str(this.portSSH) ' ' zipFileName ' ' this.targetUsername '@' this.targetAddress ':' targetZipFile];
+            cmdSCP = ['scp -o ConnectTimeout=' num2str(this.connectTimeout) ' -P ' num2str(this.portSSH) ' ' this.EscapeHostArgument(zipFileName) ' ' this.targetUsername '@' this.targetAddress ':' targetZipFile];
             fprintf(['[GENERIC TARGET] SCP: Copy new software to target ' this.targetAddress '\n']);
             this.RunCommand(cmdSCP);
 
             % SSH: remove old code/build/Makfile/etc., unzip new source and compile
             fprintf(['[GENERIC TARGET] SSH: Build new software on target ' this.targetAddress '\n']);
-            cmdSSH2 = this.RunCommandOnTarget(['sudo rm -r -f ' this.targetSoftwareDirectory '.vscode ' this.targetSoftwareDirectory 'code ' this.targetSoftwareDirectory 'build ' this.targetSoftwareDirectory 'Makefile ' this.targetSoftwareDirectory 'README.md ; unzip -qq -o ' targetZipFile ' -d ' this.targetSoftwareDirectory ' ; sudo rm ' targetZipFile ' ; cd ' this.targetSoftwareDirectory ' && make clean && make -j8']);
+            oldFiles = {'.vscode', 'code', 'build', 'Makefile', 'README.md'};
+            quotedOldFiles = cellfun(@(file) this.QuoteTargetPath([this.targetSoftwareDirectory file]), oldFiles, 'UniformOutput', false);
+            cmdSSH2 = this.RunCommandOnTarget(['sudo rm -r -f ' strjoin(quotedOldFiles, ' ') ' ; unzip -qq -o ' this.QuoteTargetPath(targetZipFile) ' -d ' this.QuoteTargetPath(this.targetSoftwareDirectory) ' ; sudo rm ' this.QuoteTargetPath(targetZipFile) ' ; cd ' this.QuoteTargetPath(this.targetSoftwareDirectory) ' && make clean && make -j8']);
             t = toc(tStart);
             mins = floor(t / 60);
             secs = mod(t, 60);
-            fprintf('\n[GENERIC TARGET] Code deployment completed after ', t);
+            fprintf('\n[GENERIC TARGET] Code deployment completed after ');
             if (mins > 0)
                 fprintf('%d min ', mins);
             end
@@ -132,7 +134,7 @@ classdef GenericTarget < handle
             t = toc(tStart);
             mins = floor(t / 60);
             secs = mod(t, 60);
-            fprintf('\n[GENERIC TARGET] Deployment to host completed after ', t);
+            fprintf('\n[GENERIC TARGET] Deployment to host completed after ');
             if (mins > 0)
                 fprintf('%d min ', mins);
             end
@@ -181,7 +183,7 @@ classdef GenericTarget < handle
             t = toc(tStart);
             mins = floor(t / 60);
             secs = mod(t, 60);
-            fprintf('\n[GENERIC TARGET] Code generation completed after ', t);
+            fprintf('\n[GENERIC TARGET] Code generation completed after ');
             if (mins > 0)
                 fprintf('%d min ', mins);
             end
@@ -193,12 +195,15 @@ classdef GenericTarget < handle
             %
             % RETURN
             % commands ... The commands that were executed on the host.
+            parsedArguments = this.ParseApplicationArguments(this.applicationArguments);
             args = '';
-            if (~isempty(this.applicationArguments))
-                args = [' ', this.applicationArguments];
+            if (~isempty(parsedArguments))
+                args = [' ', strjoin(cellfun(@(arg) this.QuoteShellArgument(arg), parsedArguments, 'UniformOutput', false), ' ')];
             end
             fprintf('[GENERIC TARGET] Starting target software on %s at %s\n', this.targetUsername, this.targetAddress);
-            commands = this.RunCommandOnTarget(['sudo nohup ' this.targetSoftwareDirectory this.targetProductName args ' >> ' this.targetSoftwareDirectory 'output.log 2>&1 &']);
+            executable = this.QuoteTargetPath([this.targetSoftwareDirectory this.targetProductName]);
+            outputFile = this.QuoteTargetPath([this.targetSoftwareDirectory 'output.log']);
+            commands = this.RunCommandOnTarget(['sudo nohup ' executable args ' >> ' outputFile ' 2>&1 &']);
         end
         function commands = Stop(this)
             %GT.GenericTarget.Stop Stop the target application. An SSH connection will be established to stop the application.
@@ -232,7 +237,7 @@ classdef GenericTarget < handle
             %
             % RETURN
             % commands ... The commands that were executed on the host.
-            commands = this.RunCommandOnTarget(['sudo ss -axp | grep ''@', this.targetSocketName, ''' | grep -oP ''pid=\K[0-9]+'' | head -n 1']);
+            commands = this.RunCommandOnTarget(['sudo ss -axp | grep ' this.QuoteShellArgument(['@', this.targetSocketName]) ' | grep -oP ''pid=\K[0-9]+'' | head -n 1']);
         end
         function commands = ShowIsolatedCPUCores(this)
             %GT.GenericTarget.ShowIsolatedCPUs Show the isolated CPUs for the target. If no CPU cores are isolated the printed console output
@@ -270,14 +275,16 @@ classdef GenericTarget < handle
             cmdSSH = cell.empty();
             if (isempty(targetDataDirectory))
                 fprintf('[GENERIC TARGET] Listing available data directories on target %s at %s\n', this.targetUsername, this.targetAddress);
-                cmdSSH = this.RunCommandOnTarget(['cd ' dataFolder ' && ls']);
+                cmdSSH = this.RunCommandOnTarget(['cd ' this.QuoteTargetPath(dataFolder) ' && ls']);
                 targetDataDirectory = input('[GENERIC TARGET] Choose directory name to download: ', 's');
             end
 
             % download directory via SCP
+            this.ValidateSCPDataDirectoryName(targetDataDirectory);
             fprintf('[GENERIC TARGET] Downloading %s from target %s at %s\n', targetDataDirectory, this.targetUsername, this.targetAddress);
             [~,~] = mkdir(hostDirectory);
-            cmdSCP = ['scp -o ConnectTimeout=' num2str(this.connectTimeout) ' -P ' num2str(this.portSSH) ' -r ' this.targetUsername '@' this.targetAddress ':' dataFolder targetDataDirectory ' ' hostDirectory targetDataDirectory];
+            remotePath = [dataFolder targetDataDirectory];
+            cmdSCP = ['scp -o ConnectTimeout=' num2str(this.connectTimeout) ' -P ' num2str(this.portSSH) ' -r ' this.targetUsername '@' this.targetAddress ':' remotePath ' ' this.EscapeHostArgument([hostDirectory targetDataDirectory])];
             this.RunCommand(cmdSCP);
             if (isempty(cmdSSH))
                 commands = {cmdSCP};
@@ -309,7 +316,8 @@ classdef GenericTarget < handle
             % download all data directories via SCP
             fprintf('[GENERIC TARGET] Downloading all data (%s) from target %s at %s to host (%s)\n', dataFolder, this.targetUsername, this.targetAddress, hostDirectory);
             [~,~] = mkdir(hostDirectory);
-            cmdSCP = ['scp -o ConnectTimeout=' num2str(this.connectTimeout) ' -P ' num2str(this.portSSH) ' -r ' this.targetUsername '@' this.targetAddress ':' dataFolder '* ' hostDirectory];
+            remotePath = [dataFolder '*'];
+            cmdSCP = ['scp -o ConnectTimeout=' num2str(this.connectTimeout) ' -P ' num2str(this.portSSH) ' -r ' this.targetUsername '@' this.targetAddress ':' remotePath ' ' this.EscapeHostArgument(hostDirectory)];
             this.RunCommand(cmdSCP);
             commands = {cmdSCP};
             fprintf('[GENERIC TARGET] Download completed\n');
@@ -321,7 +329,7 @@ classdef GenericTarget < handle
             % commands ... The commands that were executed on the host.
             dataFolder = this.GetTargetDataDirectoryName();
             fprintf('[GENERIC TARGET] Stopping target application and deleting all data files (%s) from target %s at %s\n', dataFolder, this.targetUsername, this.targetAddress);
-            commands = this.RunCommandOnTarget([this.GetStopCommand(), ' ; sudo rm -r -f ' dataFolder]);
+            commands = this.RunCommandOnTarget([this.GetStopCommand(), ' ; sudo rm -r -f ' this.QuoteTargetPath(dataFolder)]);
         end
         function dataDirectory = GetTargetDataDirectoryName(this)
             %GT.GenericTarget.GetTargetDataDirectoryName Get the absolute name of the data directory on the target.
@@ -343,14 +351,112 @@ classdef GenericTarget < handle
                 this
                 cmd {mustBeTextScalar, GT.mustBeChar}
             end
-            cmdSSH = ['ssh -o ConnectTimeout=' num2str(this.connectTimeout) ' -p ' num2str(this.portSSH) ' ' this.targetUsername '@' this.targetAddress ' "' cmd '"'];
+            cmdSSH = ['ssh -o ConnectTimeout=' num2str(this.connectTimeout) ' -p ' num2str(this.portSSH) ' ' this.targetUsername '@' this.targetAddress ' ' this.EscapeHostArgument(cmd)];
             cmdout = this.RunCommand(cmdSSH);
             commands = {cmdSSH};
         end
     end
     methods(Access=private)
         function stopCommand = GetStopCommand(this)
-            stopCommand = ['sudo ss -apx src ''@', this.targetSocketName, ''' | grep -o ''pid=[0-9]\+'' | cut -d= -f2 | xargs -r sudo kill -15'];
+            stopCommand = ['sudo ss -apx src ' this.QuoteShellArgument(['@', this.targetSocketName]) ' | grep -o ''pid=[0-9]\+'' | cut -d= -f2 | xargs -r sudo kill -15'];
+        end
+        function quoted = QuoteShellArgument(~, value)
+            quote = char(39);
+            backslash = char(92);
+            quoted = [quote strrep(char(value), quote, [quote backslash quote quote]) quote];
+        end
+        function quoted = EscapeHostArgument(~, value)
+            backslash = char(92);
+            doubleQuote = char(34);
+            value = char(value);
+            quoted = repmat(char(0), 1, 2 * numel(value) + 2);
+            outputIndex = 1;
+            quoted(outputIndex) = doubleQuote;
+            outputIndex = outputIndex + 1;
+            backslashCount = 0;
+            for i = 1:numel(value)
+                character = value(i);
+                if (character == backslash)
+                    backslashCount = backslashCount + 1;
+                elseif (character == doubleQuote)
+                    escapedBackslashes = 2 * backslashCount + 1;
+                    quoted(outputIndex:outputIndex + escapedBackslashes) = [repmat(backslash, 1, escapedBackslashes) doubleQuote];
+                    outputIndex = outputIndex + escapedBackslashes + 1;
+                    backslashCount = 0;
+                else
+                    quoted(outputIndex:outputIndex + backslashCount) = [repmat(backslash, 1, backslashCount) character];
+                    outputIndex = outputIndex + backslashCount + 1;
+                    backslashCount = 0;
+                end
+            end
+            escapedBackslashes = 2 * backslashCount;
+            if (escapedBackslashes > 0)
+                quoted(outputIndex:outputIndex + escapedBackslashes - 1) = repmat(backslash, 1, escapedBackslashes);
+                outputIndex = outputIndex + escapedBackslashes;
+            end
+            quoted(outputIndex) = doubleQuote;
+            quoted = quoted(1:outputIndex);
+        end
+        function quoted = QuoteTargetPath(this, path)
+            path = char(path);
+            if (startsWith(path, '~/'))
+                quoted = ['~/' this.QuoteShellArgument(path(3:end))];
+            else
+                quoted = this.QuoteShellArgument(path);
+            end
+        end
+        function args = ParseApplicationArguments(~, value)
+            value = char(value);
+            args = cell(1, numel(value));
+            current = repmat(char(0), 1, numel(value));
+            argumentCount = 0;
+            characterCount = 0;
+            quote = char(0);
+            escaping = false;
+            tokenStarted = false;
+            for i = 1:numel(value)
+                character = value(i);
+                if (escaping)
+                    characterCount = characterCount + 1;
+                    current(characterCount) = character;
+                    tokenStarted = true;
+                    escaping = false;
+                elseif (character == char(92) && quote ~= char(39))
+                    escaping = true;
+                    tokenStarted = true;
+                elseif ((character == char(39) || character == '"') && (quote == char(0) || quote == character))
+                    if (quote == char(0))
+                        quote = character;
+                    else
+                        quote = char(0);
+                    end
+                    tokenStarted = true;
+                elseif (isspace(character) && quote == char(0))
+                    if (tokenStarted)
+                        argumentCount = argumentCount + 1;
+                        args{argumentCount} = current(1:characterCount);
+                        characterCount = 0;
+                        tokenStarted = false;
+                    end
+                else
+                    characterCount = characterCount + 1;
+                    current(characterCount) = character;
+                    tokenStarted = true;
+                end
+            end
+            if (escaping || quote ~= char(0))
+                error('GT:GenericTarget:InvalidApplicationArguments', 'Application arguments contain an unclosed quote or trailing escape character.');
+            end
+            if (tokenStarted)
+                argumentCount = argumentCount + 1;
+                args{argumentCount} = current(1:characterCount);
+            end
+            args = args(1:argumentCount);
+        end
+        function ValidateSCPDataDirectoryName(~, name)
+            if (isempty(regexp(name, '^[A-Za-z0-9_.+-]+$', 'once')))
+                error('GT:GenericTarget:InvalidSCPDataDirectoryName', 'Target data directory names used for SCP may contain only letters, numbers, underscore, dot, plus, and hyphen.');
+            end
         end
         function directory = GetCoreDirectory(~)
             directory = fullfile(extractBefore(mfilename('fullpath'), strlength(mfilename('fullpath')) - strlength(mfilename) + 1), '..', '..', 'core');

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GT.mustBeUnique &middot; Generic Target Documentation</title>
+<title>GT.mustBeValidCustomCode &middot; Generic Target Documentation</title>
 <link rel="icon" type="image/svg+xml" href="img/icon.svg">
 <link rel="stylesheet" href="assets/design.css">
 <script src="assets/theme.js"></script>
@@ -82,11 +82,16 @@
   <li><a class="nav-link" href="packages_gt_opendocumentation.html">GT.OpenDocumentation</a></li>
   <li><a class="nav-link" href="packages_gt_loaddatadirectory.html">GT.LoadDataDirectory</a></li>
   <li><a class="nav-link" href="packages_gt_loaddatafiles.html">GT.LoadDataFiles</a></li>
-  <li><a class="nav-link" href="packages_gt_mustbecellstr.html">GT.mustBeCellStr</a></li>
   <li><a class="nav-link" href="packages_gt_mustbechar.html">GT.mustBeChar</a></li>
-  <li><a class="nav-link" href="packages_gt_mustcontainnowhitespace.html">GT.mustContainNoWhitespace</a></li>
-  <li><a class="nav-link" href="packages_gt_mustbehexstring.html">GT.mustBeHexString</a></li>
-  <li><a class="nav-link active" href="packages_gt_mustbeunique.html" aria-current="page">GT.mustBeUnique</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbevalidaddress.html">GT.mustBeValidAddress</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbevalidapplicationarguments.html">GT.mustBeValidApplicationArguments</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbevalidcompilerflaglist.html">GT.mustBeValidCompilerFlagList</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbevalidcpupool.html">GT.mustBeValidCpuPool</a></li>
+  <li><a class="nav-link active" href="packages_gt_mustbevalidcustomcode.html" aria-current="page">GT.mustBeValidCustomCode</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbevalidproductname.html">GT.mustBeValidProductName</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbevalidsocketname.html">GT.mustBeValidSocketName</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbevalidtargetpath.html">GT.mustBeValidTargetPath</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbevalidusername.html">GT.mustBeValidUsername</a></li>
   <li><a class="nav-link" href="packages_gt_mustendwith.html">GT.mustEndWith</a></li>
 </ul>
 </nav>
@@ -118,18 +123,19 @@
     <main id="main-content">
       <article>
 <span class="api-badge">MATLAB function</span>
-<h1>GT.mustBeUnique</h1>
-<p>
-  Argument validation function to check whether the argument contains unique elements.
-</p>
+<h1>GT.mustBeValidCustomCode</h1>
+<p>Validates the list of custom source files and directories configured on <code>GT.GenericTarget</code>.</p>
 
 <h2>Syntax</h2>
-<p class="api-signature"><a href="packages_gt_mustbeunique.html"><code>GT.mustBeUnique(x)</code></a></p>
+<p class="api-signature"><a href="packages_gt_mustbevalidcustomcode.html"><code>GT.mustBeValidCustomCode(x)</code></a></p>
 
 <h2>Description</h2>
-<p><a href="packages_gt_mustbeunique.html"><code>GT.mustBeUnique(x)</code></a> reports an error if elements of <code>x</code> are not unique.</p>
+<p><code>GT.mustBeValidCustomCode(x)</code> reports a MATLAB validation error when the value does not meet the requirements below.</p>
+<p>The value must be a cell array, and each cell must contain a character vector. Empty cell arrays and empty character-vector entries are accepted. The validator rejects duplicate entries by comparing the list with MATLAB <code>unique</code>.</p><p>It does not check whether the named files or directories exist, whether they are source files, or whether the target compiler can compile them.</p>
 
-      </article>
+<h2>Examples</h2>
+<ul><li><code>{'src/filter.c', 'include/filter.h'}</code> is accepted.</li><li><code>{'src/filter.c', 'src/filter.c'}</code> is rejected as a duplicate.</li></ul>
+</article>
       <footer class="site-footer">
         <span>Generic Target Toolbox &mdash; offline documentation</span>
         <span>Version 2.2.0</span>

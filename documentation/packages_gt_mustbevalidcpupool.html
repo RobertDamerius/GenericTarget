@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GT.mustBeHexString &middot; Generic Target Documentation</title>
+<title>GT.mustBeValidCpuPool &middot; Generic Target Documentation</title>
 <link rel="icon" type="image/svg+xml" href="img/icon.svg">
 <link rel="stylesheet" href="assets/design.css">
 <script src="assets/theme.js"></script>
@@ -82,11 +82,16 @@
   <li><a class="nav-link" href="packages_gt_opendocumentation.html">GT.OpenDocumentation</a></li>
   <li><a class="nav-link" href="packages_gt_loaddatadirectory.html">GT.LoadDataDirectory</a></li>
   <li><a class="nav-link" href="packages_gt_loaddatafiles.html">GT.LoadDataFiles</a></li>
-  <li><a class="nav-link" href="packages_gt_mustbecellstr.html">GT.mustBeCellStr</a></li>
   <li><a class="nav-link" href="packages_gt_mustbechar.html">GT.mustBeChar</a></li>
-  <li><a class="nav-link" href="packages_gt_mustcontainnowhitespace.html">GT.mustContainNoWhitespace</a></li>
-  <li><a class="nav-link active" href="packages_gt_mustbehexstring.html" aria-current="page">GT.mustBeHexString</a></li>
-  <li><a class="nav-link" href="packages_gt_mustbeunique.html">GT.mustBeUnique</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbevalidaddress.html">GT.mustBeValidAddress</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbevalidapplicationarguments.html">GT.mustBeValidApplicationArguments</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbevalidcompilerflaglist.html">GT.mustBeValidCompilerFlagList</a></li>
+  <li><a class="nav-link active" href="packages_gt_mustbevalidcpupool.html" aria-current="page">GT.mustBeValidCpuPool</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbevalidcustomcode.html">GT.mustBeValidCustomCode</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbevalidproductname.html">GT.mustBeValidProductName</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbevalidsocketname.html">GT.mustBeValidSocketName</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbevalidtargetpath.html">GT.mustBeValidTargetPath</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbevalidusername.html">GT.mustBeValidUsername</a></li>
   <li><a class="nav-link" href="packages_gt_mustendwith.html">GT.mustEndWith</a></li>
 </ul>
 </nav>
@@ -118,18 +123,19 @@
     <main id="main-content">
       <article>
 <span class="api-badge">MATLAB function</span>
-<h1>GT.mustBeHexString</h1>
-<p>
-  Argument validation function to check whether the argument is an empty text or a valid hexadecimal string.
-</p>
+<h1>GT.mustBeValidCpuPool</h1>
+<p>Validates a CPU-index pool used by the <code>GT.ThreadAffinity</code> properties.</p>
 
 <h2>Syntax</h2>
-<p class="api-signature"><a href="packages_gt_mustbehexstring.html"><code>GT.mustBeHexString(x)</code></a></p>
+<p class="api-signature"><a href="packages_gt_mustbevalidcpupool.html"><code>GT.mustBeValidCpuPool(x)</code></a></p>
 
 <h2>Description</h2>
-<p><a href="packages_gt_mustbehexstring.html"><code>GT.mustBeHexString(x)</code></a> reports an error if <code>x</code> is not a hexadecimal or empty string. A hexadecimal string must begin with <code>0x</code>.</p>
+<p><code>GT.mustBeValidCpuPool(x)</code> reports a MATLAB validation error when the value does not meet the requirements below.</p>
+<p>The input must have MATLAB type <code>int32</code>. An empty <code>int32</code> array is allowed and disables thread-level pinning for that pool. A nonempty value must be a vector, and every index must be greater than or equal to zero.</p><p>The validator does not check whether an index corresponds to a CPU available on the target, nor does it require indices to be unique. Target CPU availability is checked when the application starts.</p>
 
-      </article>
+<h2>Examples</h2>
+<ul><li><code>int32([0 2])</code> and <code>int32.empty()</code> are accepted.</li><li><code>[0 2]</code> is rejected because it is <code>double</code>, <code>int32([-1 2])</code> is rejected because of the negative index, and a nonempty matrix is rejected because it is not a vector.</li></ul>
+</article>
       <footer class="site-footer">
         <span>Generic Target Toolbox &mdash; offline documentation</span>
         <span>Version 2.2.0</span>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GT.mustEndWith &middot; Generic Target Documentation</title>
+<title>GT.mustBeValidApplicationArguments &middot; Generic Target Documentation</title>
 <link rel="icon" type="image/svg+xml" href="img/icon.svg">
 <link rel="stylesheet" href="assets/design.css">
 <script src="assets/theme.js"></script>
@@ -82,11 +82,16 @@
   <li><a class="nav-link" href="packages_gt_opendocumentation.html">GT.OpenDocumentation</a></li>
   <li><a class="nav-link" href="packages_gt_loaddatadirectory.html">GT.LoadDataDirectory</a></li>
   <li><a class="nav-link" href="packages_gt_loaddatafiles.html">GT.LoadDataFiles</a></li>
-  <li><a class="nav-link" href="packages_gt_mustbecellstr.html">GT.mustBeCellStr</a></li>
   <li><a class="nav-link" href="packages_gt_mustbechar.html">GT.mustBeChar</a></li>
-  <li><a class="nav-link active" href="packages_gt_mustcontainnowhitespace.html" aria-current="page">GT.mustContainNoWhitespace</a></li>
-  <li><a class="nav-link" href="packages_gt_mustbehexstring.html">GT.mustBeHexString</a></li>
-  <li><a class="nav-link" href="packages_gt_mustbeunique.html">GT.mustBeUnique</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbevalidaddress.html">GT.mustBeValidAddress</a></li>
+  <li><a class="nav-link active" href="packages_gt_mustbevalidapplicationarguments.html" aria-current="page">GT.mustBeValidApplicationArguments</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbevalidcompilerflaglist.html">GT.mustBeValidCompilerFlagList</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbevalidcpupool.html">GT.mustBeValidCpuPool</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbevalidcustomcode.html">GT.mustBeValidCustomCode</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbevalidproductname.html">GT.mustBeValidProductName</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbevalidsocketname.html">GT.mustBeValidSocketName</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbevalidtargetpath.html">GT.mustBeValidTargetPath</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbevalidusername.html">GT.mustBeValidUsername</a></li>
   <li><a class="nav-link" href="packages_gt_mustendwith.html">GT.mustEndWith</a></li>
 </ul>
 </nav>
@@ -118,18 +123,19 @@
     <main id="main-content">
       <article>
 <span class="api-badge">MATLAB function</span>
-<h1>GT.mustContainNoWhitespace</h1>
-<p>
-  Argument validation function to check whether the argument contains no whitespace characters.
-</p>
+<h1>GT.mustBeValidApplicationArguments</h1>
+<p>Checks the character vector used to specify command-line arguments for the target application.</p>
 
 <h2>Syntax</h2>
-<p class="api-signature"><a href="packages_gt_mustcontainnowhitespace.html"><code>GT.mustContainNoWhitespace(x)</code></a></p>
+<p class="api-signature"><a href="packages_gt_mustbevalidapplicationarguments.html"><code>GT.mustBeValidApplicationArguments(x)</code></a></p>
 
 <h2>Description</h2>
-<p><a href="packages_gt_mustcontainnowhitespace.html"><code>GT.mustContainNoWhitespace(x)</code></a> reports an error if <code>x</code> contains whitespace characters.</p>
+<p><code>GT.mustBeValidApplicationArguments(x)</code> reports a MATLAB validation error when the value does not meet the requirements below.</p>
+<p>The input must be a character vector; an empty vector is allowed. The validator scans the vector for three prohibited characters and rejects it if it contains a percent sign (<code>%</code>), exclamation mark (<code>!</code>), or null character (<code>NUL</code>).</p><p>This validator does not tokenize the arguments or check quote pairing. Argument parsing happens separately when the application is started; unclosed quotes and a trailing escape character are rejected by that parser.</p>
 
-      </article>
+<h2>Examples</h2>
+<ul><li><code>--mode fast --label "test run"</code> is accepted by this validator.</li><li><code>--limit 50%</code> and <code>--mode !</code> are rejected.</li></ul>
+</article>
       <footer class="site-footer">
         <span>Generic Target Toolbox &mdash; offline documentation</span>
         <span>Version 2.2.0</span>

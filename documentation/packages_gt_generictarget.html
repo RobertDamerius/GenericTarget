@@ -82,11 +82,16 @@
   <li><a class="nav-link" href="packages_gt_opendocumentation.html">GT.OpenDocumentation</a></li>
   <li><a class="nav-link" href="packages_gt_loaddatadirectory.html">GT.LoadDataDirectory</a></li>
   <li><a class="nav-link" href="packages_gt_loaddatafiles.html">GT.LoadDataFiles</a></li>
-  <li><a class="nav-link" href="packages_gt_mustbecellstr.html">GT.mustBeCellStr</a></li>
   <li><a class="nav-link" href="packages_gt_mustbechar.html">GT.mustBeChar</a></li>
-  <li><a class="nav-link" href="packages_gt_mustcontainnowhitespace.html">GT.mustContainNoWhitespace</a></li>
-  <li><a class="nav-link" href="packages_gt_mustbehexstring.html">GT.mustBeHexString</a></li>
-  <li><a class="nav-link" href="packages_gt_mustbeunique.html">GT.mustBeUnique</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbevalidaddress.html">GT.mustBeValidAddress</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbevalidapplicationarguments.html">GT.mustBeValidApplicationArguments</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbevalidcompilerflaglist.html">GT.mustBeValidCompilerFlagList</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbevalidcpupool.html">GT.mustBeValidCpuPool</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbevalidcustomcode.html">GT.mustBeValidCustomCode</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbevalidproductname.html">GT.mustBeValidProductName</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbevalidsocketname.html">GT.mustBeValidSocketName</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbevalidtargetpath.html">GT.mustBeValidTargetPath</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbevalidusername.html">GT.mustBeValidUsername</a></li>
   <li><a class="nav-link" href="packages_gt_mustendwith.html">GT.mustEndWith</a></li>
 </ul>
 </nav>
@@ -145,14 +150,14 @@
     <tbody>
       <tr><td><a href="#portSSH"><code>portSSH</code></a></td><td><code>uint16</code></td><td><code>22</code></td><td>The TCP port used for the SSH and SCP connection.</td></tr>
       <tr><td><a href="#connectTimeout"><code>connectTimeout</code></a></td><td><code>uint32</code></td><td><code>3</code></td><td>Connection timeout in seconds for SSH and SCP.</td></tr>
-      <tr><td><a href="#targetAddress"><code>targetAddress</code></a></td><td><code>char array</code></td><td><code>''</code></td><td>IP address (or host name) of the target computer. Must not contain whitespaces.</td></tr>
-      <tr><td><a href="#targetUsername"><code>targetUsername</code></a></td><td><code>char array</code></td><td><code>''</code></td><td>User name of the target computer, used to log in via SSH/SCP. Must not contain whitespaces.</td></tr>
-      <tr><td><a href="#targetSoftwareDirectory"><code>targetSoftwareDirectory</code></a></td><td><code>char array</code></td><td><code>'~/GenericTarget/'</code></td><td>Directory for the software on the target. Must end with <code>'/'</code> and must not contain whitespaces.</td></tr>
+      <tr><td><a href="#targetAddress"><code>targetAddress</code></a></td><td><code>char array</code></td><td><code>''</code></td><td>IP address (or host name) of the target computer. May contain only letters, numbers, underscore, dot, colon, plus, and hyphen.</td></tr>
+      <tr><td><a href="#targetUsername"><code>targetUsername</code></a></td><td><code>char array</code></td><td><code>''</code></td><td>User name of the target computer, used to log in via SSH/SCP. May contain only letters, numbers, underscore, dot, plus, and hyphen.</td></tr>
+      <tr><td><a href="#targetSoftwareDirectory"><code>targetSoftwareDirectory</code></a></td><td><code>char array</code></td><td><code>'~/GenericTarget/'</code></td><td>Directory for the software on the target. Must end with <code>'/'</code>, must not contain whitespace, and may contain only letters, numbers, underscore, dot, slash, tilde, plus, and hyphen.</td></tr>
       <tr><td><a href="#targetProductName"><code>targetProductName</code></a></td><td><code>char array</code></td><td><code>'GenericTarget'</code></td><td>File name of the executable on the target.</td></tr>
-      <tr><td><a href="#targetSocketName"><code>targetSocketName</code></a></td><td><code>char array</code></td><td><code>'/run/generic-target/app.lock'</code></td><td>A system-wide unique socket name to be set for an abstract UNIX socket (without a leading null byte). Must not contain whitespaces.</td></tr>
-      <tr><td><a href="#applicationArguments"><code>applicationArguments</code></a></td><td><code>char array</code></td><td><code>''</code></td><td>A string representing additional arguments passed to the application during a Start call.</td></tr>
+      <tr><td><a href="#targetSocketName"><code>targetSocketName</code></a></td><td><code>char array</code></td><td><code>'/run/generic-target/app.lock'</code></td><td>A system-wide unique socket name to be set for an abstract UNIX socket (without a leading null byte). May contain only letters, numbers, underscore, dot, slash, colon, comma, plus, at, and hyphen.</td></tr>
+      <tr><td><a href="#applicationArguments"><code>applicationArguments</code></a></td><td><code>char array</code></td><td><code>''</code></td><td>A string representing additional arguments passed to the application during a Start call. Percent, exclamation, and null characters are not allowed.</td></tr>
       <tr><td><a href="packages_gt_threadaffinity.html"><code>threadAffinity</code></a></td><td><a href="packages_gt_threadaffinity.html"><code>GT.ThreadAffinity</code></a></td><td><a href="packages_gt_threadaffinity.html"><code>GT.ThreadAffinity()</code></a></td><td>CPU core affinity settings for the application's real-time and background threads.</td></tr>
-      <tr><td><a href="#customCode"><code>customCode</code></a></td><td><code>cell array</code></td><td><code>{}</code></td><td>Cell array of files or directories containing custom code to be uploaded along with the generated code.</td></tr>
+      <tr><td><a href="#customCode"><code>customCode</code></a></td><td><code>cell array of char vectors</code></td><td><code>{}</code></td><td>Unique list of files or directories containing custom code to be uploaded along with the generated code.</td></tr>
       <tr><td><a href="#additionalCompilerFlags"><code>additionalCompilerFlags</code></a></td><td><a href="packages_gt_compilerflags.html"><code>GT.CompilerFlags</code></a></td><td><a href="packages_gt_compilerflags.html"><code>GT.CompilerFlags()</code></a></td><td>An object of the <a href="packages_gt_compilerflags.html"><code>GT.CompilerFlags</code></a> class with additional compiler flags applied during Makefile generation.</td></tr>
     </tbody>
   </table>
@@ -175,26 +180,32 @@
 <h3 id="targetAddress">targetAddress</h3>
 <p>
   The address of the target computer, as an IP address string or host name. It is used to establish the
-  network connection for deployment and control.
+  network connection for deployment and control. It may contain only letters, numbers, underscore, dot, colon,
+  plus, and hyphen.
+  The value is validated by <a href="packages_gt_mustbevalidaddress.html"><code>GT.mustBeValidAddress</code></a>.
 </p>
 
 <h3 id="targetUsername">targetUsername</h3>
 <p>
   The user name of the target computer. It is used to establish the SSH/SCP connection for deployment and
-  control.
+  control. It may contain only letters, numbers, underscore, dot, plus, and hyphen.
+  The value is validated by <a href="packages_gt_mustbevalidusername.html"><code>GT.mustBeValidUsername</code></a>.
 </p>
 
 <h3 id="targetSoftwareDirectory">targetSoftwareDirectory</h3>
 <p>
-  The directory on the target computer into which the real-time application is deployed. The directory must be
-  located inside the home directory. If several target applications run simultaneously on the target, each must
-  be deployed into a separate directory.
+  The directory on the target computer into which the real-time application is deployed. The path must end in
+  <code>/</code> and may contain only letters, numbers, underscore, dot, slash, tilde, plus, and hyphen. A
+  leading <code>~/</code> is expanded to the target user's home directory. If several target applications run
+  simultaneously on the target, each must be deployed into a separate directory.
+  The value is validated by <a href="packages_gt_mustbevalidtargetpath.html"><code>GT.mustBeValidTargetPath</code></a>.
 </p>
 
 <h3 id="targetProductName">targetProductName</h3>
 <p>
   The name of the executable on the target. The name must be a valid MATLAB variable name (see
-  <code>isvarname</code>).
+  <code>isvarname</code>). The value is validated by
+  <a href="packages_gt_mustbevalidproductname.html"><code>GT.mustBeValidProductName</code></a>.
 </p>
 
 <h3 id="targetSocketName">targetSocketName</h3>
@@ -204,18 +215,25 @@
   terminates, the socket is released. If several target applications are to run simultaneously on the same
   computer, each application must use a distinct socket name. The maximum length of the socket name is usually
   <code>106</code> characters, but could also be less (see <a href="https://man7.org/linux/man-pages/man7/unix.7.html" target="_blank">unix(7)</a>).
+  The name may contain only letters, numbers, underscore, dot, slash, colon, comma, plus, at, and hyphen.
+  The value is validated by <a href="packages_gt_mustbevalidsocketname.html"><code>GT.mustBeValidSocketName</code></a>.
 </p>
 
 <h3 id="applicationArguments">applicationArguments</h3>
 <p>
   Additional command-line arguments that are appended to the start command during a <a href="#Start"><code>Start</code></a>
-  call.
+  call. Separate arguments with whitespace; use single or double quotes to include whitespace in an argument, and
+  backslash to escape the next character. Shell operators and variable expansion are not interpreted. Percent,
+  exclamation, and null characters are not allowed.
+  The value is checked by <a href="packages_gt_mustbevalidapplicationarguments.html"><code>GT.mustBeValidApplicationArguments</code></a>.
 </p>
 
 <h3 id="customCode">customCode</h3>
 <p>
   Additional source code to include in the target software. The given files and directories are uploaded along
-  with the generated code and compiled on the target together with the Generic Target Core.
+  with the generated code and compiled on the target together with the Generic Target Core. The value must be a
+  cell array of unique character vectors.
+  It is validated by <a href="packages_gt_mustbevalidcustomcode.html"><code>GT.mustBeValidCustomCode</code></a>.
 </p>
 
 <h3 id="additionalCompilerFlags">additionalCompilerFlags</h3>
@@ -388,7 +406,7 @@
 <h3>Input Arguments</h3>
 <ul>
   <li><strong>hostDirectory</strong> — The destination directory on the host where the downloaded data is written (an absolute path is recommended). If the directory does not exist, it is created. If this argument is omitted, the current working directory is used.</li>
-  <li><strong>targetDataDirectory</strong> — Optional name of the data directory on the target to be downloaded, e.g., <code>"20261109_123456789"</code>. If this argument is omitted, all data directories on the target are listed and the user selects one interactively.</li>
+  <li><strong>targetDataDirectory</strong> — Optional name of the data directory on the target to be downloaded, e.g., <code>"20261109_123456789"</code>. It may contain only letters, numbers, underscore, dot, plus, and hyphen. If this argument is omitted, all data directories on the target are listed and the user selects one interactively.</li>
 </ul>
 <h3>Output Arguments</h3>
 <ul>

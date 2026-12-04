@@ -82,11 +82,16 @@
   <li><a class="nav-link" href="packages_gt_opendocumentation.html">GT.OpenDocumentation</a></li>
   <li><a class="nav-link" href="packages_gt_loaddatadirectory.html">GT.LoadDataDirectory</a></li>
   <li><a class="nav-link" href="packages_gt_loaddatafiles.html">GT.LoadDataFiles</a></li>
-  <li><a class="nav-link" href="packages_gt_mustbecellstr.html">GT.mustBeCellStr</a></li>
   <li><a class="nav-link" href="packages_gt_mustbechar.html">GT.mustBeChar</a></li>
-  <li><a class="nav-link" href="packages_gt_mustcontainnowhitespace.html">GT.mustContainNoWhitespace</a></li>
-  <li><a class="nav-link" href="packages_gt_mustbehexstring.html">GT.mustBeHexString</a></li>
-  <li><a class="nav-link" href="packages_gt_mustbeunique.html">GT.mustBeUnique</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbevalidaddress.html">GT.mustBeValidAddress</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbevalidapplicationarguments.html">GT.mustBeValidApplicationArguments</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbevalidcompilerflaglist.html">GT.mustBeValidCompilerFlagList</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbevalidcpupool.html">GT.mustBeValidCpuPool</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbevalidcustomcode.html">GT.mustBeValidCustomCode</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbevalidproductname.html">GT.mustBeValidProductName</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbevalidsocketname.html">GT.mustBeValidSocketName</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbevalidtargetpath.html">GT.mustBeValidTargetPath</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbevalidusername.html">GT.mustBeValidUsername</a></li>
   <li><a class="nav-link" href="packages_gt_mustendwith.html">GT.mustEndWith</a></li>
 </ul>
 </nav>
@@ -231,24 +236,26 @@
 <p>The following description applies only to Linux host computers, since some commands are not available on Windows.</p>
 <p><strong>1. Generate the key.</strong></p>
 <p>
-  The command <code>ssh-keygen</code> generates an SSH key pair. You can specify the file under which the key is
+  The command
+  <pre>ssh-keygen -t ed25519</pre>
+  generates an SSH key pair. You can specify the file under which the key is
   stored; pressing <code>RETURN</code> accepts the default location. You are then asked for a passphrase that
   protects the private key; pressing <code>RETURN</code> uses an empty passphrase. The same key can be used for
   several target computers — when setting up additional targets, start with step 2.
 </p>
 <p><strong>2. Copy the public key to the target.</strong></p>
 <p>To copy the generated public key to a target computer, use the command:</p>
-<pre>ssh-copy-id -i ~/.ssh/id_ed25519.pub UserName@RemoteServer</pre>
+<pre>SSH_ASKPASS_REQUIRE=never ssh-copy-id -i ~/.ssh/id_ed25519.pub <span class="command-highlight-blue">UserName</span>@<span class="command-highlight-green">RemoteServer</span></pre>
 <p>
-  Replace <code>UserName</code> with the user name on the target and <code>RemoteServer</code> with its IP
-  address (or host name).
+  Replace <code><span class="command-highlight-blue">UserName</span></code> with the user name on the target and
+  <code><span class="command-highlight-green">RemoteServer</span></code> with its IP address (or host name).
 </p>
 <p><strong>3. Add the private key.</strong></p>
 <p>All that remains is to add the private key:</p>
 <pre>ssh-add</pre>
 <p>
   SSH connections should now be established without a password prompt. Verify this with
-  <code>ssh UserName@RemoteServer</code>.
+  <code>ssh <span class="command-highlight-blue">UserName</span>@<span class="command-highlight-green">RemoteServer</span></code>.
 </p>
 
 <h3>Windows host</h3>
@@ -261,7 +268,9 @@
 </p>
 <p><strong>2. Generate the key.</strong></p>
 <p>
-  The command <code>ssh-keygen</code> generates an SSH key pair. You can specify the file under which the key is
+  The command
+  <pre>ssh-keygen -t ed25519</pre>
+  generates an SSH key pair. You can specify the file under which the key is
   stored; pressing <code>RETURN</code> accepts the default location. You are then asked for a passphrase that
   protects the private key; pressing <code>RETURN</code> uses an empty passphrase. It is recommended to leave the
   passphrase empty, since a passphrase prompt would interrupt the automated deployment process. The same key can

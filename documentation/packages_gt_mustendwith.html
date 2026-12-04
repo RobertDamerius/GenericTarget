@@ -82,11 +82,16 @@
   <li><a class="nav-link" href="packages_gt_opendocumentation.html">GT.OpenDocumentation</a></li>
   <li><a class="nav-link" href="packages_gt_loaddatadirectory.html">GT.LoadDataDirectory</a></li>
   <li><a class="nav-link" href="packages_gt_loaddatafiles.html">GT.LoadDataFiles</a></li>
-  <li><a class="nav-link" href="packages_gt_mustbecellstr.html">GT.mustBeCellStr</a></li>
   <li><a class="nav-link" href="packages_gt_mustbechar.html">GT.mustBeChar</a></li>
-  <li><a class="nav-link" href="packages_gt_mustcontainnowhitespace.html">GT.mustContainNoWhitespace</a></li>
-  <li><a class="nav-link" href="packages_gt_mustbehexstring.html">GT.mustBeHexString</a></li>
-  <li><a class="nav-link" href="packages_gt_mustbeunique.html">GT.mustBeUnique</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbevalidaddress.html">GT.mustBeValidAddress</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbevalidapplicationarguments.html">GT.mustBeValidApplicationArguments</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbevalidcompilerflaglist.html">GT.mustBeValidCompilerFlagList</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbevalidcpupool.html">GT.mustBeValidCpuPool</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbevalidcustomcode.html">GT.mustBeValidCustomCode</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbevalidproductname.html">GT.mustBeValidProductName</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbevalidsocketname.html">GT.mustBeValidSocketName</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbevalidtargetpath.html">GT.mustBeValidTargetPath</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbevalidusername.html">GT.mustBeValidUsername</a></li>
   <li><a class="nav-link active" href="packages_gt_mustendwith.html" aria-current="page">GT.mustEndWith</a></li>
 </ul>
 </nav>
@@ -120,14 +125,36 @@
 <span class="api-badge">MATLAB function</span>
 <h1>GT.mustEndWith</h1>
 <p>
-  Argument validation function to check whether the argument ends with a specific pattern.
+        Checks that text ends with one or more specified suffix patterns.
 </p>
 
 <h2>Syntax</h2>
 <p class="api-signature"><a href="packages_gt_mustendwith.html"><code>GT.mustEndWith(x, s)</code></a></p>
 
 <h2>Description</h2>
-<p><a href="packages_gt_mustendwith.html"><code>GT.mustEndWith(x, s)</code></a> reports an error if the string <code>x</code> does not end with the suffix <code>s</code>.</p>
+      <p>
+        <code>GT.mustEndWith(x, s)</code> evaluates MATLAB <code>endsWith(x, s)</code>, then requires every element
+        of the resulting logical array to be true using <code>all(..., 'all')</code>. If any result is false, it throws
+        an error with identifier <code>TextValidator:mustEndWith</code> and a message that includes the pattern
+        <code>s</code>.
+      </p>
+
+      <h2>What it checks</h2>
+      <ul>
+        <li>It checks suffix matching using MATLAB <code>endsWith</code>; the suffix comparison is case-sensitive by default.</li>
+        <li>Matching is literal suffix matching, not regular-expression or shell-wildcard matching.</li>
+        <li>For array input, every element in the result of <code>endsWith</code> must match. If <code>s</code> contains multiple patterns, <code>endsWith</code> considers an element matched if it ends with any of those patterns.</li>
+        <li>The helper does not impose its own character-vector or scalar restriction. The input types and compatible dimensions must be supported by MATLAB <code>endsWith</code>.</li>
+        <li>If <code>endsWith</code> produces an empty logical array, MATLAB <code>all</code> treats that result as true.</li>
+      </ul>
+
+      <h2>Examples</h2>
+      <ul>
+        <li><code>GT.mustEndWith('model.zip', '.zip')</code> passes.</li>
+        <li><code>GT.mustEndWith(["first.zip", "second.zip"], ".zip")</code> passes because both elements have the suffix.</li>
+        <li><code>GT.mustEndWith(["first.zip", "notes.txt"], ".zip")</code> throws an error because not every element has the suffix.</li>
+        <li><code>GT.mustEndWith('model.ZIP', '.zip')</code> throws an error because matching is case-sensitive by default.</li>
+      </ul>
 
       </article>
       <footer class="site-footer">

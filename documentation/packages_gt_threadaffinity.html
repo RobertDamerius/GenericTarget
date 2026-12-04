@@ -82,11 +82,16 @@
   <li><a class="nav-link" href="packages_gt_opendocumentation.html">GT.OpenDocumentation</a></li>
   <li><a class="nav-link" href="packages_gt_loaddatadirectory.html">GT.LoadDataDirectory</a></li>
   <li><a class="nav-link" href="packages_gt_loaddatafiles.html">GT.LoadDataFiles</a></li>
-  <li><a class="nav-link" href="packages_gt_mustbecellstr.html">GT.mustBeCellStr</a></li>
   <li><a class="nav-link" href="packages_gt_mustbechar.html">GT.mustBeChar</a></li>
-  <li><a class="nav-link" href="packages_gt_mustcontainnowhitespace.html">GT.mustContainNoWhitespace</a></li>
-  <li><a class="nav-link" href="packages_gt_mustbehexstring.html">GT.mustBeHexString</a></li>
-  <li><a class="nav-link" href="packages_gt_mustbeunique.html">GT.mustBeUnique</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbevalidaddress.html">GT.mustBeValidAddress</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbevalidapplicationarguments.html">GT.mustBeValidApplicationArguments</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbevalidcompilerflaglist.html">GT.mustBeValidCompilerFlagList</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbevalidcpupool.html">GT.mustBeValidCpuPool</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbevalidcustomcode.html">GT.mustBeValidCustomCode</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbevalidproductname.html">GT.mustBeValidProductName</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbevalidsocketname.html">GT.mustBeValidSocketName</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbevalidtargetpath.html">GT.mustBeValidTargetPath</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbevalidusername.html">GT.mustBeValidUsername</a></li>
   <li><a class="nav-link" href="packages_gt_mustendwith.html">GT.mustEndWith</a></li>
 </ul>
 </nav>
@@ -147,11 +152,16 @@
       <tr><th>Property</th><th>Data Type</th><th>Default Value</th><th>Description</th></tr>
     </thead>
     <tbody>
-      <tr><td><a href="#realtimeCpuPool"><code>realtimeCpuPool</code></a></td><td><code>int32</code> vector</td><td><code>int32.empty()</code></td><td>CPU cores that the real-time threads of the application are pinned to. An empty vector disables thread-level pinning of the real-time threads.</td></tr>
-      <tr><td><a href="#backgroundCpuPool"><code>backgroundCpuPool</code></a></td><td><code>int32</code> vector</td><td><code>int32.empty()</code></td><td>CPU cores that the non-realtime background threads of the application are pinned to. An empty vector disables thread-level pinning of the background threads.</td></tr>
+      <tr><td><a href="#realtimeCpuPool"><code>realtimeCpuPool</code></a></td><td><code>non-negative int32</code> vector</td><td><code>int32.empty()</code></td><td>CPU cores that the real-time threads of the application are pinned to. An empty vector disables thread-level pinning of the real-time threads.</td></tr>
+      <tr><td><a href="#backgroundCpuPool"><code>backgroundCpuPool</code></a></td><td><code>non-negative int32</code> vector</td><td><code>int32.empty()</code></td><td>CPU cores that the non-realtime background threads of the application are pinned to. An empty vector disables thread-level pinning of the background threads.</td></tr>
     </tbody>
   </table>
 </div>
+<p>
+  Both CPU-pool properties use
+  <a href="packages_gt_mustbevalidcpupool.html"><code>GT.mustBeValidCpuPool</code></a> for assignment-time
+  validation.
+</p>
 
 <aside class="callout callout-note">
   <p class="callout-title"><img class="callout-icon callout-icon-light" src="assets/icons/note-light.svg" alt="" width="18" height="18">
@@ -223,9 +233,10 @@
   <p class="callout-title"><img class="callout-icon callout-icon-light" src="assets/icons/caution-light.svg" alt="" width="18" height="18">
       <img class="callout-icon callout-icon-dark" src="assets/icons/caution-dark.svg" alt="" width="18" height="18">Caution — Invalid cores prevent the application from starting</p>
   <p>
-    Every value in a non-empty pool is validated at start-up: it must be a non-negative CPU index that actually
-    exists on the target and is available to the process. If a core is out of range, or a thread's CPU affinity
-    cannot be set, the application prints an error and <strong>fails to start</strong>.
+    Pool assignments must be empty or a vector of non-negative <code>int32</code> indices; this is checked when
+    the property is assigned in MATLAB. At start-up, each index is also checked against the CPUs that exist on the
+    target and are available to the process. If a core is out of range, or a thread's CPU affinity cannot be set,
+    the application prints an error and <strong>fails to start</strong>.
   </p>
 </aside>
 

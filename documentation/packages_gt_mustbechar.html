@@ -82,11 +82,16 @@
   <li><a class="nav-link" href="packages_gt_opendocumentation.html">GT.OpenDocumentation</a></li>
   <li><a class="nav-link" href="packages_gt_loaddatadirectory.html">GT.LoadDataDirectory</a></li>
   <li><a class="nav-link" href="packages_gt_loaddatafiles.html">GT.LoadDataFiles</a></li>
-  <li><a class="nav-link" href="packages_gt_mustbecellstr.html">GT.mustBeCellStr</a></li>
   <li><a class="nav-link active" href="packages_gt_mustbechar.html" aria-current="page">GT.mustBeChar</a></li>
-  <li><a class="nav-link" href="packages_gt_mustcontainnowhitespace.html">GT.mustContainNoWhitespace</a></li>
-  <li><a class="nav-link" href="packages_gt_mustbehexstring.html">GT.mustBeHexString</a></li>
-  <li><a class="nav-link" href="packages_gt_mustbeunique.html">GT.mustBeUnique</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbevalidaddress.html">GT.mustBeValidAddress</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbevalidapplicationarguments.html">GT.mustBeValidApplicationArguments</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbevalidcompilerflaglist.html">GT.mustBeValidCompilerFlagList</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbevalidcpupool.html">GT.mustBeValidCpuPool</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbevalidcustomcode.html">GT.mustBeValidCustomCode</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbevalidproductname.html">GT.mustBeValidProductName</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbevalidsocketname.html">GT.mustBeValidSocketName</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbevalidtargetpath.html">GT.mustBeValidTargetPath</a></li>
+  <li><a class="nav-link" href="packages_gt_mustbevalidusername.html">GT.mustBeValidUsername</a></li>
   <li><a class="nav-link" href="packages_gt_mustendwith.html">GT.mustEndWith</a></li>
 </ul>
 </nav>
@@ -120,14 +125,34 @@
 <span class="api-badge">MATLAB function</span>
 <h1>GT.mustBeChar</h1>
 <p>
-  Argument validation function to check whether the argument is a character array.
+        Checks that a value has MATLAB data type <code>char</code>.
 </p>
 
 <h2>Syntax</h2>
 <p class="api-signature"><a href="packages_gt_mustbechar.html"><code>GT.mustBeChar(x)</code></a></p>
 
 <h2>Description</h2>
-<p><a href="packages_gt_mustbechar.html"><code>GT.mustBeChar(x)</code></a> reports an error if <code>x</code> is not a character array.</p>
+      <p>
+        <code>GT.mustBeChar(x)</code> calls MATLAB <code>ischar</code> on <code>x</code>. If the result is false, it throws
+        an error with identifier <code>TypeValidator:mustBeChar</code> and message <code>Value must be of type char.</code>.
+        If <code>x</code> is any character array, the function returns without error.
+      </p>
+
+      <h2>What it checks</h2>
+      <ul>
+        <li>It checks only the data type: <code>x</code> must be a MATLAB character array.</li>
+        <li>It does not require <code>x</code> to be scalar, a row vector, or a column vector. Character matrices are accepted.</li>
+        <li>It does not check whether the array is empty, contains whitespace, or matches any particular format.</li>
+        <li>MATLAB string scalars and string arrays are not <code>char</code> arrays and are rejected.</li>
+      </ul>
+
+      <h2>Examples</h2>
+      <ul>
+        <li><code>GT.mustBeChar('target')</code> passes because the input is a character vector.</li>
+        <li><code>GT.mustBeChar(['ab'; 'cd'])</code> passes because a character matrix is still a <code>char</code> array.</li>
+        <li><code>GT.mustBeChar('')</code> passes because an empty character vector has type <code>char</code>.</li>
+        <li><code>GT.mustBeChar("target")</code> throws an error because double-quoted text is a MATLAB string, not a character array.</li>
+      </ul>
 
       </article>
       <footer class="site-footer">
