@@ -37,25 +37,29 @@ RealTimeScheduler::RealTimeScheduler() {
     // start master thread
     m_masterThread = std::thread(&RealTimeScheduler::MasterThread, this);
 
-    // set thread affinity
-    gt::RuntimeEnvironment::PinToRealtimePool(m_masterThread.native_handle());
+    try {
+        // set thread affinity
+        gt::RuntimeEnvironment::PinToRealtimePool(m_masterThread.native_handle());
 
-    // set master thread priority
-    ::sched_param param;
-    param.sched_priority = gt::basePriority;
-    const int errorCode = ::pthread_setschedparam(m_masterThread.native_handle(), SCHED_FIFO, &param);
-    if (errorCode != 0) {
-        std::string msg = std::format(
-            "Failed to set thread priority {} of real-time scheduler with error code {}",
-            gt::basePriority,
-            errorCode
-        );
-        #if defined(DEBUG)
-        GENERIC_TARGET_PRINT_ERROR("{}\n", msg);
-        #else
+        // set master thread priority
+        ::sched_param param;
+        param.sched_priority = gt::basePriority;
+        const int errorCode = ::pthread_setschedparam(m_masterThread.native_handle(), SCHED_FIFO, &param);
+        if (errorCode != 0) {
+            std::string msg = std::format(
+                "Failed to set thread priority {} of real-time scheduler with error code {}",
+                gt::basePriority,
+                errorCode
+            );
+            #if defined(DEBUG)
+            GENERIC_TARGET_PRINT_ERROR("{}\n", msg);
+            #else
+            throw std::runtime_error(msg);
+            #endif
+        }
+    } catch (...) {
         Shutdown();
-        throw std::runtime_error(msg);
-        #endif
+        throw;
     }
 }
 

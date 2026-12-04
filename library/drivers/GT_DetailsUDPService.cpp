@@ -188,19 +188,27 @@ UDPService::UDPService(const UDPServiceConfig& config) : config(config) {
 
     // set worker thread priority
     #if defined(GENERIC_TARGET_IMPLEMENTATION)
-    gt::RuntimeEnvironment::PinToBackgroundPool(m_worker.native_handle());
-    const sched_param param{};
-    const int errorCode = ::pthread_setschedparam(m_worker.native_handle(), SCHED_OTHER, &param);
-    if (errorCode != 0) {
-        std::string msg = std::format(
-            "Failed to set scheduling policy SCHED_OTHER for background thread of UDPService with error code {}",
-            errorCode
-        );
-        #if defined(DEBUG)
-        GENERIC_TARGET_PRINT_ERROR("{}\n", msg);
-        #else
-        throw std::runtime_error(msg);
-        #endif
+    try {
+        gt::RuntimeEnvironment::PinToBackgroundPool(m_worker.native_handle());
+        const sched_param param{};
+        const int errorCode = ::pthread_setschedparam(m_worker.native_handle(), SCHED_OTHER, &param);
+        if (errorCode != 0) {
+            std::string msg = std::format(
+                "Failed to set scheduling policy SCHED_OTHER for background thread of UDPService with error code {}",
+                errorCode
+            );
+            #if defined(DEBUG)
+            GENERIC_TARGET_PRINT_ERROR("{}\n", msg);
+            #else
+            throw std::runtime_error(msg);
+            #endif
+        }
+    } catch (...) {
+        m_worker.request_stop();
+        if (m_worker.joinable()) {
+            m_worker.join();
+        }
+        throw;
     }
     #endif
 }

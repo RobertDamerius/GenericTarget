@@ -62,19 +62,27 @@ class AsyncThermalZoneReader final {
             m_readThread = std::jthread{[this, interval](const std::stop_token stopToken) { ReadThread(stopToken, interval); }};
 
             #if defined(GENERIC_TARGET_IMPLEMENTATION)
-            gt::RuntimeEnvironment::PinToBackgroundPool(m_readThread.native_handle());
-            const sched_param param{};
-            const int errorCode = ::pthread_setschedparam(m_readThread.native_handle(), SCHED_OTHER, &param);
-            if (errorCode != 0) {
-                std::string msg = std::format(
-                    "Failed to set scheduling policy SCHED_OTHER for background thread of AsyncThermalZoneReader with error code {}",
-                    errorCode
-                );
-                #if defined(DEBUG)
-                GENERIC_TARGET_PRINT_ERROR("{}\n", msg);
-                #else
-                throw std::runtime_error(msg);   // safe: m_readThread is stopped and joined while the exception unwinds the constructor
-                #endif
+            try {
+                gt::RuntimeEnvironment::PinToBackgroundPool(m_readThread.native_handle());
+                const sched_param param{};
+                const int errorCode = ::pthread_setschedparam(m_readThread.native_handle(), SCHED_OTHER, &param);
+                if (errorCode != 0) {
+                    std::string msg = std::format(
+                        "Failed to set scheduling policy SCHED_OTHER for background thread of AsyncThermalZoneReader with error code {}",
+                        errorCode
+                    );
+                    #if defined(DEBUG)
+                    GENERIC_TARGET_PRINT_ERROR("{}\n", msg);
+                    #else
+                    throw std::runtime_error(msg);
+                    #endif
+                }
+            } catch (...) {
+                m_readThread.request_stop();
+                if (m_readThread.joinable()) {
+                    m_readThread.join();
+                }
+                throw;
             }
             #endif
         }

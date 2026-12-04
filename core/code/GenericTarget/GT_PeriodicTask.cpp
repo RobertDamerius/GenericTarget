@@ -42,27 +42,31 @@ PeriodicTask::PeriodicTask(const std::int32_t taskID) : taskID(taskID) {
     m_terminate.store(false, std::memory_order_relaxed);
     m_workerThread = std::thread(&PeriodicTask::WorkerThread, this);
 
-    // set thread affinity
-    gt::RuntimeEnvironment::PinToRealtimePool(m_workerThread.native_handle());
+    try {
+        // set thread affinity
+        gt::RuntimeEnvironment::PinToRealtimePool(m_workerThread.native_handle());
 
-    // set worker thread priority
-    ::sched_param param;
-    param.sched_priority = requestedPriority;
-    const int errorCode = ::pthread_setschedparam(m_workerThread.native_handle(), SCHED_FIFO, &param);
-    if (errorCode != 0) {
-        std::string msg = std::format(
-            "Failed to set thread priority {} of task \"{}\" with error code {} (sampletime={})",
-            requestedPriority,
-            SimulinkInterface::taskNames[taskID],
-            errorCode,
-            SimulinkInterface::baseSampleTime * static_cast<double>(SimulinkInterface::sampleTicks[taskID])
-        );
-        #if defined(DEBUG)
-        GENERIC_TARGET_PRINT_ERROR("{}\n", msg);
-        #else
+        // set worker thread priority
+        ::sched_param param;
+        param.sched_priority = requestedPriority;
+        const int errorCode = ::pthread_setschedparam(m_workerThread.native_handle(), SCHED_FIFO, &param);
+        if (errorCode != 0) {
+            std::string msg = std::format(
+                "Failed to set thread priority {} of task \"{}\" with error code {} (sampletime={})",
+                requestedPriority,
+                SimulinkInterface::taskNames[taskID],
+                errorCode,
+                SimulinkInterface::baseSampleTime * static_cast<double>(SimulinkInterface::sampleTicks[taskID])
+            );
+            #if defined(DEBUG)
+            GENERIC_TARGET_PRINT_ERROR("{}\n", msg);
+            #else
+            throw std::runtime_error(msg);
+            #endif
+        }
+    } catch (...) {
         Shutdown();
-        throw std::runtime_error(msg);
-        #endif
+        throw;
     }
 }
 
