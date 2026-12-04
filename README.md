@@ -33,10 +33,10 @@ external devices over network interfaces, with support for UDP and TCP.
 ## ✨ Features
 
 - **Hardware agnostic**: runs in Linux userspace and supports any Linux-compatible, 64-bit hardware.
-- **Multi-rate scheduling**: executes tasks with multiple sample rates in parallel real-time threads, prioritized by sample rate with `SCHED_FIFO`.
+- **Multi-rate scheduling**: executes tasks with multiple sample rates in prioritized parallel real-time threads with `SCHED_FIFO` policy.
 - **UDP communication**: direct socket access, sender addresses, dynamic multicast joining, and socket error handling.
 - **TCP communication**: connection lifecycle management, disconnection handling, and automatic reconnection.
-- **Timing**: system time in local, UTC, and UNIX timestamp formats, model execution time, and nanosecond-accurate UTC timestamps.
+- **Timing**: system time in local, UTC, and UNIX timestamp formats, model execution time, and high-precision UTC timestamps.
 - **Data recording**: continuously writes and syncs samples to storage on a background thread, so completed records survive an abrupt failure without waiting for normal shutdown.
 - **System monitoring**: exposes thermal zones, application arguments, CPU and task overloads, and task execution time.
 

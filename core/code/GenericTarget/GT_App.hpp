@@ -41,7 +41,7 @@ class App final {
         void Shutdown();
 
         /**
-         * @brief Get the model execution time (steady clock), that is, the elapsed time to the start of the real-time scheduler thread.
+         * @brief Get the model execution time (steady clock), that is, elapsed time since the scheduler started.
          * @return Model execution time in seconds. If the scheduler is not initialized, 0.0 is returned.
          */
         [[nodiscard]] double GetModelExecutionTime() const noexcept;

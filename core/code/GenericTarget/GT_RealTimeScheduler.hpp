@@ -48,7 +48,7 @@ class RealTimeScheduler final {
         void Shutdown();
 
         /**
-         * @brief Get the model execution time (steady clock), that is, the elapsed time to the start of the master clock.
+         * @brief Get the model execution time (steady clock), that is, the elapsed time since the scheduler started.
          * @return Model execution time in seconds.
          */
         double GetModelExecutionTime() const noexcept;

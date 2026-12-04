@@ -23,7 +23,7 @@ namespace gt {
 class RuntimeEnvironment final {
     public:
         /**
-         * @brief Get the model execution time (steady clock), that is, the elapsed time to the start of the real-time scheduler thread.
+         * @brief Get the model execution time (steady clock), that is, the elapsed time since the scheduler started.
          * @return Model execution time in seconds. If the application is not initialized, 0.0 is returned.
          */
         [[nodiscard]] static double GetModelExecutionTime() noexcept;
