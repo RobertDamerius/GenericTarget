@@ -367,7 +367,7 @@ function BuildDrivers()
     fprintf('\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n');
     fprintf(' GENERIC TARGET DRIVER BUILD COMPLETED\n');
     fprintf('~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n');
-    fprintf('        BLOCK                                    SIMULINK SUPPORT\n');
+    fprintf('        BLOCK                                    SIMULINK SIMULATION SUPPORT\n');
     fprintf('        --------------------------------------------------------------------------\n');
     fprintf('        Interface/UDP Send                       yes(*)\n');
     fprintf('        Interface/UDP Receive                    yes(*)\n');
