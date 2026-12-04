@@ -267,6 +267,15 @@
   priorities, not by sample rate.
 </p>
 
+<h3 id="sample-offsets">Sample Offsets</h3>
+<p>
+  A task's <code>Timing.SampleOffset</code> determines when it is first triggered relative to scheduler start.
+  The offset is represented as a number of base-sample-time ticks: for example, an offset of two ticks delays
+  the first trigger by two base sample times. A zero offset triggers the task on the scheduler's initial timer
+  event. After this initial offset, the task runs at its regular sample period; the offset does not add a delay
+  to every execution.
+</p>
+
 <h3>UDP Service Worker Threads</h3>
 <p>
   Each UDP socket has a dedicated non-realtime <strong>UDP service worker thread</strong>. This thread creates

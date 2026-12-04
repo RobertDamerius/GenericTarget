@@ -212,7 +212,9 @@
   multiple <code>step()</code> methods are generated (for example, <code>step0()</code>, <code>step1()</code>,
   <code>step2()</code>). These run concurrently in separate threads, ordered by the generated
   MATLAB/Simulink <code>Timing.Priority</code> values: a lower value gives a task a higher thread priority,
-  regardless of sample rate.
+  regardless of sample rate. The generated <code>Timing.SampleOffset</code> also controls each task's first
+  trigger relative to scheduler start; after that initial offset, the task runs at its regular sample period.
+  See <a href="timingscheduling.html#sample-offsets">Sample Offsets</a> for details.
 </p>
 <p>
   The <a href="application.html">Application Overview</a> page describes the application lifecycle
