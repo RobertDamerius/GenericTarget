@@ -9,6 +9,7 @@
 #include <limits>
 #include <filesystem>
 #include <span>
+#include <algorithm>
 #include <unistd.h>
 #include <sys/socket.h>
 #include <sys/utsname.h>
