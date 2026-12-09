@@ -192,9 +192,9 @@ void App::PrintInfo() {
     struct ::if_nameindex *if_ni, *i;
     if_ni = ::if_nameindex();
     if (if_ni) {
-        GENERIC_TARGET_PRINT_RAW("network interfaces:       ");
+        GENERIC_TARGET_PRINT_RAW("network interfaces:      ");
         for (i = if_ni; !((i->if_index == 0U) && (i->if_name == nullptr)); i++) {
-            GENERIC_TARGET_PRINT_RAW("[{}]", i->if_name);
+            GENERIC_TARGET_PRINT_RAW(" [{}]", i->if_name);
         }
         GENERIC_TARGET_PRINT_RAW("\n");
         ::if_freenameindex(if_ni);
