@@ -138,33 +138,47 @@
   Each model is deployed with its own deployment script.
 </p>
 
+<aside class="callout callout-warning">
+  <p class="callout-title"><img class="callout-icon callout-icon-light" src="assets/icons/warning-light.svg" alt="" width="18" height="18">
+      <img class="callout-icon callout-icon-dark" src="assets/icons/warning-dark.svg" alt="" width="18" height="18">Warning — Reusing a target variable</p>
+  <p>
+    Do not reuse the same MATLAB variable (for example, <code>target</code>) for multiple applications in the
+    same workspace. <a href="packages_gt_generictarget.html"><code>GT.GenericTarget</code></a> is a handle class;
+    assigning a new target to that variable is not a deep reset of its handle-valued
+    <a href="packages_gt_generictarget.html#additionalCompilerFlags"><code>additionalCompilerFlags</code></a> and
+    <a href="packages_gt_threadaffinity.html"><code>threadAffinity</code></a> settings. Settings from an earlier
+    application may carry over and cause unexpected results. Use a separate target variable for each application,
+    as in the scripts below, or run each deployment in a fresh MATLAB workspace.
+  </p>
+</aside>
+
 <h2>Script 1: Deployment of Model1</h2>
 <pre>% Create a target object
 username = 'user';
 address  = '192.168.0.100';
-target   = GT.GenericTarget(username, address);
+target1  = GT.GenericTarget(username, address);
 
 % Update properties
-target.targetSocketName        = '/run/generic-target/application1.lock';
-target.targetSoftwareDirectory = '~/Software1/';
-target.targetProductName       = 'Application1';
+target1.targetSocketName        = '/run/generic-target/application1.lock';
+target1.targetSoftwareDirectory = '~/Software1/';
+target1.targetProductName       = 'Application1';
 
 % Deploy the model
-target.Deploy('Model1');</pre>
+target1.Deploy('Model1');</pre>
 
 <h2>Script 2: Deployment of Model2</h2>
 <pre>% Create a target object
 username = 'user';
 address  = '192.168.0.100';
-target   = GT.GenericTarget(username, address);
+target2  = GT.GenericTarget(username, address);
 
 % Update properties
-target.targetSocketName        = '/run/generic-target/application2.lock';
-target.targetSoftwareDirectory = '~/Software2/';
-target.targetProductName       = 'Application2';
+target2.targetSocketName        = '/run/generic-target/application2.lock';
+target2.targetSoftwareDirectory = '~/Software2/';
+target2.targetProductName       = 'Application2';
 
 % Deploy the model
-target.Deploy('Model2');</pre>
+target2.Deploy('Model2');</pre>
 
 <aside class="callout callout-warning">
   <p class="callout-title"><img class="callout-icon callout-icon-light" src="assets/icons/warning-light.svg" alt="" width="18" height="18">

@@ -129,6 +129,22 @@
   Several <a href="#properties">properties</a> can be modified to adjust the behavior of the application and the
   deployment process. The public <a href="#objectfunctions">object functions</a> are listed below.
 </p>
+<aside class="callout callout-warning">
+  <p class="callout-title"><img class="callout-icon callout-icon-light" src="assets/icons/warning-light.svg" alt="" width="18" height="18">
+      <img class="callout-icon callout-icon-dark" src="assets/icons/warning-dark.svg" alt="" width="18" height="18">Handle-valued properties</p>
+  <p>
+    <a href="packages_gt_generictarget.html"><code>GT.GenericTarget</code></a>,
+    <a href="packages_gt_compilerflags.html"><code>GT.CompilerFlags</code></a>, and
+    <a href="packages_gt_threadaffinity.html"><code>GT.ThreadAffinity</code></a> are handle classes. Assigning one
+    of these objects to another variable creates an alias, not an independent copy. In addition,
+    <a href="#additionalCompilerFlags"><code>additionalCompilerFlags</code></a> and
+    <a href="packages_gt_threadaffinity.html"><code>threadAffinity</code></a> have handle-object defaults, which MATLAB
+    shares across instances of the containing class. Do not assume that constructing a new
+    <a href="packages_gt_generictarget.html"><code>GT.GenericTarget</code></a> resets these nested settings.
+    This is especially important when deploying multiple models; see
+    <a href="example_deploymultiplemodels.html">Deploy Multiple Models</a>.
+  </p>
+</aside>
 
 <h2 id="construction">Construction</h2>
 <p>

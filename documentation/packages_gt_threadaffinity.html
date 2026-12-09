@@ -127,11 +127,14 @@
 <p>
   This class controls the CPU core affinity of the threads of the Generic Target application on the target
   computer. It is a property of the
-  <a href="packages_gt_generictarget.html"><code>GT.GenericTarget</code></a> class (<code>threadAffinity</code>). The
+  <a href="packages_gt_generictarget.html"><code>GT.GenericTarget</code></a> class
+  (<a href="packages_gt_generictarget.html#properties"><code>threadAffinity</code></a>). The
   <a href="#properties">properties</a> below select the CPU cores that the real-time threads and the background
   threads of the application are pinned to. The values are applied when the Simulink interface is generated during
   <a href="packages_gt_generictarget.html#Deploy">deployment</a>; the generated code then pins the corresponding
-  threads to the listed cores at application start-up.
+  threads to the listed cores at application start-up. This is a handle class, so assigning a
+  <a href="packages_gt_threadaffinity.html"><code>GT.ThreadAffinity</code></a> object to another variable aliases
+  the same mutable object rather than creating a copy.
 </p>
 <p>
   For a worked example with a two-rate model, see
