@@ -210,7 +210,7 @@
       <tr><td><code>manageConnection</code></td><td>&mdash;</td><td>Enables connection management for this block. When disabled, the <code>serverAddress</code> and <code>serverPort</code> inputs are ignored.</td></tr>
       <tr><td><code>localPort</code></td><td>&mdash;</td><td>Local port the socket is bound to (Socket tab). Values less than or equal to <code>0</code> request a dynamic port assigned by the operating system. The local port identifies the shared background socket, so all blocks that share it must have identical settings.</td></tr>
       <tr><td><code>deviceName</code></td><td><a href="https://man7.org/linux/man-pages/man7/socket.7.html" target="_blank" rel="noopener">SO_BINDTODEVICE</a>, Linux only</td><td>Network device the socket is bound to (Socket tab). An empty string uses the system default device. On Linux, the name must not be longer than 15 characters.</td></tr>
-      <tr><td><code>socketPriority</code></td><td><a href="https://man7.org/linux/man-pages/man7/socket.7.html" target="_blank" rel="noopener">SO_PRIORITY</a>, Linux only</td><td>Socket priority in the range <strong>0 (lowest)</strong> to <strong>6 (highest)</strong> (Advanced tab). Values above 6 require the <code>CAP_NET_ADMIN</code> or <code>CAP_NET_RAW</code> capability.</td></tr>
+      <tr><td><code>socketPriority</code></td><td><a href="https://man7.org/linux/man-pages/man7/socket.7.html" target="_blank" rel="noopener">SO_PRIORITY</a>, Linux only</td><td>Socket priority (Advanced tab). Negative values are rejected with an error at setup time; values above 6 pass validation but fail when the socket is set up if the process lacks the <code>CAP_NET_ADMIN</code> or <code>CAP_NET_RAW</code> capability. Values in the range 0–6 need no special privileges.</td></tr>
       <tr><td><code>typeOfService</code></td><td><a href="https://man7.org/linux/man-pages/man7/ip.7.html" target="_blank" rel="noopener">IP_TOS</a>, Linux only</td><td>Type-of-service (DSCP) byte of the outgoing packets (Advanced tab), e.g. <code>0xB8</code> for DSCP 46 (expedited forwarding). <code>0</code> keeps the system default.</td></tr>
       <tr><td><code>kernelSendBufferSize</code></td><td><a href="https://man7.org/linux/man-pages/man7/socket.7.html" target="_blank" rel="noopener">SO_SNDBUF</a></td><td>Kernel send buffer size in bytes (Advanced tab). The kernel doubles the requested value. <code>0</code> keeps the system default (auto-tuned).</td></tr>
       <tr><td><code>kernelReceiveBufferSize</code></td><td><a href="https://man7.org/linux/man-pages/man7/socket.7.html" target="_blank" rel="noopener">SO_RCVBUF</a></td><td>Kernel receive buffer size in bytes (Advanced tab). The kernel doubles the requested value. <code>0</code> keeps the system default (auto-tuned).</td></tr>
@@ -265,9 +265,10 @@
   <li>
     <strong><code>socketPriority</code> &mdash; <a href="https://man7.org/linux/man-pages/man7/socket.7.html" target="_blank" rel="noopener">SO_PRIORITY</a></strong>
     (Linux only). Sets the socket priority used by the network queue management of the kernel, so that
-    higher-priority traffic is scheduled first according to the active queuing discipline. The value must be
-    between <strong>0 and 6</strong>; values above 6 require the <code>CAP_NET_ADMIN</code> or
-    <code>CAP_NET_RAW</code> capability.
+    higher-priority traffic is scheduled first according to the active queuing discipline. Negative values are
+    rejected with an error at setup time; values above 6 pass validation but fail when the socket is set up if the
+    process lacks the <code>CAP_NET_ADMIN</code> or <code>CAP_NET_RAW</code> capability (values in the range 0–6 need no
+    special privileges).
   </li>
   <li>
     <strong><code>typeOfService</code> &mdash; <a href="https://man7.org/linux/man-pages/man7/ip.7.html" target="_blank" rel="noopener">IP_TOS</a></strong>

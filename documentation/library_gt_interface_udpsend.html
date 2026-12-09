@@ -199,7 +199,7 @@
       <tr><td><code>multicastInterfaceAddress</code></td><td>IP address of the interface to be used for multicast traffic (Multicast tab).</td></tr>
       <tr><td><code>multicastAll</code></td><td>Enables the <code>IP_MULTICAST_ALL</code> socket option (Multicast tab).</td></tr>
       <tr><td><code>multicastLoop</code></td><td>Enables the <code>IP_MULTICAST_LOOP</code> socket option (Multicast tab).</td></tr>
-      <tr><td><code>socketPriority</code></td><td>Socket priority (Advanced tab).</td></tr>
+      <tr><td><code>socketPriority</code></td><td>Socket priority (Advanced tab). Negative values are rejected with an error at setup time; values above 6 pass validation but fail when the socket is set up if the process lacks the <code>CAP_NET_ADMIN</code> or <code>CAP_NET_RAW</code> capability. Values in the range 0–6 need no special privileges.</td></tr>
       <tr><td><code>allowBroadcast</code></td><td>Allows broadcast transmission (Advanced tab).</td></tr>
       <tr><td><code>allowZeroLengthMessage</code></td><td>Allows sending zero-length messages (Advanced tab).</td></tr>
       <tr><td><code>SampleTime</code></td><td>Sample time of the block.</td></tr>
@@ -235,7 +235,7 @@
 
 <h3>Socket Priority</h3>
 <p>
-  This value must be between <strong>0 and 6</strong>. It sets the socket priority (<code>SO_PRIORITY</code>)
+  Negative values are rejected with an error at setup time; values above 6 pass validation but fail when the socket is set up if the process lacks the <code>CAP_NET_ADMIN</code> or <code>CAP_NET_RAW</code> capability (values in the range 0–6 need no special privileges). It sets the socket priority (<code>SO_PRIORITY</code>)
   of the socket, which is applied on Linux. There, the network queue management uses this value, so that
   higher-priority traffic is scheduled first according to the active queuing discipline.
 </p>

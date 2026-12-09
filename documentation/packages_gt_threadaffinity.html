@@ -183,8 +183,9 @@
   </p>
   <p>
     Background threads are less timing-critical. Their <code>backgroundCpuPool</code> can contain fewer cores
-    than there are background threads; threads reuse those cores in round-robin order. In the current
-    implementation, the background pool is assigned to the main thread. See the
+    than there are background threads; threads reuse those cores in round-robin order. The background pool is
+    assigned to the main thread and to all non-realtime service and recorder threads (UDP service, TCP client
+    service, data recorder, thermal zone reader). See the
     <a href="example_threadaffinity.html">Thread Affinity example</a> for a two-rate model.
   </p>
 </aside>
@@ -204,8 +205,10 @@
 <h3 id="backgroundCpuPool">backgroundCpuPool</h3>
 <p>
   A vector of CPU core indices (0-based) that the <strong>non-realtime background threads</strong> of the application
-  are pinned to. In the current implementation this is the <a href="timingscheduling.html#threads">main thread</a>,
-  which runs the initialization and termination phases of the application.
+  are pinned to. These are the <a href="timingscheduling.html#threads">main thread</a>, which runs the initialization and
+  termination phases of the application, and all non-realtime service and recorder threads: one UDP service worker
+  per UDP socket, one TCP client service worker per TCP client socket, one data recorder thread per Write Bus To File
+  block, and one thermal zone reader thread per Read Thermal Zones block.
 </p>
 <p>
   If the vector is empty (the default), no thread-level pinning is applied to the background threads.
@@ -222,6 +225,12 @@
     round-robin order: the first thread to the first core, the second thread to the second core, and so on. When the
     pool contains fewer cores than threads, several threads share a core. For a pool of size <code>P</code>, the
     <code>k</code>-th thread (1-based) is placed on core <code>pool[((k − 1) mod P) + 1]</code>.
+  </p>
+  <p>
+    For real-time threads, the worker threads are created first and receive slots 0 through N−1; the Real-Time
+    Scheduler (master) thread is created last and receives slot N, so it always lands on the next core in the
+    rotation. Background threads follow the same rule: they are pinned as they are started, so their order of
+    creation determines their round-robin position.
   </p>
   <p>
     For real-time threads, use a pool with one distinct core per thread when possible. Background threads can

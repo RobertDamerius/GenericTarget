@@ -145,7 +145,8 @@
   included in the background pool. Assign less timing-critical background threads to housekeeping cores or cores
   with shared cache. In this example, cores 2, 3, and 4 are assigned to the three real-time threads, while cores
   0 and 1 form the background pool. Background-pool cores are assigned in round-robin order when used by multiple
-  threads. In the current implementation, this pool is assigned to the main thread.
+  threads. The background pool is assigned to the main thread and to all non-realtime service and recorder
+  threads (UDP service, TCP client service, data recorder, thermal zone reader).
 </p>
 
 <aside class="callout callout-note">
@@ -168,10 +169,10 @@ target = GT.GenericTarget('user', '192.168.0.100');
 
 % Assign one distinct core per real-time thread:
 % one scheduler thread plus one worker for each of the two model rates
-target.threadAffinity.realtimeCpuPool = int32([2 3 4]);
+target.threadAffinity.realtimeCpuPool = int32(2:4);
 
 % Background threads are less timing-critical and may share this pool
-target.threadAffinity.backgroundCpuPool = int32([0 1]);
+target.threadAffinity.backgroundCpuPool = int32(0:1);
 
 % Generate, build, and deploy the model with these affinity settings
 target.Deploy('MyModel');</pre>

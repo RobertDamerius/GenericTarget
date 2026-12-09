@@ -266,6 +266,15 @@
   <code>basePriority - (n + 1)</code>. Thus, worker-thread priority is determined by the generated task
   priorities, not by sample rate.
 </p>
+<aside class="callout callout-caution">
+  <p class="callout-title"><img class="callout-icon callout-icon-light" src="assets/icons/caution-light.svg" alt="" width="18" height="18">
+      <img class="callout-icon callout-icon-dark" src="assets/icons/caution-dark.svg" alt="" width="18" height="18">Caution — Startup ordering</p>
+  <p>
+    The Real-Time Scheduler (master) thread is created after all worker threads, so in a
+    shared <code>realtimeCpuPool</code> it always receives the next round-robin slot (see
+    <a href="packages_gt_threadaffinity.html#notes">Thread Affinity — Notes</a>).
+  </p>
+</aside>
 
 <h3 id="sample-offsets">Sample Offsets</h3>
 <p>
@@ -342,7 +351,7 @@
   wakeup</strong> occurs: the worker thread loses one time step and is triggered again only with the next event
   from the master thread. If several wakeups are lost during a single step calculation, the corresponding
   number of step calls is missing. The master thread detects all lost wakeups, which are counted as task
-  overloads and can be read with the <a href="library_gt_time_taskoverloads.html">Task Overloads</a> block.
+  overloads and can be read with the <a href="library_gt_time_taskoverloads.html">Task Overloads</a> block. The missed trigger is not retried immediately; after an overload, the tick counter of the task is reset to the model sample ticks and the task fires again only with the next full period from the master thread.
 </p>
 <figure class="figure">
   <img src="img/taskoverload.svg" alt="Timing diagram illustrating a lost wakeup when a worker thread is still executing when the master thread sends the next trigger event">
