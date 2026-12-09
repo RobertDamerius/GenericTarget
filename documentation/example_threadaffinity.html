@@ -133,11 +133,19 @@
 
 <h2>Choose CPU cores</h2>
 <p>
-  CPU indices are zero-based. Select cores that exist on the target and are available to the application. For
-  best real-time performance, determinism, and low latency, assign a different core to each real-time thread.
-  The example below assigns cores 2, 3, and 4 to the three real-time threads. Cores 0 and 1 are placed in the
-  background pool, whose cores are assigned in round-robin order when used by multiple threads. In the current
-  implementation, this pool is assigned to the main thread.
+  First inspect the target's CPU topology with <code>lstopo</code> (install it on Debian/Ubuntu with
+  <code>sudo apt install hwloc</code>). It shows the CPU cores and cache hierarchy, including which cores have
+  their own cache and which share cache. CPU indices are zero-based; choose available cores based on this
+  topology rather than assuming the same numbering on every target.
+</p>
+<p>
+  For real-time threads, prefer distinct cores with a separate/own cache where available, to reduce contention
+  with other cores. Cores that share a cache can also be used; this is a preference, not a requirement. Keep
+  core 0 out of the real-time pool so it can serve as an operating-system/housekeeping fallback; it can also be
+  included in the background pool. Assign less timing-critical background threads to housekeeping cores or cores
+  with shared cache. In this example, cores 2, 3, and 4 are assigned to the three real-time threads, while cores
+  0 and 1 form the background pool. Background-pool cores are assigned in round-robin order when used by multiple
+  threads. In the current implementation, this pool is assigned to the main thread.
 </p>
 
 <aside class="callout callout-note">
@@ -146,7 +154,8 @@
   <p>
     On Linux, the GRUB <code>isolcpus</code> option can keep the general-purpose scheduler from placing ordinary
     processes on selected cores. This is separate from thread affinity: <code>isolcpus</code> does not assign
-    application threads to cores, so configure <code>realtimeCpuPool</code> as well. For setup instructions and
+    application threads to cores, so configure
+    <a href="packages_gt_threadaffinity.html#realtimeCpuPool"><code>realtimeCpuPool</code></a> as well. For setup instructions and
     an example such as <code>isolcpus=2-7</code>, see
     <a href="prepare_target.html#isolating-cpu-cores">Prepare the Target Computer: Isolating CPU cores</a>.
     After changing GRUB settings, regenerate the configuration and reboot the target.
