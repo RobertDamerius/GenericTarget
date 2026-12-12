@@ -54,7 +54,7 @@ Type=simple
 User=root
 
 # Optional: Add a brief startup delay if the boot storm causes overloads
-ExecStartPre=/bin/sleep 5
+# ExecStartPre=/bin/sleep 5
 
 # Ensure log file exists and is owned by your regular user before starting
 ExecStartPre=/bin/touch /home/UserName/PathToApplication/output.log

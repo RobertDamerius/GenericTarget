@@ -156,7 +156,7 @@ Type=simple
 User=root
 
 # Optional: Add a brief startup delay if the boot storm causes overloads
-ExecStartPre=/bin/sleep 5
+# ExecStartPre=/bin/sleep 5
 
 # Ensure log file exists and is owned by your regular user before starting
 ExecStartPre=/bin/touch /home/<span class="command-highlight-red">UserName</span>/<span class="command-highlight-red">PathToApplication</span>/output.log
@@ -195,8 +195,7 @@ WantedBy=multi-user.target</code></pre>
       performed via <code>sudo</code>).</li>
   <li><code>ExecStartPre=/bin/sleep 5</code> — optional brief delay before startup. During boot, many services start
       simultaneously; this burst of activity can cause CPU load spikes and timing overloads in the real-time
-      application. A few seconds of delay lets the system settle first. Remove or adjust this line if it is not
-      needed.</li>
+      application. A few seconds of delay lets the system settle first.</li>
   <li><code>ExecStartPre=/bin/touch .../output.log</code> — create the log file in advance so that it exists before the
       application starts.</li>
   <li><code>ExecStartPre=/bin/chown <span class="command-highlight-red">UserName</span>:<span class="command-highlight-red">UserName</span> .../output.log</code> — set ownership of the log file to your
