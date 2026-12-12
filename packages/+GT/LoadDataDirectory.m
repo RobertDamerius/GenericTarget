@@ -55,6 +55,7 @@ function data = LoadDataDirectory(directory)
         end
 
         % load data
+        files = cellfun(@(file) fullfile(directory, file), files, 'UniformOutput', false);
         data.(safeDataNames) = GT.LoadDataFiles(files);
     end
 end
