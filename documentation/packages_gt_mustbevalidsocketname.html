@@ -131,10 +131,10 @@
 
 <h2>Description</h2>
 <p><code>GT.mustBeValidSocketName(x)</code> reports a MATLAB validation error when the value does not meet the requirements below.</p>
-<p>The input must be a character vector. An empty vector is accepted. For a nonempty value, every character must be an ASCII letter, digit, underscore, dot, slash, colon, comma, plus sign, at sign, or hyphen.</p><p>No maximum length is enforced by this validator. The operating system may impose a platform-specific socket-name length limit; see the <a href="packages_gt_generictarget.html#targetSocketName"><code>targetSocketName</code></a> property description.</p>
+<p>The input must be a non-empty character vector. Every character must be an ASCII letter, digit, underscore, dot, slash, colon, comma, plus sign, at sign, or hyphen.</p><p>No maximum length is enforced by this validator. The operating system may impose a platform-specific socket-name length limit; see the <a href="packages_gt_generictarget.html#targetSocketName"><code>targetSocketName</code></a> property description.</p>
 
 <h2>Examples</h2>
-<ul><li><code>/run/generic-target/app.lock</code> and <code>@generic-target</code> are accepted.</li><li><code>/run/my app/socket</code> and <code>socket;touch</code> are rejected.</li></ul>
+<ul><li><code>/run/generic-target/app.lock</code> and <code>@generic-target</code> are accepted.</li><li>An empty character vector, <code>/run/my app/socket</code>, and <code>socket;touch</code> are rejected.</li></ul>
 </article>
       <footer class="site-footer">
         <span>Generic Target Toolbox &mdash; offline documentation</span>
