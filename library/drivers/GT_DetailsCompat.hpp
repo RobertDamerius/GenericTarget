@@ -15,6 +15,7 @@
 #else
 
 
+#include <cstdint>
 #include <string_view>
 #include <format>
 #include <chrono>
@@ -24,6 +25,7 @@
 #include <span>
 #include <string>
 #include <limits>
+#include <array>
 
 
 namespace gt {
