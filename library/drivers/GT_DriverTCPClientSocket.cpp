@@ -55,6 +55,20 @@ void GT_DriverTCPClientSocketTerminate() {
 }
 
 void GT_DriverTCPClientSocketStep(void* const workVector, const std::uint8_t tfSendReceive, const std::int32_t rxBufferSize, std::uint8_t* const bytesReceived, std::int32_t* const result, std::int32_t* const lastErrorCode, std::uint8_t* const isConnected, const std::uint8_t* const serverAddress, const std::uint16_t serverPort, const std::uint8_t manageConnection, const std::uint8_t* const bytesToSend, const std::int32_t numBytesToSend) noexcept {
+    // set default return values
+    if (bytesReceived != nullptr) {
+        *bytesReceived = 0U;
+    }
+    if (result != nullptr) {
+        *result = -1;
+    }
+    if (lastErrorCode != nullptr) {
+        *lastErrorCode = 0;
+    }
+    if (isConnected != nullptr) {
+        *isConnected = 0U;
+    }
+
     // check for null-pointers
     if ((workVector == nullptr) ||
         (bytesReceived == nullptr) ||

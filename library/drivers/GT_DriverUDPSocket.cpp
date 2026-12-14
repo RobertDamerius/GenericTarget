@@ -51,6 +51,26 @@ void GT_DriverUDPSocketTerminate() {
 }
 
 void GT_DriverUDPSocketStep(void* const workVector, const std::uint8_t tfSendReceive, const std::uint8_t allowZeroLengthMessage, const std::int32_t rxBufferSize, std::uint8_t* const bytesReceived, std::uint8_t* const sourceIP, std::uint16_t* const sourcePort, std::int32_t* const result, std::int32_t* const lastErrorCode, const std::uint8_t* const destinationIP, const std::uint16_t destinationPort, const std::uint8_t* const bytesToSend, const std::int32_t numBytesToSend, const std::uint8_t* const groupBytes, const std::uint32_t numGroupBytes) noexcept {
+    // set default return values
+    if (bytesReceived != nullptr) {
+        *bytesReceived = 0U;
+    }
+    if (sourcePort != nullptr) {
+        *sourcePort = 0U;
+    }
+    if (sourceIP != nullptr) {
+        sourceIP[0U] = 0U;
+        sourceIP[1U] = 0U;
+        sourceIP[2U] = 0U;
+        sourceIP[3U] = 0U;
+    }
+    if (result != nullptr) {
+        *result = -1;
+    }
+    if (lastErrorCode != nullptr) {
+        *lastErrorCode = 0;
+    }
+
     // check for null-pointers
     if ((workVector == nullptr) ||
         (bytesReceived == nullptr) ||
@@ -63,13 +83,6 @@ void GT_DriverUDPSocketStep(void* const workVector, const std::uint8_t tfSendRec
         (groupBytes == nullptr)) {
         return;
     }
-
-    // set default source address output
-    sourceIP[0U] = 0U;
-    sourceIP[1U] = 0U;
-    sourceIP[2U] = 0U;
-    sourceIP[3U] = 0U;
-    *sourcePort = 0U;
 
     // do the send or receive call
     gt::driver::details::UDPService* const service{static_cast<gt::driver::details::UDPService*>(workVector)};
