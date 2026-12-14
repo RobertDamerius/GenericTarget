@@ -10,6 +10,7 @@
 #include <format>
 #include <unistd.h>
 #include <sys/mman.h>
+#include <sys/resource.h>
 #include <sys/stat.h>
 #include <execinfo.h>
 #include <sched.h>
@@ -163,6 +164,23 @@ int RuntimeEnvironment::Main(int argc, char** argv) {
 }
 
 bool RuntimeEnvironment::SetupMemoryLocking() {
+    struct ::rlimit memoryLockLimit{};
+    if (::getrlimit(RLIMIT_MEMLOCK, &memoryLockLimit) == -1) {
+        GENERIC_TARGET_PRINT_ERROR("Failed to check RLIMIT_MEMLOCK: {}\n", std::strerror(errno));
+        #if !defined(DEBUG)
+        return false;
+        #endif
+    } else if ((memoryLockLimit.rlim_cur != RLIM_INFINITY) || (memoryLockLimit.rlim_max != RLIM_INFINITY)) {
+        memoryLockLimit.rlim_cur = RLIM_INFINITY;
+        memoryLockLimit.rlim_max = RLIM_INFINITY;
+        if (::setrlimit(RLIMIT_MEMLOCK, &memoryLockLimit) == -1) {
+            GENERIC_TARGET_PRINT_ERROR("Failed to raise RLIMIT_MEMLOCK to unlimited: {}\n", std::strerror(errno));
+            #if !defined(DEBUG)
+            return false;
+            #endif
+        }
+    }
+
     if (::mlockall(MCL_CURRENT | MCL_FUTURE) == -1) { // lock memory pages to prevent swapping
         GENERIC_TARGET_PRINT_ERROR("Failed to setup memory locking: {}\n", std::strerror(errno));
         #if !defined(DEBUG)
