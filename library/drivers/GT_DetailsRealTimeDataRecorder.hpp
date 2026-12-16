@@ -59,6 +59,7 @@
 #include <system_error>
 #include <thread>
 #include <vector>
+#include <new>
 
 #include <fcntl.h>
 #include <pthread.h>
@@ -212,7 +213,11 @@ class RealTimeDataRecorder final {
         }
 
     private:
+        #ifdef __cpp_lib_hardware_interference_size
+        static constexpr std::size_t kCacheLine{std::hardware_destructive_interference_size};
+        #else
         static constexpr std::size_t kCacheLine{64U};
+        #endif
         static constexpr std::size_t kMaxSampleCapacityLog2{16U};
         static constexpr std::chrono::milliseconds kPollInterval{1};
         static constexpr std::int32_t kUnknownErrorCode{-1};
