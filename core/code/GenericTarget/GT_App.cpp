@@ -185,9 +185,6 @@ void App::PrintInfo() {
         GENERIC_TARGET_PRINT_RAW("release:                  {}\n", info.release);
         GENERIC_TARGET_PRINT_RAW("version:                  {}\n", info.version);
         GENERIC_TARGET_PRINT_RAW("machine:                  {}\n", info.machine);
-        #ifdef __USE_GNU
-        GENERIC_TARGET_PRINT_RAW("domainname:               {}\n", info.domainname);
-        #endif
     }
     struct ::if_nameindex *if_ni, *i;
     if_ni = ::if_nameindex();
