@@ -152,11 +152,7 @@ class TCPClientService final {
             Connected     // connection established and published to the RT threads
         };
 
-        #ifdef __cpp_lib_hardware_interference_size
-        static constexpr std::size_t kCacheLine{std::hardware_destructive_interference_size};
-        #else
         static constexpr std::size_t kCacheLine{64U};
-        #endif
         static constexpr std::chrono::milliseconds kWorkerPollPeriod{10};    // how often the worker looks at the request and at the connection
         static constexpr std::chrono::milliseconds kRetryPeriod{1000};       // pause after a failed connection attempt
         static constexpr std::chrono::milliseconds kConnectTimeout{5000};    // a connection attempt that is not finished after this time is aborted

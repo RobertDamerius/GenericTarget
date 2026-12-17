@@ -126,11 +126,7 @@ class UDPService final {
     private:
         using TimePoint = std::chrono::steady_clock::time_point;
 
-        #ifdef __cpp_lib_hardware_interference_size
-        static constexpr std::size_t kCacheLine{std::hardware_destructive_interference_size};
-        #else
         static constexpr std::size_t kCacheLine{64U};
-        #endif
         static constexpr std::chrono::milliseconds kWorkerPollPeriod{10};
         static constexpr std::chrono::milliseconds kRetryPeriod{1000};
 
