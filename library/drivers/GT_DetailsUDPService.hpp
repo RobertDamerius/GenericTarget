@@ -11,7 +11,6 @@
 #include <thread>
 #include <vector>
 #include <span>
-#include <new>
 
 
 namespace gt::driver::details {

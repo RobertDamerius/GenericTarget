@@ -59,7 +59,6 @@
 #include <system_error>
 #include <thread>
 #include <vector>
-#include <new>
 
 #include <fcntl.h>
 #include <pthread.h>
