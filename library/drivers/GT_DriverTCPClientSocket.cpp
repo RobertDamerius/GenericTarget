@@ -24,6 +24,7 @@ void GT_DriverTCPClientSocketInitialize(void** const workVector, const std::int3
     if ((workVector == nullptr) || (deviceName == nullptr)) {
         throw std::invalid_argument("workVector and deviceName must not be nullptr");
     }
+    *workVector = nullptr;
 
     gt::driver::details::TCPClientServiceConfig conf{
         .localPort = port,

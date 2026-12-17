@@ -16,9 +16,9 @@ void GT_DriverDataRecorderInitialize(void** const workVector, const std::uint8_t
     if (workVector == nullptr) {
         throw std::invalid_argument("workVector must not be nullptr");
     }
+    *workVector = nullptr;
     const std::string baseFileName = GetInstance().RegisterID(idCharacters, numIdCharacters);
     std::string fileHeader = gt::driver::details::DataRecordingSession::BuildHeader(numBytesPerSample, labels, strlenLabels, dimensions, strlenDimensions, dataTypes, strlenDataTypes);
-    *workVector = nullptr;
     gt::driver::details::RealTimeDataRecorder* const recorder{new gt::driver::details::RealTimeDataRecorder(numBytesPerSample, numSamplesPerFile, baseFileName, fileHeader, static_cast<std::size_t>(sampleCapacityLog2))};
     *workVector = static_cast<void*>(recorder);
     #else

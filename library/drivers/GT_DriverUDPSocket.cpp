@@ -24,6 +24,7 @@ void GT_DriverUDPSocketInitialize(void** const workVector, const std::int32_t po
     if ((workVector == nullptr) || (deviceName == nullptr) || (multicastInterfaceAddress == nullptr)) {
         throw std::invalid_argument("workVector, deviceName and multicastInterfaceAddress must not be nullptr");
     }
+    *workVector = nullptr;
 
     gt::driver::details::UDPServiceConfig conf{
         .localPort = port,
