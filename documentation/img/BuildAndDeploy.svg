@@ -91,11 +91,11 @@
 		</g>
 		<g id="shape3-48" v:mID="3" v:groupContext="shape" transform="translate(15.1732,-71.8661)">
 			<title>Tabelle.3</title>
-			<desc>9. SCP: Upload MODELNAME.zip</desc>
+			<desc>9. SCP: Upload as tmp.zip</desc>
 			<v:textBlock v:margins="rect(4,4,4,4)" v:tabSpace="42.5197"/>
 			<v:textRect cx="106.299" cy="349.244" width="212.6" height="14.1732"/>
 			<rect x="0" y="342.157" width="212.598" height="14.1732" rx="5.66929" ry="5.66929" class="st9"/>
-			<text x="4" y="352.24" class="st10" v:langID="1031"><v:paragraph/><v:tabList/>9. SCP: Upload MODELNAME.zip</text>		</g>
+			<text x="4" y="352.24" class="st10" v:langID="1031"><v:paragraph/><v:tabList/>9. SCP: Upload as tmp.zip</text>		</g>
 		<g id="shape16-51" v:mID="16" v:groupContext="shape" transform="translate(15.1732,-43.5197)">
 			<title>Tabelle.16</title>
 			<desc>10. SSH: Unzip</desc>

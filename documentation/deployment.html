@@ -161,7 +161,8 @@
 <p>
   The deployment process consists of two phases: first, the complete source code of the real-time application
   is generated on the host; then it is transferred to the target computer and compiled there. The generated zip
-  archive has the same name as the model; it is referred to as <code>MODELNAME.zip</code> in the steps below.
+  archive has the same name as the model (referred to as <code>MODELNAME.zip</code> below). During transfer, it
+  is stored on the target as <code>tmp.zip</code> in the configured target software directory.
 </p>
 <figure class="figure">
   <img src="img/BuildAndDeploy.svg" alt="Step-by-step flow of the deployment process from code generation on the host to building the application on the target">
@@ -249,14 +250,18 @@
   </p>
 </aside>
 
-<h3>9. SCP: Upload MODELNAME.zip</h3>
-<p>The archive <code>MODELNAME.zip</code> is uploaded to the user's home directory on the target computer.</p>
+<h3>9. SCP: Upload as tmp.zip</h3>
+<p>
+  The host archive <code>MODELNAME.zip</code> is uploaded by SCP as <code>tmp.zip</code> in the configured
+  target software directory (by default, <code>~/GenericTarget/</code>).
+</p>
 
 <h3>10. SSH: Unzip</h3>
 <p>
-  The existing <code>code/</code> and <code>build/</code> directories of the
-  <a href="application.html#directory">Generic Target application</a> are deleted first, so that the new
-  deployment starts from a clean state. The uploaded archive is then unpacked.
+  The existing <code>.vscode/</code>, <code>code/</code>, and <code>build/</code> directories and the
+  <code>Makefile</code> and <code>README.md</code> in the target software directory are removed first, so
+  that the new deployment starts from a clean state. The uploaded <code>tmp.zip</code> is then unpacked into
+  that directory and deleted.
 </p>
 
 <h3>11. SSH: Build Application</h3>
