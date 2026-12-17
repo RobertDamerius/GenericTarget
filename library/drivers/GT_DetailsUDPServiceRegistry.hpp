@@ -54,7 +54,6 @@ class UDPServiceRegistry {
                     throw std::runtime_error("Failed to setup network for windows OS! WSAStartup(2,2) failed!");
                 }
                 #endif
-                m_services.clear();
                 m_initialized = true;
             }
         }
