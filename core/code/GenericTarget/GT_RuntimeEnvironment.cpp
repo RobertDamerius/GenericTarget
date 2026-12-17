@@ -270,6 +270,9 @@ void RuntimeEnvironment::CrashHandler(const int signal) noexcept {
     discarded = ::write(STDERR_FILENO, sigName.data(), sigName.size());
     discarded = ::write(STDERR_FILENO, vline.data(), vline.size());
 
+    // Best-effort diagnostics only: preloading the unwinder does not make these calls
+    // async-signal-safe. They may deadlock or fail in a corrupted process; use core dumps
+    // for reliable post-mortem stack unwinding.
     constexpr int kBacktraceSize{64};
     void* frames[kBacktraceSize];
     const int frameCount = ::backtrace(frames, kBacktraceSize);
