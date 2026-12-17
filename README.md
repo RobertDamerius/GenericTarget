@@ -42,7 +42,9 @@ external devices over network interfaces, with support for UDP and TCP.
 
 ## 📦 Install
 
-Clone this repository or download the [latest release](https://github.com/RobertDamerius/GenericTarget/releases/latest). In MATLAB, run `install.m` to add the toolbox to the MATLAB path. For compatibility with your host system, rebuilding the driver blocks during installation is recommended:
+Clone this repository or download the [latest release](https://github.com/RobertDamerius/GenericTarget/releases/latest). In MATLAB, run `install.m` to
+add the toolbox to the MATLAB path. During installation, `install.m` asks whether to rebuild the Simulink driver blocks. Rebuilding them on the host system
+is recommended for best compatibility; if you skip the rebuild during installation, you can run it later:
 
 ```matlab
 GT.BuildDrivers()
@@ -54,7 +56,7 @@ The documentation also covers adding the toolbox as a reference project to an ex
 
 Open [readme.html](readme.html) in a browser for the complete documentation: target setup, creating and deploying a model, and running the application. The shortest path is:
 
-1. [Install the toolbox](documentation/install_toolbox.html) — `install.m` and `GT.BuildDrivers()`.
+1. [Install the toolbox](documentation/install_toolbox.html) — `install.m` lets you rebuild the driver blocks during installation; you can also run `GT.BuildDrivers()` later.
 2. [Prepare the target computer](documentation/prepare_target.html) — Linux with PREEMPT_RT and passwordless SSH.
 3. [Create and deploy a model](documentation/create_and_deploy.html) — `GT.GetTemplate()`, develop, then `GT.GenericTarget(...).Deploy(model)`.
 
