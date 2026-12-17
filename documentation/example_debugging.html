@@ -135,7 +135,7 @@
   install the extensions <code>C/C++</code> and <code>C/C++ Extension Pack</code> from the VSCode marketplace.
 </p>
 
-<h2>Enable DEBUG Mode</h2>
+<h2 id="enable-debug-mode">Enable DEBUG Mode</h2>
 <p>
   To debug a target application, it must be compiled in DEBUG mode. In DEBUG mode, compiler optimizations are
   disabled and the debug symbol table is retained in the executable. The binary becomes slightly larger and the
@@ -149,6 +149,24 @@
   <a href="packages_gt_compilerflags.html#DEBUG_MODE">additionalCompilerFlags.DEBUG_MODE</a>, or the flag is
   adjusted manually in the Makefile on the target and the application is recompiled. The second option is
   especially suitable if code generation takes a long time.
+</p>
+
+<h3 id="debug-mode-relaxed-checks">Relaxed startup and runtime setup checks</h3>
+<p>
+  DEBUG mode is intended to make debugging easier, so certain system setup errors are reported on standard
+  error but do not stop initialization. Release builds terminate on the same errors. The relaxed checks cover:
+</p>
+<ul>
+  <li>Reading or raising <code>RLIMIT_MEMLOCK</code>, and locking memory with <code>mlockall</code>.</li>
+  <li>A realtime priority requested outside the range supported by the target system.</li>
+  <li>Failure to set the master or periodic worker threads to <code>SCHED_FIFO</code>.</li>
+  <li>Failure to set background threads to <code>SCHED_OTHER</code>, including UDP/TCP service threads, the
+      data recorder worker, and the thermal-zone reader.</li>
+</ul>
+<p>
+  When an error is relaxed, the affected thread or memory-locking feature may not have the expected
+  configuration. The error text must therefore be checked before evaluating real-time behavior. DEBUG mode does
+  not suppress these setup errors or make them succeed; it allows execution to continue after they occur.
 </p>
 
 <h3>Variant 1: Set DEBUG mode before deployment</h3>

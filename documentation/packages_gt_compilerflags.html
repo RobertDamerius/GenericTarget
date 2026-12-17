@@ -165,9 +165,22 @@
 <p>
   This flag specifies whether the target application is compiled in debug mode. In debug mode, compiler
   optimizations are disabled, the symbol <code>DEBUG</code> is defined, and the compiler flag
-  <code>-ggdb</code> is added. The application then no longer requires root privileges and does not terminate if
-  thread priorities cannot be set. If this flag is <code>false</code>, the optimization level
+  <code>-ggdb</code> is added. If this flag is <code>false</code>, the optimization level
   <code>-O3</code> is used and the debug symbols are not included in the application.
+</p>
+<p>
+  DEBUG builds relax selected system setup checks. The application prints the error but continues if:
+</p>
+<ul>
+  <li><code>RLIMIT_MEMLOCK</code> cannot be read or raised, or <code>mlockall</code> fails.</li>
+  <li>A realtime scheduler priority is outside the supported range.</li>
+  <li>Setting the master or periodic worker threads to <code>SCHED_FIFO</code> fails.</li>
+  <li>Setting a background thread to <code>SCHED_OTHER</code> fails.</li>
+</ul>
+<p>
+  Release builds terminate for these setup failures instead of continuing. This relaxed behavior does not
+  guarantee that memory locking or realtime scheduling is available; it only permits initialization to proceed
+  for debugging. See <a href="example_debugging.html#debug-mode-relaxed-checks">Relaxed startup and runtime setup checks</a>.
 </p>
 
 <h3 id="LD_LIBS">LD_LIBS</h3>

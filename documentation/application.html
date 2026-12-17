@@ -190,6 +190,12 @@
     <a href="autostart.html">systemd</a> service. Otherwise the application exits with code
     <a href="#exitcodes">1 (MemoryLockFailed)</a>.
   </p>
+  <p>
+    In <a href="example_debugging.html#enable-debug-mode">DEBUG mode</a>, failure to read or raise
+    <code>RLIMIT_MEMLOCK</code>, or failure of <code>mlockall</code>, is reported as an error but initialization
+    continues. In a release build, the same failures terminate startup with
+    <a href="#exitcodes">1 (MemoryLockFailed)</a>.
+  </p>
 </aside>
 
 <h3>2. Parse Arguments</h3>
@@ -218,6 +224,17 @@
   <li>Create all real-time threads, i.e., one worker thread per model task and the master thread.</li>
   <li>Set the priorities of all threads with the <code>SCHED_FIFO</code> scheduling policy.</li>
 </ul>
+<aside class="callout callout-note">
+  <p class="callout-title"><img class="callout-icon callout-icon-light" src="assets/icons/note-light.svg" alt="" width="18" height="18">
+      <img class="callout-icon callout-icon-dark" src="assets/icons/note-dark.svg" alt="" width="18" height="18">Note — Relaxed setup checks in DEBUG mode</p>
+  <p>
+    In <a href="example_debugging.html#enable-debug-mode">DEBUG mode</a>, priority and scheduling setup errors
+    are printed but do not prevent initialization from continuing. This includes a requested realtime priority
+    outside the system-supported range and failure to set a thread to <code>SCHED_FIFO</code> or
+    <code>SCHED_OTHER</code>. The affected thread may then run with the scheduling policy or priority that the
+    system assigned instead. In a release build, these errors terminate application startup.
+  </p>
+</aside>
 
 <h3>6. Initialize Simulink Model</h3>
 <p>
