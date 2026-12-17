@@ -640,6 +640,7 @@ classdef GenericTarget < handle
             numTasks = uint32(numel(codeInfo.OutputFunctions));
             strNumTasks = string(numTasks);
             assert(numTasks > 0, 'GT.GenericTarget.GenerateInterfaceCode(): There must be at least one model step function!');
+            assert(numTasks <= 48, 'GT.GenericTarget.GenerateInterfaceCode(): There must be at most 48 model step functions!');
 
             % get the lowest sampletime (this is the base sample time)
             baseSampleTime = inf;

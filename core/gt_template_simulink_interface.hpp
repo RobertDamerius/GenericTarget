@@ -25,6 +25,7 @@ class SimulinkInterface final {
         constexpr static std::array<std::int32_t, $NUM_BACKGROUND_CPU_POOL$U> backgroundCpuPool{$ARRAY_BACKGROUND_CPU_POOL$};   // CPU pool for non-realtime background threads.
 
         static_assert(numTasks > 0, "numTasks must be greater than zero!");
+        static_assert(numTasks <= 48, "numTasks must be at most 48!");
         static_assert(baseSampleTime > 0.0, "baseSampleTime must be greater than zero!");
         static_assert(std::all_of(sampleTicks.begin(), sampleTicks.end(), [](std::int64_t v) { return v > 0; }), "All sampleTicks must be greater than zero!");
         static_assert(std::all_of(offsetTicks.begin(), offsetTicks.end(), [](std::int64_t v) { return v >= 0; }), "All offsetTicks must be greater than or equal zero!");
