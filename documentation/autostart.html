@@ -213,6 +213,15 @@ WantedBy=multi-user.target</code></pre>
       system has reached the state in which users can log in.</li>
 </ul>
 
+<aside class="callout callout-important">
+  <p class="callout-title"><img class="callout-icon callout-icon-light" src="assets/icons/important-light.svg" alt="" width="18" height="18">
+      <img class="callout-icon callout-icon-dark" src="assets/icons/important-dark.svg" alt="" width="18" height="18">Important — Log file growth</p>
+  <p>
+    The <code>output.log</code> file grows without limit as the application writes to it. If the application runs
+    frequently or for long periods, configure log rotation, or avoid redirecting the output to a file.
+  </p>
+</aside>
+
 <aside class="callout callout-note">
   <p class="callout-title"><img class="callout-icon callout-icon-light" src="assets/icons/note-light.svg" alt="" width="18" height="18">
       <img class="callout-icon callout-icon-dark" src="assets/icons/note-dark.svg" alt="" width="18" height="18">Note — Running as root and memory locking</p>
