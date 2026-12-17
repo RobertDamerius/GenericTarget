@@ -26,7 +26,7 @@ class DataRecordingSession final {
             namespace fs = std::filesystem;
             m_directory = fs::canonical("/proc/self/exe").parent_path() / "data" / UTCStringNow();
             if (!fs::create_directories(m_directory)) {
-                throw fs::filesystem_error("Directory already exists", m_directory, std::make_error_code(std::errc::file_exists));
+                throw fs::filesystem_error("Failed to create directory", m_directory, std::make_error_code(std::errc::file_exists));
             }
         }
 
