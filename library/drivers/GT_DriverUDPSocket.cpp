@@ -73,14 +73,18 @@ void GT_DriverUDPSocketStep(void* const workVector, const std::uint8_t tfSendRec
 
     // check for null-pointers
     if ((workVector == nullptr) ||
-        (bytesReceived == nullptr) ||
-        (sourceIP == nullptr) ||
-        (sourcePort == nullptr) ||
         (result == nullptr) ||
-        (lastErrorCode == nullptr) ||
-        (destinationIP == nullptr) ||
-        (bytesToSend == nullptr) ||
-        (groupBytes == nullptr)) {
+        (lastErrorCode == nullptr)) {
+        return;
+    }
+    if (tfSendReceive != 0U) {
+        if ((destinationIP == nullptr) || ((numBytesToSend > 0) && (bytesToSend == nullptr))) {
+            return;
+        }
+    } else if (((rxBufferSize > 0) && (bytesReceived == nullptr)) ||
+               (sourceIP == nullptr) ||
+               (sourcePort == nullptr) ||
+               ((numGroupBytes > 0U) && (groupBytes == nullptr))) {
         return;
     }
 

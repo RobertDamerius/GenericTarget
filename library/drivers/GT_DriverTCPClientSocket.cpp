@@ -71,12 +71,14 @@ void GT_DriverTCPClientSocketStep(void* const workVector, const std::uint8_t tfS
 
     // check for null-pointers
     if ((workVector == nullptr) ||
-        (bytesReceived == nullptr) ||
         (result == nullptr) ||
         (lastErrorCode == nullptr) ||
         (isConnected == nullptr) ||
-        (serverAddress == nullptr) ||
-        (bytesToSend == nullptr)) {
+        (serverAddress == nullptr)) {
+        return;
+    }
+    if (((tfSendReceive != 0U) && (numBytesToSend > 0) && (bytesToSend == nullptr)) ||
+        ((tfSendReceive == 0U) && (bytesReceived == nullptr))) {
         return;
     }
 
